@@ -27,10 +27,10 @@ jobs:
         include:
           - os: ubuntu-latest
             sanitizers: "ON"
-            ort: "ON"
+            runtime: linux-x64
           - os: macos-15
             sanitizers: "OFF"
-            ort: "ON"
+            runtime: osx-arm64
 
     steps:
       - name: Checkout repository
@@ -56,22 +56,12 @@ jobs:
       - name: Install pinned model-reference test dependency
         run: python3 -m pip install Pillow==12.3.0
 
-      - name: Install pinned ONNX Runtime CPU (Linux)
-        if: runner.os == 'Linux'
+      - name: Install pinned ONNX Runtime CPU
         run: |
-          curl --fail --location --retry 3 -o ort.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.30.0/onnxruntime-linux-x64-1.30.0.tgz
-          echo 'a5ed5a3cac51fbb2e90da632ae43d19212faaa20e76484e62bcb7c23ddb3b3fd  ort.tgz' | sha256sum --check
-          tar -xzf ort.tgz
-          echo "ORT_ROOT=$PWD/onnxruntime-linux-x64-1.30.0" >> "$GITHUB_ENV"
-
-      - name: Install pinned ONNX Runtime CPU (macOS arm64)
-        if: runner.os == 'macOS'
-        run: |
-          test "$(uname -m)" = arm64
-          curl --fail --location --retry 3 -o ort.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.30.0/onnxruntime-osx-arm64-1.30.0.tgz
-          echo '6ebb5062a934537c352937821f9fe9718e7de1a2db1122a93dd363ffd53a7012  ort.tgz' | shasum --algorithm 256 --check
-          tar -xzf ort.tgz
-          echo "ORT_ROOT=$PWD/onnxruntime-osx-arm64-1.30.0" >> "$GITHUB_ENV"
+          curl --fail --location --retry 3 -o ort.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.30.0/microsoft.ml.onnxruntime.1.30.0.nupkg
+          python3 native/tests/test_prepare_onnxruntime.py ort.nupkg '${{ matrix.runtime }}'
+          python3 native/tools/prepare_onnxruntime.py ort.nupkg '${{ matrix.runtime }}' "$RUNNER_TEMP/asl-onnxruntime"
+          echo "ORT_ROOT=$RUNNER_TEMP/asl-onnxruntime" >> "$GITHUB_ENV"
 
       - name: Configure
         run: >

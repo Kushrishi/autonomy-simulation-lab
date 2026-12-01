@@ -8,10 +8,26 @@ bitwise determinism guarantee.
 
 ## Exact artifacts and settings
 
-ONNX Runtime **1.30.0**, MIT, official Linux x64 CPU distribution:
-https://github.com/microsoft/onnxruntime/releases/download/v1.30.0/onnxruntime-linux-x64-1.30.0.tgz
+ONNX Runtime **1.30.0**, MIT, official Microsoft NuGet native package:
+https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.30.0
 
-SHA-256: `a5ed5a3cac51fbb2e90da632ae43d19212faaa20e76484e62bcb7c23ddb3b3fd`.
+Download: https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.30.0/microsoft.ml.onnxruntime.1.30.0.nupkg
+
+SHA-256: `30df119bd9164eaa187666d93147448fdd4a9a1a3caf83f1505daf7af2d1c5d2`.
+The official [C/C++ install documentation](https://onnxruntime.ai/docs/install/)
+identifies this package as a supported CPU distribution. The preparation tool
+verifies the complete archive hash and package ID/version, stages only the
+selected platform's native libraries and headers, and retains its license,
+third-party notices and package metadata. It supplies the versioned loader links
+required by the binaries without modifying them. The package identifies source
+commit `f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7`.
+
+On 2026-12-01 the previously pinned GitHub release downloads returned HTTP 404
+on both CI platforms. The runtime version remains 1.30.0; the distribution and
+archive identity change. Earlier Linux GitHub archive identity was SHA-256
+`a5ed5a3cac51fbb2e90da632ae43d19212faaa20e76484e62bcb7c23ddb3b3fd`.
+This packaging repair does not reinterpret retained timing results or establish
+numerical equivalence between different distributions.
 CPUExecutionProvider; intra/inter threads = 1; sequential execution; graph
 optimization disabled. Other runtimes are not silently equivalent.
 
