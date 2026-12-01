@@ -1,6 +1,6 @@
 # Project status
 
-The browser simulator and native replay tool are separate deliverables. Both are in maintenance; no new workload or feature expansion is planned.
+The browser simulator and native replay tool are separate deliverables. The documented browser scope and retained native replay case study are complete. Both tools are in maintenance for now; native release readiness remains incomplete.
 
 ## Completed work
 
@@ -24,7 +24,7 @@ The browser's [numerical audit](analysis/numerical-audit/README.md) and document
 
 ## Maintenance policy
 
-Fix demonstrated defects and compatibility problems. Consider a new feature only when an actual user task requires it. Keep benchmarks specific to the measured configuration and distinguish input changes, output differences and timing results.
+Fix demonstrated defects and compatibility problems. A concrete new user requirement or suitable new evaluation evidence can justify a scoped continuation. Define the intended user, deliverable and acceptance criteria before expanding the tool or measured workload. Keep benchmarks specific to the measured configuration and distinguish input changes, output differences and timing results.
 
 A future native release should let a new user install the documented toolchain, run the included synthetic example, compare an authorized recording and reopen its results. Passing the current tests is not a substitute for that first-use check.
 
