@@ -113,6 +113,8 @@ install(DIRECTORY examples/synthetic DESTINATION share/asl-replay/examples)
 install(FILES tests/fixtures/channel_means.onnx DESTINATION share/asl-replay/tests/fixtures)
 add_test(NAME fault_tooling_contract COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_faults.py)
+add_test(NAME example_acceptance_contract COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_example_acceptance.py)
 add_test(NAME viewer_snapshot_contract COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_viewer_boundary.py)
 

@@ -19,16 +19,18 @@ System libpng, zlib, Python 3 and a compatible OS/C++ runtime remain required.
 Native CI exercises pinned CPU inference on Linux
 x86_64 and macOS arm64 with synthetic inputs. Each platform checks its own
 repeat runs; this does not establish cross-platform numerical equivalence or
-human desktop usability. The x64 Linux archive below is not a macOS dependency.
+human desktop usability. The preparation command below selects Linux x64;
+macOS arm64 uses the same verified package with `osx-arm64` in place of
+`linux-x64`. This retains ONNX Runtime 1.30.0 while using its official NuGet
+distribution because the previous GitHub archive URLs return HTTP 404.
 
 ```bash
 ASL_WORKDIR="$(mktemp -d)"
-curl --fail --location --retry 3 -o "$ASL_WORKDIR/ort.tgz" https://github.com/microsoft/onnxruntime/releases/download/v1.30.0/onnxruntime-linux-x64-1.30.0.tgz
-printf '%s  %s\n' a5ed5a3cac51fbb2e90da632ae43d19212faaa20e76484e62bcb7c23ddb3b3fd "$ASL_WORKDIR/ort.tgz" | sha256sum --check
-tar -xzf "$ASL_WORKDIR/ort.tgz" -C "$ASL_WORKDIR"
+curl --fail --location --retry 3 -o "$ASL_WORKDIR/ort.nupkg" https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.30.0/microsoft.ml.onnxruntime.1.30.0.nupkg
+python3 native/tools/prepare_onnxruntime.py "$ASL_WORKDIR/ort.nupkg" linux-x64 "$ASL_WORKDIR/onnxruntime"
 python3 -m venv "$ASL_WORKDIR/python"
 "$ASL_WORKDIR/python/bin/pip" install Pillow==12.3.0
-cmake -S native -B "$ASL_WORKDIR/build" -DCMAKE_BUILD_TYPE=Release -DASL_ONNXRUNTIME_ROOT="$ASL_WORKDIR/onnxruntime-linux-x64-1.30.0" -DASL_BUNDLE_ONNXRUNTIME=ON -DPython3_EXECUTABLE="$ASL_WORKDIR/python/bin/python"
+cmake -S native -B "$ASL_WORKDIR/build" -DCMAKE_BUILD_TYPE=Release -DASL_ONNXRUNTIME_ROOT="$ASL_WORKDIR/onnxruntime" -DASL_BUNDLE_ONNXRUNTIME=ON -DPython3_EXECUTABLE="$ASL_WORKDIR/python/bin/python"
 cmake --build "$ASL_WORKDIR/build" --parallel 4
 ctest --test-dir "$ASL_WORKDIR/build" --output-on-failure
 cmake --install "$ASL_WORKDIR/build" --prefix "$ASL_WORKDIR/install"
@@ -43,6 +45,16 @@ numerical output was increased by 0.25. Both real replay runs should compare
 exactly with exit **0**. The fault changes a result record, not a trained model.
 `fault/fault.json` records the base hash, configuration and generated file hashes.
 The example refuses an existing output directory. Preserve it for review.
+Exact repeat requires the same frames in the same order, with matching identities
+and numerical outputs; a dropped, extra or reordered frame fails even when all
+shared values agree. Each repeat must also match the included manifest's ordered
+frame IDs, timestamps and declared input hashes, its captured SHA-256, and the
+expected model identity. Matching omissions in both runs therefore fail. The
+executed configuration comparison must cover the same full manifest frame set.
+Measured latency may differ. A leftover `.partial` file or
+`.lock` path after either replay also fails the example, including a dangling
+symlink. The command stops at that replay and preserves the output and residue
+for diagnosis; it does not clean up or retry.
 
 The installed `asl-example` command exits **0** only after the exact
 repeat matches, the deliberately edited result is detected, **and two actual
@@ -65,6 +77,19 @@ The command exits **2** on setup or execution failure, including an existing
 output directory. The installed model is a channel-mean arithmetic fixture,
 not a perception model. These synthetic frames have no accuracy labels.
 No network, private recording, external dataset or training job is required.
+
+The example's acceptance checks can also be exercised without a native build:
+
+```bash
+python3 native/tests/test_example_acceptance.py
+```
+
+This source-only regression test uses generated result records and replay test
+doubles. It verifies rejection of incomplete, reordered or changed output and
+preservation of failed evidence, including identical omissions or incorrect
+input identities in both replays; it does not establish native inference, a
+successful fresh installation or desktop usability. Native CI separately runs
+the real replay and relocated-installation tests above.
 
 Named run options can appear in any order. Duplicate, unknown and missing
 options produce explicit errors. Native input/runtime failure exits 1; unknown
