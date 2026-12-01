@@ -43,6 +43,16 @@ numerical output was increased by 0.25. Both real replay runs should compare
 exactly with exit **0**. The fault changes a result record, not a trained model.
 `fault/fault.json` records the base hash, configuration and generated file hashes.
 The example refuses an existing output directory. Preserve it for review.
+Exact repeat requires the same frames in the same order, with matching identities
+and numerical outputs; a dropped, extra or reordered frame fails even when all
+shared values agree. Each repeat must also match the included manifest's ordered
+frame IDs, timestamps and declared input hashes, its captured SHA-256, and the
+expected model identity. Matching omissions in both runs therefore fail. The
+executed configuration comparison must cover the same full manifest frame set.
+Measured latency may differ. A leftover `.partial` file or
+`.lock` path after either replay also fails the example, including a dangling
+symlink. The command stops at that replay and preserves the output and residue
+for diagnosis; it does not clean up or retry.
 
 The installed `asl-example` command exits **0** only after the exact
 repeat matches, the deliberately edited result is detected, **and two actual
@@ -65,6 +75,19 @@ The command exits **2** on setup or execution failure, including an existing
 output directory. The installed model is a channel-mean arithmetic fixture,
 not a perception model. These synthetic frames have no accuracy labels.
 No network, private recording, external dataset or training job is required.
+
+The example's acceptance checks can also be exercised without a native build:
+
+```bash
+python3 native/tests/test_example_acceptance.py
+```
+
+This source-only regression test uses generated result records and replay test
+doubles. It verifies rejection of incomplete, reordered or changed output and
+preservation of failed evidence, including identical omissions or incorrect
+input identities in both replays; it does not establish native inference, a
+successful fresh installation or desktop usability. Native CI separately runs
+the real replay and relocated-installation tests above.
 
 Named run options can appear in any order. Duplicate, unknown and missing
 options produce explicit errors. Native input/runtime failure exits 1; unknown

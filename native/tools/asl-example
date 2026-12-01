@@ -9,7 +9,7 @@ import sys
 
 prefix = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(prefix / "share/asl-replay/tools"))
-from example import example
+from example import example, exact_repeat_passed
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
@@ -23,7 +23,7 @@ except (ValueError, OSError, subprocess.CalledProcessError) as error:
 print(
     json.dumps(
         {
-            "exact_repeat_passed": not report["exact_repeat"]["changed_frames"],
+            "exact_repeat_passed": exact_repeat_passed(report["exact_repeat"]),
             "detected_fault_frames": report["injected_fault"]["changed_frames"],
             "executed_configuration_changed_frames": report[
                 "executed_configuration_comparison"
