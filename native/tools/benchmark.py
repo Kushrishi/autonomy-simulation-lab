@@ -78,7 +78,7 @@ def benchmark(
             residue = [
                 p.name
                 for p in (Path(str(result) + ".partial"), Path(str(result) + ".lock"))
-                if p.exists()
+                if p.exists() or p.is_symlink()
             ]
             (directory / f"run-{i}.resources.json").write_text(
                 json.dumps({**run, "output_residue": residue}, indent=2) + "\n"

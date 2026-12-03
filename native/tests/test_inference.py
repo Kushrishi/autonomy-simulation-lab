@@ -227,6 +227,18 @@ def main(binary):
         partial.write_text("preserved partial evidence")
         assert run("partial.jsonl").returncode != 0
         assert partial.read_text() == "preserved partial evidence"
+        for suffix in ("", ".partial"):
+            output = folder / ("dangling" + ("-partial" if suffix else "-output") + ".jsonl")
+            reserved = Path(str(output) + suffix)
+            target = folder / (reserved.name + "-absent-target")
+            reserved.symlink_to(target)
+            result = run(output.name)
+            assert result.returncode != 0 and "already exists" in result.stderr
+            assert reserved.is_symlink() and reserved.readlink() == target
+            assert not target.exists(), "refused path created its dangling symlink target"
+            assert not Path(str(output) + ".lock").exists()
+            if not suffix:
+                assert not Path(str(output) + ".partial").exists()
         bad_manifests = [
             good.replace("frame.png", "../frame.png"),
             good.replace("frame.png", "missing.png"),
