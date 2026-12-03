@@ -75,13 +75,14 @@ export default function ControlPanel({
         Run Simulation
       </button>
 
-      <button disabled={isAnimating} onClick={onReset}>
+      <button onClick={onReset}>
         Reset
       </button>
 
       <p className="control-note">
         BFS treats all traversable cells equally. A* and Dijkstra use terrain
-        costs to plan lower-cost paths through rough and slow zones.
+        costs to plan lower-cost paths through rough and slow zones. Reset stops
+        an active animation.
       </p>
     </section>
   );
