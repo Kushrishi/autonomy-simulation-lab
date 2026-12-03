@@ -5,11 +5,26 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <streambuf>
+#include <utility>
 
 namespace {
 
 const std::string kHashA(64, 'a');
 const std::string kHashB(64, 'b');
+
+class FailingBuffer : public std::streambuf {
+public:
+    explicit FailingBuffer(std::string bytes) : bytes_(std::move(bytes)) {
+        setg(bytes_.data(), bytes_.data(), bytes_.data() + bytes_.size());
+    }
+
+private:
+    int_type underflow() override {
+        throw std::ios_base::failure("synthetic manifest read failure");
+    }
+    std::string bytes_;
+};
 
 std::string manifest(const std::string& first_id = "frame-0001",
                      const std::string& second_id = "frame-0002",
@@ -68,6 +83,20 @@ int main() {
             require(records[1].timestamp_ns == UINT64_MAX, "uint64 boundary must remain valid");
         }
         require_failure(manifest("frame-0001", "frame-0002", "100", "200", "ABC"), "sha256");
+
+        {
+            FailingBuffer buffer(manifest());
+            std::istream stream(&buffer);
+            bool rejected = false;
+            try {
+                static_cast<void>(asl::replay::parse_manifest(stream));
+            } catch (const std::runtime_error& error) {
+                rejected = std::string(error.what()).find("error while reading manifest") !=
+                           std::string::npos;
+            }
+            require(stream.bad(), "test did not inject a stream read failure");
+            require(rejected, "read-error prefix was accepted as a complete manifest");
+        }
 
         {
             std::istringstream stream(manifest());

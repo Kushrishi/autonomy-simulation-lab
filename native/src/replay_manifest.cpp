@@ -146,6 +146,9 @@ std::vector<FrameRecord> parse_manifest(std::istream& input, std::size_t max_rec
         have_previous_timestamp = true;
     }
 
+    if (input.bad() || (!input.eof() && input.fail())) {
+        throw std::runtime_error("error while reading manifest");
+    }
     if (records.empty()) {
         throw std::runtime_error("manifest contains no frame records");
     }

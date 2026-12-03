@@ -60,7 +60,7 @@ Intermediate allocation is capped at one million pixels. Extreme aspect ratios
 can be rejected rather than allocating unbounded buffers.
 
 The independent Pillow **12.3.0** reference follows the upstream resize/crop
-code, including RGB8 interpolation quantization. Eight fixtures cover tiny,
+code, including RGB8 interpolation quantization. Eleven fixtures cover tiny,
 portrait, landscape, odd, single-axis and downsampled inputs. C++/reference max
 absolute tensor error must be <=1e-6. These checks establish this engineering
 contract on tested fixtures, not ImageNet accuracy or universal Pillow equality.

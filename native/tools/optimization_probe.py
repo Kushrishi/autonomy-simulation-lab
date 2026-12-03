@@ -98,7 +98,9 @@ def probe(binary, manifest, model, model_sha, output):
             )
             runs.append(run)
             if measured["returncode"] or any(
-                Path(str(result) + suffix).exists() for suffix in (".lock", ".partial")
+                Path(str(result) + suffix).exists()
+                or Path(str(result) + suffix).is_symlink()
+                for suffix in (".lock", ".partial")
             ):
                 raise ValueError(
                     "child failed or output publication incomplete; no retry"

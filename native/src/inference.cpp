@@ -44,7 +44,7 @@ void run_inference(const std::filesystem::path& manifest, const std::filesystem:
         throw std::runtime_error("unknown graph optimization level");
     if (preprocessing != "asl-rgb-bilinear-v1" && preprocessing != "asl-imagenet-center-v1")
         throw std::runtime_error("unknown preprocessing contract");
-    if (std::filesystem::exists(output))
+    if (std::filesystem::exists(std::filesystem::symlink_status(output)))
         throw std::runtime_error("output already exists; preserve earlier records");
     const auto model_snapshot = read_file_snapshot(model, 536870912);
     const auto& model_sha = model_snapshot.sha256;
@@ -84,11 +84,11 @@ void run_inference(const std::filesystem::path& manifest, const std::filesystem:
     const auto memory = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
     // A partial file is intentionally preserved on failure, never published as complete.
     OutputLock writer_lock(output);
-    if (std::filesystem::exists(output))
+    if (std::filesystem::exists(std::filesystem::symlink_status(output)))
         throw std::runtime_error("output already exists");
     auto partial = output;
     partial += ".partial";
-    if (std::filesystem::exists(partial))
+    if (std::filesystem::exists(std::filesystem::symlink_status(partial)))
         throw std::runtime_error("partial output already exists");
     std::ofstream stream(partial);
     stream.exceptions(std::ios::badbit | std::ios::failbit);
@@ -170,7 +170,7 @@ void run_inference(const std::filesystem::path& manifest, const std::filesystem:
     // Atomic no-clobber publication on the same filesystem.
     std::filesystem::create_hard_link(partial, output);
     std::filesystem::remove(partial);
-    if (std::filesystem::exists(partial))
+    if (std::filesystem::exists(std::filesystem::symlink_status(partial)))
         throw std::runtime_error("partial output cleanup incomplete");
     writer_lock.release();
 }

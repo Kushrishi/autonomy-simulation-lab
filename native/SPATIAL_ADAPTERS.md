@@ -3,7 +3,9 @@
 These adapters keep visualization and dataset-specific parsing outside the C++
 core. They are tested with project-generated synthetic data and the complete authorized
 108-frame KITTI sequence; see [the evidence](REAL_SEQUENCE_VALIDATION_2026_10.md).
-**Human interactive viewer QA remains open.**
+The maintainer's interactive inspection is recorded in
+[current acceptance](RELEASE_READINESS_2026_10.md). Independent first-use and
+closing/reopening the viewer remain untested.
 
 ## KITTI access boundary
 
@@ -72,8 +74,8 @@ The adapter checks manifest/frame/result identity and timestamps, then logs came
 elapsed/frame timelines, top indices, latency and regression flags. Spatial data
 adds ENU position and stream skew. A synthetic MobileNet replay export was
 generated and reopened using the pinned CLI's RRD verification. Complete real-sequence
-export/reopen passed; interactive viewer usability still
-requires human inspection.
+export/reopen passed. Maintainer interactive inspection is recorded separately;
+independent first-use and closing/reopening the viewer remain untested.
 
 Viewer validation is SDK-independent and runs in CI. It requires exact ordered
 manifest/result/spatial coverage, matching timestamps and input hashes, finite
@@ -88,4 +90,5 @@ uses exclusive reservation; an SDK/I/O failure may preserve a partial owned RRD.
 Keep the transparent TSV manifest for this boundary. MCAP is a later adapter if
 real users/interoperability justify it; replacing the working format now would
 not answer a new engineering question. Native release readiness is assessed
-separately. Real data passed import/replay; human graphical QA remains a release gate.
+separately. Real data passed import/replay; the remaining desktop checks are
+listed in [current acceptance](RELEASE_READINESS_2026_10.md).
