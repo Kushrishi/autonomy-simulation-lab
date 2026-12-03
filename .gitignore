@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Build directory used by native/README.md.
+/native/build/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
