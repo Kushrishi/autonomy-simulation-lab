@@ -38,3 +38,9 @@ jobs:
 
       - name: Build app
         run: npm run build
+
+      - name: Install browser test runtime
+        run: npx playwright install --with-deps chromium
+
+      - name: Test animation controls in the browser
+        run: npm run test:browser

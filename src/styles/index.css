@@ -47,6 +47,12 @@ button:hover {
   transform: translateY(-1px);
 }
 
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 3px;
+}
+
 button:disabled,
 select:disabled {
   cursor: not-allowed;
@@ -578,5 +584,19 @@ h1 {
   .simulator-card,
   .panel {
     border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  select,
+  .grid-cell,
+  .editor-tool-button {
+    transition: none;
+  }
+
+  button:hover,
+  .editor-tool-button:hover:not(:disabled) {
+    transform: none;
   }
 }

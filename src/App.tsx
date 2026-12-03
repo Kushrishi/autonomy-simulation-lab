@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import ControlPanel from "./components/ControlPanel";
 import MetricsPanel from "./components/MetricsPanel";
 import PlannerComparisonPanel from "./components/PlannerComparisonPanel";
@@ -81,6 +81,16 @@ function App() {
     useState<EditorTool>("obstacle");
   const [customScenario, setCustomScenario] = useState<Scenario | null>(null);
   const scenarioFileInputRef = useRef<HTMLInputElement | null>(null);
+  const animationTimerRef = useRef<number | null>(null);
+
+  const stopAnimation = useCallback(() => {
+    if (animationTimerRef.current !== null) {
+      window.clearInterval(animationTimerRef.current);
+      animationTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => stopAnimation, [stopAnimation]);
 
   const [plannedAlgorithm, setPlannedAlgorithm] =
     useState<PlannerName | null>(null);
@@ -177,6 +187,7 @@ function App() {
     planner: PlannerName = selectedPlanner,
     scenario: Scenario = selectedScenario
   ) {
+    stopAnimation();
     setPlannerResult({
       path: [],
       visited: [],
@@ -437,6 +448,7 @@ function App() {
   // Animates the planner's search process by revealing visited cells one at a time
   // before displaying the final path.
   function handleVisualizeSearch() {
+    stopAnimation();
     setLocalizationSamples([]);
     setLocalizationStep(0);
     const { result, runtimeMs } = runSelectedPlanner();
@@ -465,7 +477,7 @@ function App() {
 
     let visitedIndex = 0;
 
-    const searchIntervalId = window.setInterval(() => {
+    animationTimerRef.current = window.setInterval(() => {
       const nextVisitedCells = result.visited.slice(0, visitedIndex + 1);
 
       setVisibleVisited(nextVisitedCells);
@@ -484,7 +496,7 @@ function App() {
       visitedIndex++;
 
       if (visitedIndex >= result.visited.length) {
-        window.clearInterval(searchIntervalId);
+        stopAnimation();
         setVisiblePath(result.path);
         setIsAnimating(false);
       }
@@ -493,6 +505,7 @@ function App() {
   // Animates the robot along the planned path. If no current plan exists,
   // the selected planner is run first.
   function handleAnimate() {
+    stopAnimation();
     const canUseExistingPlan =
       plannerResult.path.length > 0 &&
       plannedAlgorithm === selectedPlanner &&
@@ -552,11 +565,11 @@ function App() {
 
     let step = 0;
 
-    const movementIntervalId = window.setInterval(() => {
+    animationTimerRef.current = window.setInterval(() => {
       const currentPosition = activePath[step];
 
       if (!currentPosition) {
-        window.clearInterval(movementIntervalId);
+        stopAnimation();
         setIsAnimating(false);
         return;
       }
@@ -617,7 +630,7 @@ function App() {
             runtimeMs: activeRuntimeMs,
             status: "failed",
           });
-          window.clearInterval(movementIntervalId);
+          stopAnimation();
           setIsAnimating(false);
           return;
         }
@@ -665,7 +678,7 @@ function App() {
       step++;
 
       if (step >= activePath.length) {
-        window.clearInterval(movementIntervalId);
+        stopAnimation();
         setIsAnimating(false);
       }
     }, 180);
