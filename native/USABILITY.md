@@ -144,14 +144,7 @@ real driving benchmark, accuracy test or universal performance claim.
 
 See [ACQUISITION.md](ACQUISITION.md) for user registration/download and
 [SPATIAL_ADAPTERS.md](SPATIAL_ADAPTERS.md) for import and optional local Rerun export.
-A fresh checkout/build/install reproduction has been exercised on the development
-Linux host; it is not an independent external reproduction or clean operating
-system certification. The complete [108-frame real sequence](REAL_SEQUENCE_VALIDATION_2026_10.md) has
-passed import, replay and export checks. The maintainer inspected the retained
-recordings in Rerun 0.38.1 on an Apple Silicon Mac; closing and reopening the
-viewer and installation by an independent user have not been tested. See the
-[current acceptance record](RELEASE_READINESS_2026_10.md) and
-[fresh-source audit](CLEANROOM_REPRODUCTION_2026_10.md). There is no native release.
+The maintainer built and installed the tool on the development Linux host. The [recorded sequence](REAL_SEQUENCE_VALIDATION_2026_10.md) passed import, replay and export checks across all 108 frames. You can reopen the saved JSON reports without running inference again. Both graphical recordings were inspected in Rerun 0.38.1 on an Apple Silicon Mac. Reopening saved graphical sessions and installation by a new user remain untested. The tool has no packaged native release. See the [release record](RELEASE_READINESS_2026_10.md) and [build details](CLEANROOM_REPRODUCTION_2026_10.md).
 
 ## Installed recording-to-viewer workflow
 

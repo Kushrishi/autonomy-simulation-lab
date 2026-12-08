@@ -95,10 +95,7 @@ so it is not synonymous with numerical change or reduced model accuracy.
 To inspect the baseline, export `baseline.jsonl` to a separate RRD using the
 same comparison. Both sides are bound by their complete saved-record digests.
 
-Human acceptance remains separate: scrub and step through beginning, middle
-and end, check panel readability and synchronization, and close/reopen the
-recording. Record pass/fail/not-tested for each task from `USABILITY.md`.
-Headless export, SDK validation and automated checks do not certify usability.
+To inspect a saved graphical recording, scrub to the beginning, middle and end, then step between frames. Check that the image, frame number and plotted values change together. The [viewer walkthrough](USABILITY.md) lists the corresponding controls.
 
 ## What has been verified
 

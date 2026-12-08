@@ -1,17 +1,8 @@
 # Native replay
 
-This directory contains the native recorded-input path for Navigation & Replay.
+The C++ runner verifies a recording’s manifest, frame timestamps and file hashes. It decodes PNG images to RGB8, resizes them and converts them to float32 tensors. A [Python reference test](PREPROCESSING.md) checks the preprocessing output. Optional [ONNX Runtime CPU inference](INFERENCE.md) writes per-frame results as JSON Lines for comparison.
 
-The current boundary validates the manifest and exact frame bytes, then decodes
-PNG inputs into bounded RGB8 buffers. An explicit bilinear RGB8-to-float32 NCHW
-preprocessing boundary now has an independent Python parity test; see
-[the contract](PREPROCESSING.md). Optional pinned ONNX Runtime CPU inference,
-JSONL output and a per-frame comparison command are implemented; see
-[inference contracts and reproduction](INFERENCE.md).
-
-For a complete install, two-run comparison, identified fault and bounded
-benchmark, see [USABILITY.md](USABILITY.md). Authorized real-data acquisition
-is described in [ACQUISITION.md](ACQUISITION.md).
+The [quickstart](USABILITY.md) walks through installation, replaying the synthetic example twice and checking the differences. See the [data guide](ACQUISITION.md) for third-party access requirements.
 
 ## Manifest contract
 
