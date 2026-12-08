@@ -1,6 +1,6 @@
 # Native replay
 
-This directory contains the native recorded-input path for Autonomy Simulation Lab.
+This directory contains the native recorded-input path for Navigation & Replay.
 
 The current boundary validates the manifest and exact frame bytes, then decodes
 PNG inputs into bounded RGB8 buffers. An explicit bilinear RGB8-to-float32 NCHW

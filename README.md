@@ -1,10 +1,12 @@
-# Autonomy Simulation Lab
+# Navigation & Replay
 
 A browser simulator for planning and localization, with a separate C++/Python tool for replaying sensor recordings and comparing inference outputs.
 
+The repository, installed commands and published releases retain the Autonomy Simulation Lab name.
+
 **Status:** the documented browser simulator and retained native replay case study are complete within their stated scopes. Both tools are in maintenance for now. The native tool still lacks a packaged release and independent first-use validation. See the [scope and reopening criteria](ROADMAP.md#maintenance-policy).
 
-[Browser demo](https://kushrishi.github.io/autonomy-simulation-lab/) · [Native quickstart](native/USABILITY.md) · [Architecture](docs/architecture.md)
+[Browser demo](https://kushrishi.github.io/autonomy-simulation-lab/) · [Native quickstart](native/USABILITY.md) · [Measured replay comparison](https://kushrishi.com/projects/autonomy-simulation-lab) · [Architecture](docs/architecture.md)
 
 ## Browser simulator
 

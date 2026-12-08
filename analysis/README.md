@@ -1,6 +1,6 @@
 # Telemetry Analysis
 
-This folder contains Python scripts for analyzing telemetry exported from the Autonomy Simulation Lab.
+This folder contains Python scripts for analyzing telemetry exported from the Navigation & Replay simulator.
 
 The browser simulator can export telemetry as CSV or JSON. These files can be used to analyze:
 

@@ -689,7 +689,7 @@ function App() {
       <main className="app-shell">
         <header className="hero">
           <div>
-            <p className="eyebrow">Autonomy Simulation Lab</p>
+            <p className="eyebrow">Navigation &amp; Replay</p>
             <h1>Interactive Robot Navigation Simulator</h1>
             <p className="subtitle">
               Compare path planners, add noisy measurements and inspect
