@@ -46,5 +46,5 @@ The browser's main component still owns several related state transitions.
 Extract a component or hook when a concrete change needs an independently
 understandable lifecycle; a broad rewrite is unnecessary for native delivery.
 Current output-cleanup and artifact-recovery work is tracked in the
-[roadmap](../ROADMAP.md), with dated evidence in
-[native release acceptance](../native/RELEASE_READINESS_2026_10.md).
+[roadmap](../ROADMAP.md) and the
+[native release checklist](../native/RELEASE_READINESS_2026_10.md).
