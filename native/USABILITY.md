@@ -130,7 +130,7 @@ The bounded harness reports host, executable/model/recording identity, per-run
 p50/p95 verification, decode, preprocessing, inference and total latency,
 whole-command throughput, per-native-child CPU/peak RSS and exact-repeat comparisons.
 The fresh output directory retains each JSONL, stdout/stderr and `wait4` resource
-receipt, plus `report.json`. Previous children cannot inflate the per-run RSS.
+usage record, plus `report.json`. Previous children cannot inflate the per-run RSS.
 Failed runs retain evidence and `failed.json`; no automatic retry occurs.
 Measurements include native startup and use Linux/macOS `wait4`. Historical v1
 RSS used the harness-wide child high-water; do not retroactively reinterpret it.
@@ -153,13 +153,15 @@ import, two actual preprocessing executions, input-bound comparison and optional
 Rerun inspection. All adapter tools are included in the installation; no source
 checkout is needed. Rerun remains optional and is installed separately.
 
-## Desktop acceptance of the retained recording
+<a id="desktop-acceptance-of-the-retained-recording"></a>
+
+## Manual desktop check in Rerun
 
 Use the existing authorized 108-frame RRD and its inspection blueprint with
 Rerun 0.38.1. Keep the KITTI-derived recording, screenshots and paths private.
 Do not rerun inference or acquire another recording for this check. If the RRD
-or blueprint is unavailable on the inspection machine, recover the retained
-package first; representative screenshots are not a substitute.
+or blueprint is unavailable on the inspection machine, copy it there first;
+representative screenshots are not a substitute.
 
 Record the viewer version, OS, recording hash and whether a blueprint was used.
 Then perform these actions with ordinary mouse/keyboard input:

@@ -35,6 +35,6 @@ After legal acquisition, use the existing adapter as documented in
 [spatial adapter instructions](SPATIAL_ADAPTERS.md). [The 7 October validation record](REAL_SEQUENCE_VALIDATION_2026_10.md) documents
 complete real-sequence replay, MobileNet repeats and RRD export/reopen. Interactive
 viewer inspection by the maintainer is recorded in
-[native release acceptance](RELEASE_READINESS_2026_10.md); independent first-use
+[native release checklist](RELEASE_READINESS_2026_10.md); independent first-use
 and closing/reopening the viewer remain untested. Import/export has one
 warm-cache timing observation. No sensor fusion is claimed.

@@ -1,6 +1,6 @@
 # Project status
 
-The browser simulator and native replay tool are separate deliverables. The documented browser scope and retained native replay case study are complete. Both tools are in maintenance for now; native release readiness remains incomplete.
+The browser simulator and native replay tool are separate deliverables. The documented browser scope and the native replay case study are complete. Both tools are in maintenance for now; native release readiness remains incomplete.
 
 ## Completed work
 
@@ -8,15 +8,15 @@ The browser simulator and native replay tool are separate deliverables. The docu
 | --- | --- | --- |
 | Browser simulator v1.0.2 | Planning, localization, tests and telemetry export | Educational simulation, not a GNSS receiver or vehicle autonomy system. |
 | Native recording comparison | [Installed validation](native/INSTALLED_RECORDING_VALIDATION_2026_10_10.md) covers all 108 original frames and both preprocessing configurations | Same-workload engineering evidence, not perception accuracy or independent reproduction. |
-| Crop-aware preprocessing | [Case study](native/CONTROLLED_REPLAY_CASE_STUDY.md) records three matched pairs with exact output parity | Approximately 8.97% median whole-process time reduction on one host, model and workload. |
-| Recording recovery and viewer inspection | Accepted recordings recovered and inspected on the maintainer's Mac at six selected frames each | Maintainer inspection only; installation by a new user and reopening saved sessions were not tested. |
+| Crop-aware preprocessing | [Case study](native/CONTROLLED_REPLAY_CASE_STUDY.md) records three matched pairs with exact output parity | About 57.5% median preprocessing-stage reduction and 8.97% median whole-process time reduction on one host, model and workload. |
+| Recording recovery and viewer inspection | Both comparison recordings recovered and inspected on the maintainer's Mac at six selected frames each | Maintainer inspection only; installation by a new user and reopening saved sessions were not tested. |
 
 ## Outstanding limitations
 
-The native tool has no published release. Its [release-readiness record](native/RELEASE_READINESS_2026_10.md) documents the remaining work:
+The native tool has no published release. Its [release checklist](native/RELEASE_READINESS_2026_10.md) documents the remaining work:
 
 - Historical output residue is detected, but its original cause is unresolved.
-- The complete accepted viewer packet and the incomplete newer provenance packet must not be treated as the same artifact.
+- Two saved viewer bundles exist: an older complete one and a newer incomplete one. Only the older one is a complete record.
 - Installation by a new user and reopening saved viewer sessions have not been tested.
 - A fresh-machine installation and supported dependency matrix remain release requirements.
 

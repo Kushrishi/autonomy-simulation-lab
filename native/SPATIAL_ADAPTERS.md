@@ -4,7 +4,7 @@ These adapters keep visualization and dataset-specific parsing outside the C++
 core. They are tested with project-generated synthetic data and the complete authorized
 108-frame KITTI sequence; see [the evidence](REAL_SEQUENCE_VALIDATION_2026_10.md).
 The maintainer's interactive inspection is recorded in
-[current acceptance](RELEASE_READINESS_2026_10.md). Independent first-use and
+[release checklist](RELEASE_READINESS_2026_10.md). Independent first-use and
 closing/reopening the viewer remain untested.
 
 ## KITTI access boundary
@@ -12,7 +12,7 @@ closing/reopening the viewer remain untested.
 Official raw-data source: https://www.cvlibs.net/datasets/kitti/raw_data.php
 and policy: https://www.cvlibs.net/datasets/kitti/user_login.php.
 Current official downloads require registration, purpose declaration and login.
-Do not bypass this with mirrors. The owner supplied authorized access for the
+Do not bypass this with mirrors. The maintainer used registered access for the
 7 October acquisition. Dataset terms remain the user's
 responsibility at acquisition; raw data is never committed or packaged here.
 
@@ -91,4 +91,4 @@ Keep the transparent TSV manifest for this boundary. MCAP is a later adapter if
 real users/interoperability justify it; replacing the working format now would
 not answer a new engineering question. Native release readiness is assessed
 separately. Real data passed import/replay; the remaining desktop checks are
-listed in [current acceptance](RELEASE_READINESS_2026_10.md).
+listed in the [release checklist](RELEASE_READINESS_2026_10.md).
