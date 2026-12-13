@@ -97,9 +97,10 @@ outputs bit for bit, and removes three more kinds of discarded work:
    with the same double expression.
 
 `tests/test_preprocess_center_parity.cpp` keeps the previous implementation
-verbatim and requires `memcmp` equality of the float tensors on 120 images
-(16 fixed shapes including KITTI, portrait, 1080p and 1x1, 24 random shapes,
-three pixel patterns each) on both CI platforms. A deliberately altered
+verbatim and runs both on 120 images (16 fixed shapes including KITTI,
+portrait, 1080p and 1x1, 24 random shapes, three pixel patterns each). Both
+must reject the same inputs (12 here, from the allocation bound) and produce
+`memcmp`-equal float tensors on the other 108, on both CI platforms. A deliberately altered
 normalization (single-precision division) fails this test. The Pillow 12.3.0
 reference test is unchanged and still passes.
 
