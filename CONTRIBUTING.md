@@ -22,6 +22,7 @@ Linux and macOS CI cover the pinned CPU-inference
 path. Frame identity, bounded decoding, preprocessing parity and no-clobber
 output behavior are part of the supported contract.
 
+The `mcap_import` test needs `pip install mcap==1.7.0 Pillow==12.3.0`.
 Use small generated fixtures for tests. Keep recordings, downloaded models,
 large outputs and private inspection screenshots outside Git. Preserve failed
 outputs when diagnosing them; a detection guard does not establish the cause.
