@@ -35,6 +35,10 @@ with an openly reproducible 108-frame synthetic workload at KITTI camera size,
 55.4% to 56.0%)** and a **12.0% whole-process reduction (10.8% to 13.4%)**, with
 bit-identical model outputs in all 80 runs. Decode and inference, which the
 change does not touch, showed no reduction distinguishable from zero.
+A follow-up change that filters only the rows the crop reads and replaces an
+identity resample with exact table normalization brought preprocessing to
+**79.4% below the original (79.3% to 79.7%)** and whole-process time to **15.1%
+below (14.5% to 16.6%)**, still bit-identical.
 Method, limits and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md).
 
 ## 1. Route planner demo (browser)
