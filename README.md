@@ -103,9 +103,11 @@ Next steps:
   repo adds is checked input contracts, tested C++ preprocessing and the measured
   optimization above.
 - **[Foxglove](https://foxglove.dev) and ROS 2 bag tooling (rosbag2, MCAP)** are
-  for recording, playing back and visualizing robot logs. This tool does not read
-  or write MCAP or rosbag2 yet. Input is a TSV manifest of PNG frames, with a
-  KITTI importer (images and OXTS). There is no ROS integration.
+  for recording, playing back and visualizing robot logs. The [MCAP importer](native/MCAP_IMPORT.md)
+  turns a camera topic from an MCAP log (ROS 2 `sensor_msgs` Image or
+  CompressedImage, or Foxglove CompressedImage or RawImage) into a replay
+  manifest. It needs no ROS install. ROS 1 bags and rosbag2 SQLite files are
+  not read; convert them to MCAP first. The KITTI importer is unchanged.
 - **Not a simulator.** It replays recorded frames through a model; it does not
   simulate sensors or vehicles, and the browser demo is an educational planner.
 

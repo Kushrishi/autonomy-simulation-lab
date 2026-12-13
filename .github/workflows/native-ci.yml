@@ -53,8 +53,8 @@ jobs:
           python3 -m pip install clang-format==18.1.8
           clang-format --dry-run --Werror native/include/asl/*.hpp native/src/*.cpp native/tests/*.cpp
 
-      - name: Install pinned model-reference test dependency
-        run: python3 -m pip install Pillow==12.3.0
+      - name: Install pinned Python test dependencies (Pillow, mcap)
+        run: python3 -m pip install Pillow==12.3.0 mcap==1.7.0
 
       - name: Install pinned ONNX Runtime CPU
         run: |
