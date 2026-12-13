@@ -29,6 +29,14 @@ Source: [native/CONTROLLED_REPLAY_CASE_STUDY.md](native/CONTROLLED_REPLAY_CASE_S
 
 ![Three paired whole-process timing comparisons](docs/assets/publication/native-asl-wall-time-publication.png)
 
+**Open rerun with confidence intervals.** On a second host (cloud Xeon, 4 vCPU),
+with an openly reproducible 108-frame synthetic workload at KITTI camera size,
+40 randomized paired runs gave a **55.8% preprocessing reduction (exact 95% CI
+55.4% to 56.0%)** and a **12.0% whole-process reduction (10.8% to 13.4%)**, with
+bit-identical model outputs in all 80 runs. Decode and inference, which the
+change does not touch, showed no reduction distinguishable from zero.
+Method, limits and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md).
+
 ## 1. Route planner demo (browser)
 
 Open the [live demo](https://kushrishi.github.io/autonomy-simulation-lab/), or run it locally:
