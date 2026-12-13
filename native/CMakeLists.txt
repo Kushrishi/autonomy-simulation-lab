@@ -100,6 +100,12 @@ if(ASL_ONNXRUNTIME_ROOT)
     add_test(NAME model_preprocessing_parity COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/preprocess_center_reference.py $<TARGET_FILE:asl_preprocess_probe>)
 endif()
+add_test(NAME paired_statistics COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_paired_stats.py)
+if(ASL_ONNXRUNTIME_ROOT)
+    add_test(NAME paired_benchmark_workflow COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_paired_benchmark.py $<TARGET_FILE:asl-replay>)
+endif()
 add_test(NAME spatial_adapter_contract COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_spatial_adapter.py)
 
@@ -108,6 +114,7 @@ install(PROGRAMS tools/asl-example DESTINATION bin)
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE" DESTINATION share/asl-replay)
 install(FILES tools/example.py tools/compare.py tools/faults.py tools/benchmark.py tools/optimization_probe.py tools/compare_configurations.py
     tools/kitti_adapter.py tools/rerun_adapter.py
+    tools/paired_benchmark.py tools/paired_stats.py tools/make_open_workload.py
     DESTINATION share/asl-replay/tools)
 install(DIRECTORY examples/synthetic DESTINATION share/asl-replay/examples)
 install(FILES tests/fixtures/channel_means.onnx DESTINATION share/asl-replay/tests/fixtures)
