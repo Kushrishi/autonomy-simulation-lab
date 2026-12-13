@@ -81,6 +81,45 @@ pinned), Linux x86_64, GCC 13.3.0 Release, ONNX Runtime 1.30.0 CPU, one thread,
 graph optimization disabled. Summary, per-run timings and per-pair ratios:
 [docs/assets/paired-benchmark/v0v1.json](../docs/assets/paired-benchmark/v0v1.json).
 
+## Result: crop rows and direct normalization (this change)
+
+The second optimization keeps the `asl-imagenet-center-v1` contract and its
+outputs bit for bit, and removes three more kinds of discarded work:
+
+1. the horizontal pass now filters only the source rows that the crop's
+   vertical kernels read (about 330 of 375 rows for KITTI geometry) instead of
+   every row;
+2. filter coefficients are built only for the 224 output columns and rows that
+   survive the crop, not for the whole 848x256 resize;
+3. the final 224 to 224 "resize" inside normalization was an identity bilinear
+   resample. With zero interpolation weights it reduces exactly to
+   `(v / 255 - mean) / std`, so it is now a 256-entry table per channel built
+   with the same double expression.
+
+`tests/test_preprocess_center_parity.cpp` keeps the previous implementation
+verbatim and requires `memcmp` equality of the float tensors on 120 images
+(16 fixed shapes including KITTI, portrait, 1080p and 1x1, 24 random shapes,
+three pixel patterns each) on both CI platforms. A deliberately altered
+normalization (single-precision division) fails this test. The Pillow 12.3.0
+reference test is unchanged and still passes.
+
+Same host and settings, 40 pairs each:
+
+| Comparison | Measure | Median reduction | Exact 95% CI (96.2%) | Pairs faster |
+| --- | --- | --- | --- | --- |
+| PR #39 vs this change (seed 102) | Preprocessing stage | **53.96%** | 53.09% to 54.46% | 40/40 |
+| | Whole process | **5.15%** | 2.81% to 7.06% | 35/40 |
+| | Decode / inference (controls) | -0.25% / 0.06% | -1.22 to 1.14 / -2.71 to 2.69 | 19/40, 20/40 |
+| Before PR #39 vs this change (seed 103) | Preprocessing stage | **79.39%** | 79.30% to 79.70% | 40/40 |
+| | Whole process | **15.10%** | 14.45% to 16.60% | 40/40 |
+| | Decode / inference (controls) | 0.16% / 0.42% | -0.56 to 0.54 / -1.21 to 2.11 | 22/40, 21/40 |
+
+Median preprocessing time over 108 frames fell from 555 ms (before PR #39) to
+249 ms (PR #39) to 114 ms (this change), about 1.05 ms per frame. Every measured
+run reproduced the reference outputs exactly. Data:
+[v1v2.json](../docs/assets/paired-benchmark/v1v2.json) and
+[v0v2.json](../docs/assets/paired-benchmark/v0v2.json).
+
 ## Limits
 
 - One host, one compiler and one synthetic workload per result. The interval
