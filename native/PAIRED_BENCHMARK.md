@@ -121,9 +121,43 @@ run reproduced the reference outputs exactly. Data:
 [v1v2.json](../docs/assets/paired-benchmark/v1v2.json) and
 [v0v2.json](../docs/assets/paired-benchmark/v0v2.json).
 
+## Result: real KITTI frames, same cloud host
+
+The same three comparisons were rerun on the real recording used by the
+original case study: KITTI raw `2011_09_26_drive_0001_sync`, left colour camera,
+all 108 frames, imported with `kitti_adapter.py`. The resulting manifest hash
+(`54fc829e...8063`) is identical to the original study's, so these are the same
+inputs. The archives came from the official KITTI download host
+(`2011_09_26_drive_0001_sync.zip` SHA-256 `7827a821...8458`,
+`2011_09_26_calib.zip` `e0108cfd...12e0`). They are not redistributed here;
+KITTI is CC BY-NC-SA 3.0 (see [ACQUISITION.md](ACQUISITION.md)).
+
+Platform: the same Intel Xeon 2.30 GHz cloud container (Linux x86_64, 4 vCPU,
+not isolated), GCC 13.3.0 Release, ONNX Runtime 1.30.0 CPU, one thread. This is
+not the original study's host and not Apple silicon. 40 pairs each.
+
+| Comparison | Preprocessing (exact 95% CI) | Whole process (exact 95% CI) | Pairs faster (whole) |
+| --- | --- | --- | --- |
+| Before PR #39 vs PR #39 (seed 201) | **56.74%** (54.03 to 57.54) | **8.46%** (7.10 to 11.39) | 36/40 |
+| PR #39 vs PR #64 (seed 202) | **54.15%** (51.97 to 55.67) | **2.51%** (0.37 to 4.24) | 30/40 |
+| Before PR #39 vs PR #64 (seed 203) | **80.11%** (78.82 to 80.80) | **12.98%** (10.25 to 15.12) | 40/40 |
+
+Decode and inference intervals included zero in all three comparisons. Every
+measured run reproduced the reference MobileNetV2 outputs exactly. Median
+preprocessing over the 108 frames went from about 833 to 375 to 175 ms.
+
+The PR #39 result agrees with the original three-pair study on another host
+(57.5% preprocessing, 8.97% whole process): both of its medians lie inside
+these intervals. PR #64's whole-process gain on real frames is smaller than on
+the synthetic workload (2.5% against 5.2%), because real PNG decode takes a
+larger share of each run. Data:
+[kitti-v0v1.json](../docs/assets/paired-benchmark/kitti-v0v1.json),
+[kitti-v1v2.json](../docs/assets/paired-benchmark/kitti-v1v2.json),
+[kitti-v0v2.json](../docs/assets/paired-benchmark/kitti-v0v2.json).
+
 ## Limits
 
-- One host, one compiler and one synthetic workload per result. The interval
+- One host and one compiler; one synthetic workload and one 108-frame KITTI recording. The interval
   covers repeated runs of this setup, not other machines or recordings.
 - The container was not CPU-isolated. Randomized balanced ordering keeps noise
   from favouring either arm but does not remove it.
