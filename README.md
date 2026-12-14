@@ -39,6 +39,10 @@ A follow-up change that filters only the rows the crop reads and replaces an
 identity resample with exact table normalization brought preprocessing to
 **79.4% below the original (79.3% to 79.7%)** and whole-process time to **15.1%
 below (14.5% to 16.6%)**, still bit-identical.
+On the original real KITTI recording (same 108 frames, same cloud host),
+the current code is **80.1% faster in preprocessing (78.8% to 80.8%)** and
+**13.0% faster overall (10.3% to 15.1%)** than the pre-optimization code, and
+the PR #39 rerun (56.7%, 8.5%) brackets the original three-pair medians.
 Method, limits and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md).
 
 ## 1. Route planner demo (browser)
