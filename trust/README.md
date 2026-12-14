@@ -1,6 +1,6 @@
 # How far to trust Navigation & Replay
 
-**Faster image processing for recorded driving data, checked to give identical results.**
+**Can image preparation for a vision model run faster without changing a single output?**
 
 Each result below says what was measured, the number, how uncertain it is, what data it was checked on and what it does not show. Every number is read from the result file that produced it by [`check.py`](check.py), which runs with the tests, so this page cannot drift from the results. Machine-readable version: [`report.json`](report.json). The same format is used in all of Kush Rishi's projects: [kushrishi.com/trust](https://kushrishi.com/trust).
 
