@@ -1,0 +1,118 @@
+name: Native package
+
+# Builds a relocatable Release install of the replay tool per platform, then unpacks
+# it on a separate clean runner that has no compiler, CMake or source checkout and
+# runs the installed example. Packages are kept as workflow artifacts; nothing is
+# published as a release.
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "native/**"
+      - ".github/workflows/native-package.yml"
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/native-package.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build / ${{ matrix.runtime }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            runtime: linux-x64
+          - os: macos-15
+            runtime: osx-arm64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install libpng (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libpng-dev
+
+      - name: Install libpng (macOS)
+        if: runner.os == 'macOS'
+        run: brew install libpng
+
+      - name: Prepare pinned ONNX Runtime CPU
+        run: |
+          curl --fail --location --retry 3 -o ort.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.30.0/microsoft.ml.onnxruntime.1.30.0.nupkg
+          python3 native/tools/prepare_onnxruntime.py ort.nupkg '${{ matrix.runtime }}' "$RUNNER_TEMP/onnxruntime"
+
+      - name: Build, test and install
+        run: |
+          python3 -m pip install Pillow==12.3.0 mcap==1.7.0
+          cmake -S native -B build -DCMAKE_BUILD_TYPE=Release \
+            -DASL_ONNXRUNTIME_ROOT="$RUNNER_TEMP/onnxruntime" -DASL_BUNDLE_ONNXRUNTIME=ON
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+          cmake --install build --prefix "asl-replay-${{ matrix.runtime }}"
+
+      - name: Package
+        run: |
+          name="asl-replay-${{ matrix.runtime }}"
+          cp native/BINARY_PACKAGE.md "$name/README.md"
+          echo "${GITHUB_SHA}" > "$name/share/asl-replay/SOURCE_COMMIT"
+          tar -czf "$name.tar.gz" "$name"
+          shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256"
+          cat "$name.tar.gz.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asl-replay-${{ matrix.runtime }}
+          path: |
+            asl-replay-${{ matrix.runtime }}.tar.gz
+            asl-replay-${{ matrix.runtime }}.tar.gz.sha256
+          retention-days: 90
+          if-no-files-found: error
+
+  fresh-machine:
+    name: First use / ${{ matrix.runtime }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            runtime: linux-x64
+          - os: macos-15
+            runtime: osx-arm64
+    steps:
+      # No checkout, no compiler setup and no ONNX Runtime download: only the package.
+      - uses: actions/download-artifact@v4
+        with:
+          name: asl-replay-${{ matrix.runtime }}
+
+      - name: Verify, unpack and run the installed example
+        run: |
+          name="asl-replay-${{ matrix.runtime }}"
+          shasum -a 256 -c "$name.tar.gz.sha256"
+          mkdir "unpacked here"
+          tar -xzf "$name.tar.gz" -C "unpacked here"
+          cd "unpacked here/$name"
+          ./bin/asl-replay --help > /dev/null
+          python3 ./bin/asl-example "$RUNNER_TEMP/first-use" > summary.json
+          python3 - <<'PY'
+          import json
+          summary = json.load(open("summary.json"))
+          assert summary["exact_repeat_passed"] is True, summary
+          assert summary["detected_fault_frames"] == ["f0"], summary
+          assert summary["executed_configuration_changed_frames"] == ["f0", "f1"], summary
+          print("first use ok:", json.dumps(summary, indent=1))
+          PY
