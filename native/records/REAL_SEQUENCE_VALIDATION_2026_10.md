@@ -4,7 +4,7 @@ The complete official synced/rectified **2011_09_26_drive_0001_sync** recording 
 
 ## Identity and selection
 
-Acquired through the authenticated official [KITTI Raw page](https://www.cvlibs.net/datasets/kitti/raw_data.php), not a mirror. The original archive bytes remain local. Independent noncommercial research; KITTI attribution and its published CC BY-NC-SA 3.0 context apply. Cite Geiger et al., *Vision meets Robotics: The KITTI Dataset*, IJRR 2013; see [acquisition and terms](ACQUISITION.md).
+Acquired through the authenticated official [KITTI Raw page](https://www.cvlibs.net/datasets/kitti/raw_data.php), not a mirror. The original archive bytes remain local. Independent noncommercial research; KITTI attribution and its published CC BY-NC-SA 3.0 context apply. Cite Geiger et al., *Vision meets Robotics: The KITTI Dataset*, IJRR 2013; see [acquisition and terms](../ACQUISITION.md).
 
 | Official archive | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -24,7 +24,7 @@ The trajectory uses WGS84 geodetic → ECEF → ENU at the first OXTS position. 
 
 ## Replay, faults and performance
 
-Source implementation for the initial run: main 85da883 plus the inventory change now merged in PR16 (`bcc0072689ad10996135fd6342ac916276896158`). C++ Release build: GNU 13.3.0, libpng 1.6.43, zlib 1.3; Linux 6.18.44 x86_64 / glibc 2.39; Python 3.12.14. Native core remains independent of Rerun. Pinned MobileNet artifact, ONNX Runtime 1.30.0 CPU, sequential execution, one intra/inter thread, graph optimization disabled, and `asl-imagenet-center-v1` are as specified in [INFERENCE.md](INFERENCE.md).
+Source implementation for the initial run: main 85da883 plus the inventory change now merged in PR16 (`bcc0072689ad10996135fd6342ac916276896158`). C++ Release build: GNU 13.3.0, libpng 1.6.43, zlib 1.3; Linux 6.18.44 x86_64 / glibc 2.39; Python 3.12.14. Native core remains independent of Rerun. Pinned MobileNet artifact, ONNX Runtime 1.30.0 CPU, sequential execution, one intra/inter thread, graph optimization disabled, and `asl-imagenet-center-v1` are as specified in [INFERENCE.md](../INFERENCE.md).
 
 Three complete 108-frame runs produced exactly equal output vectors and identities (latencies excluded). General comparison tolerance was declared at atol=rtol=1e-6 before real evaluation; the repeat audit used both zero. No cross-machine bitwise claim follows.
 
@@ -60,6 +60,6 @@ Rerun 0.38.1 exported all 108 verified image snapshots with frame/elapsed timest
 
 All eleven Release CTests and all eleven ASan/UBSan CTests passed locally (LeakSanitizer disabled because unavailable in Work); synthetic fixtures remain the CI contract. PR16 Linux/macOS native and browser CI passed. Real KITTI data is not a CI dependency.
 
-Follow [USABILITY.md](USABILITY.md), then the adapter command in [SPATIAL_ADAPTERS.md](SPATIAL_ADAPTERS.md) with `--limit 1000` to include the full short sequence. Use the pinned MobileNet contract, compare repeated records, and export with the optional Rerun adapter. Outputs refuse clobbering. Keep archives, source files, generated result payloads and RRDs outside public review artifacts.
+Follow [USABILITY.md](../USABILITY.md), then the adapter command in [SPATIAL_ADAPTERS.md](../SPATIAL_ADAPTERS.md) with `--limit 1000` to include the full short sequence. Use the pinned MobileNet contract, compare repeated records, and export with the optional Rerun adapter. Outputs refuse clobbering. Keep archives, source files, generated result payloads and RRDs outside public review artifacts.
 
 No native release/tag, rename or additional perception workload is authorized by this evidence. Complete local viewer QA and durable data handoff before calling the real-data milestone fully closed or considering the next workload decision.

@@ -2,9 +2,9 @@
 
 These adapters keep visualization and dataset-specific parsing outside the C++
 core. They are tested with project-generated synthetic data and the complete authorized
-108-frame KITTI sequence; see [the evidence](REAL_SEQUENCE_VALIDATION_2026_10.md).
+108-frame KITTI sequence; see [the evidence](records/REAL_SEQUENCE_VALIDATION_2026_10.md).
 The maintainer's interactive inspection is recorded in
-[release checklist](RELEASE_READINESS_2026_10.md). Independent first-use and
+[release checklist](records/RELEASE_READINESS_2026_10.md). Independent first-use and
 closing/reopening the viewer remain untested.
 
 ## KITTI access boundary
@@ -91,4 +91,4 @@ Keep the transparent TSV manifest for this boundary. MCAP is a later adapter if
 real users/interoperability justify it; replacing the working format now would
 not answer a new engineering question. Native release readiness is assessed
 separately. Real data passed import/replay; the remaining desktop checks are
-listed in the [release checklist](RELEASE_READINESS_2026_10.md).
+listed in the [release checklist](records/RELEASE_READINESS_2026_10.md).

@@ -1,7 +1,7 @@
 # Native release acceptance
 
 Updated 10 October 2026. The browser v1.0.0 release is separate; no native release
-has been published. [Roadmap](../ROADMAP.md) defines the execution order.
+has been published. [Roadmap](../../docs/status.md) defines the execution order.
 
 | Requirement | Evidence | Remaining work |
 | --- | --- | --- |
@@ -15,8 +15,8 @@ has been published. [Roadmap](../ROADMAP.md) defines the execution order.
 
 ## Acceptance procedure
 
-Use the [installed walkthrough](INSTALLED_RECORDING_WORKFLOW.md) and
-[desktop checklist](USABILITY.md#desktop-acceptance-of-the-retained-recording).
+Use the [installed walkthrough](../INSTALLED_RECORDING_WORKFLOW.md) and
+[desktop checklist](../USABILITY.md#desktop-acceptance-of-the-retained-recording).
 Record the platform, versions, artifact identity and each actual failure. A
 successful test suite or SDK timeline readback is not a human-usability result.
 Preserve existing outputs when a step fails; do not erase residue or rerun the

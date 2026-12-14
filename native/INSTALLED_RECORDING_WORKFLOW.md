@@ -102,7 +102,7 @@ To inspect a saved graphical recording, scrub to the beginning, middle and end, 
 The relocated installation test runs both configurations on the bundled synthetic
 recording with the original ONNX Runtime directory unavailable, then validates
 candidate-to-comparison viewer preparation using installed tools only. It needs
-no Rerun dependency for that boundary check. The subsequent [installed real-recording validation](INSTALLED_RECORDING_VALIDATION_2026_10_10.md)
+no Rerun dependency for that boundary check. The subsequent [installed real-recording validation](records/INSTALLED_RECORDING_VALIDATION_2026_10_10.md)
 executed both configurations on all 108 recovered real frames, exported and
 verified the candidate recording, and prepared its viewer layout. The maintainer
 inspected both retained recordings in Rerun 0.38.1 on an

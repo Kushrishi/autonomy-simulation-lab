@@ -27,7 +27,7 @@ matching system library. This was a tested setup step, not a clean-OS install.
 The installation was relocated before execution. The original ONNX Runtime
 extraction directory was made unavailable, and commands ran from an unrelated
 working directory using only installed tools. The pinned MobileNetV2 model
-and its SHA-256 are specified in [INFERENCE.md](INFERENCE.md).
+and its SHA-256 are specified in [INFERENCE.md](../INFERENCE.md).
 
 ## Measured behavior
 
