@@ -1,7 +1,7 @@
 {
   "format": "trust-report/1",
   "project": "Navigation & Replay",
-  "question": "Faster image processing for recorded driving data, checked to give identical results.",
+  "question": "Can image preparation for a vision model run faster without changing a single output?",
   "next_check": "Repeat the 40-pair benchmark on Apple silicon and on a second driving recording, run by someone other than the author.",
   "claims": [
     {

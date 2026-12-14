@@ -8,7 +8,6 @@ authors:
     orcid: "https://orcid.org/0009-0005-5799-1268"
 repository-code: "https://github.com/Kushrishi/autonomy-simulation-lab"
 url: "https://kushrishi.com"
-abstract: >-
-  Navigation & Replay: a browser simulator for path planning and localization, and a separate C++/Python runner for comparing outputs from recorded sensor inputs.
+abstract: "A C++ and Python tool that replays recorded camera data through a model to check that a code change keeps every output the same, plus a browser route-planning simulator."
 license: MIT
 version: "1.0.2"
