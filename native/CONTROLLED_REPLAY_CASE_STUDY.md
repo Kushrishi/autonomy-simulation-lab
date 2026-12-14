@@ -49,8 +49,8 @@ and the measured exact-parity optimization. Keep it a bounded case study and
 utility; more sensors/models/dashboards require an actual engineering need.
 
 See [the installed workflow](INSTALLED_RECORDING_WORKFLOW.md),
-[retained installed evidence](INSTALLED_RECORDING_VALIDATION_2026_10_10.md), and
-[release readiness](RELEASE_READINESS_2026_10.md). Dataset and original output
+[retained installed evidence](records/INSTALLED_RECORDING_VALIDATION_2026_10_10.md), and
+[release readiness](records/RELEASE_READINESS_2026_10.md). Dataset and original output
 payloads remain privately retained; obtain KITTI under its own terms rather than
 redistributing it. The independently recomputed owner review is a separate
 restricted-evidence review, not an open-data reproducibility claim.

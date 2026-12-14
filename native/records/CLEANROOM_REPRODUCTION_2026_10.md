@@ -14,7 +14,7 @@ SHA-256 matches the documented `a5ed5a3c…3b3fd` identity. No protected input e
 
 ## Commands and observed friction
 
-Follow [USABILITY.md](USABILITY.md). The reproduction used:
+Follow [USABILITY.md](../USABILITY.md). The reproduction used:
 
 ```bash
 python3 -m venv /local/asl-python

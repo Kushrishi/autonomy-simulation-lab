@@ -28,6 +28,6 @@ large outputs and private inspection screenshots outside Git. Preserve failed
 outputs when diagnosing them; a detection guard does not establish the cause.
 Changes to installation must also work after relocating the installed directory.
 
-The [roadmap](ROADMAP.md) and [native release checklist](native/RELEASE_READINESS_2026_10.md)
+The [project status](docs/status.md) and [native release checklist](native/records/RELEASE_READINESS_2026_10.md)
 identify current work. Source uses the MIT license; retain notices for third-party
 libraries and check dataset/model terms separately.

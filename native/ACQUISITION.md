@@ -32,9 +32,9 @@ and registration conditions yourself; don't assume commercial or employer use.
 This project does not redistribute KITTI data. No mirror bypass is supported.
 
 After legal acquisition, use the existing adapter as documented in
-[spatial adapter instructions](SPATIAL_ADAPTERS.md). [The 7 October validation record](REAL_SEQUENCE_VALIDATION_2026_10.md) documents
+[spatial adapter instructions](SPATIAL_ADAPTERS.md). [The 7 October validation record](records/REAL_SEQUENCE_VALIDATION_2026_10.md) documents
 complete real-sequence replay, MobileNet repeats and RRD export/reopen. Interactive
 viewer inspection by the maintainer is recorded in
-[native release checklist](RELEASE_READINESS_2026_10.md); independent first-use
+[native release checklist](records/RELEASE_READINESS_2026_10.md); independent first-use
 and closing/reopening the viewer remain untested. Import/export has one
 warm-cache timing observation. No sensor fusion is claimed.
