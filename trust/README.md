@@ -13,7 +13,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does the 8-bit model give the same answer as the float model where the float model was sure?](#int8-confident-agreement) | Shown | Level 3, held-out data |
 | [How much faster is inference with the 8-bit model?](#int8-inference-speed) | Shown | Level 2, development data |
 
-**Next check:** Repeat the 40-pair benchmark on Apple silicon and on a second driving recording, run by someone other than the author.
+**Next check:** Repeat the 40-pair benchmark on real KITTI frames on Apple silicon and on a second driving recording, run by someone other than the author.
 
 <a id="preprocessing-speed"></a>
 

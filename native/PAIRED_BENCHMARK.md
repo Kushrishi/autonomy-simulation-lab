@@ -174,10 +174,48 @@ host builds both arms itself; the baseline is the candidate tree with
 machines, so their whole-process numbers are noisier than a dedicated host; the
 paired, randomized design keeps that noise from favouring either arm.
 
+## Result: Apple silicon (M3 Max), open workload
+
+The same "before PR #39 vs PR #64" comparison, run on a dedicated Apple
+silicon laptop instead of a hosted runner, with the steps of the cross-host
+workflow done by hand: candidate `cff64e6`, baseline the same tree with
+`preprocess_center.cpp` from `b010ca0`, both built Release with Apple clang
+21.0.0, ONNX Runtime 1.30.0 `osx-arm64` staged by `prepare_onnxruntime.py`,
+the open synthetic workload (manifest SHA-256 `8282ce58...0ce0b`), pinned
+MobileNetV2, 40 pairs, 2 warm-ups per arm, seed 101.
+
+| Measure | Median reduction | Exact 95% CI (96.2%) | Pairs faster |
+| --- | --- | --- | --- |
+| Preprocessing stage, summed over 108 frames | **81.70%** | 81.63% to 81.79% | 40/40 |
+| Whole process (includes startup) | **12.80%** | 12.21% to 13.31% | 40/40 |
+| Decode stage (negative control) | -0.55% | -1.09% to -0.04% | 13/40 |
+| Inference stage (negative control) | -0.69% | -1.11% to 0.02% | 15/40 |
+
+All 80 measured runs (and 4 warm-ups) reproduced the reference outputs exactly.
+Median preprocessing over the 108 frames fell from 335 ms to 61 ms (about
+0.57 ms per frame); median whole-process wall time fell from 2.02 s to 1.76 s.
+AB-order and BA-order whole-process medians were 12.4% and 13.3%.
+
+The preprocessing reduction is close to the x86-64 cloud host's (79.4%, 79.3
+to 79.7), so the change carries over to Arm and Apple clang. The decode
+control's interval just excludes zero: the candidate was about 0.5% slower at
+PNG decode, which it does not touch. By the rule above that points at host
+noise. A 0.5% shift is small next to the 82% effect, but it is reported rather
+than explained away. Likely causes are thermal or frequency changes on an
+unisolated laptop and the different memory layout of the two binaries; this
+run cannot tell them apart.
+
+Environment: MacBook Pro, Apple M3 Max (10 performance + 4 efficiency cores),
+36 GB, macOS 26.6.2, on AC power, other apps open, no core pinning (macOS does
+not offer it). ONNX Runtime CPU, one thread, graph optimization disabled.
+Data: [cross-host/osx-arm64-m3-max.json](../docs/assets/paired-benchmark/cross-host/osx-arm64-m3-max.json).
+
 ## Limits
 
-- One host and one compiler; one synthetic workload and one 108-frame KITTI recording. The interval
-  covers repeated runs of this setup, not other machines or recordings.
+- Two hosts, two compilers and two CPU architectures for the open workload; real KITTI
+  frames on one x86-64 host only. The intervals cover repeated runs of each setup, not
+  other machines or recordings.
+- Both hosts were run by the author's own setup; no independent rerun yet.
 - The container was not CPU-isolated. Randomized balanced ordering keeps noise
   from favouring either arm but does not remove it.
 - No accuracy, safety or perception-quality claim; outputs are only checked to
