@@ -8,7 +8,7 @@
 
 Two independent tools in one repository. A **browser route planner** for learning how path-planning algorithms behave, and a **native replay tool** that runs the same camera recording through two versions of image preprocessing and reports whether the model's outputs or speed changed.
 
-[Live demo](https://kushrishi.github.io/autonomy-simulation-lab/) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
+[Live demo](https://kushrishi.github.io/autonomy-simulation-lab/) · [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
 ![Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.](docs/assets/overview.png)
 
@@ -16,7 +16,7 @@ Two independent tools in one repository. A **browser route planner** for learnin
 
 ## Result
 
-Rewriting the C++ preprocessing so it skips pixels the model never sees made that stage **80.1% faster** (95% CI 78.8 to 80.8) and the whole run **13.0% faster** (10.3 to 15.1), with **bit-identical model outputs** in every run.
+Rewriting the C++ preprocessing so it skips pixels the model never sees made that stage **80.1% faster** (95% CI 78.8 to 80.8) and the whole run **13.0% faster** (10.2 to 15.1), with **bit-identical model outputs** in every run.
 
 - Measured on a real 108-frame KITTI driving recording, 40 randomized pairs of runs, one cloud host (4 vCPU Xeon), MobileNetV2 on ONNX Runtime CPU with one thread.
 - Decode and inference, which the change does not touch, showed no measurable change (their intervals include zero). That is a built-in check that the method is not picking up host noise.
