@@ -158,6 +158,28 @@ def main(binary):
         for row in basic_rows:
             row["graph_optimization"] = "disabled"
         assert not compare.compare(base, basic_rows)["changed_frames"]
+        extended_path = folder / "extended.jsonl"
+        extended = subprocess.run(
+            [
+                binary,
+                "run",
+                str(manifest),
+                "--model",
+                str(model),
+                "--model-sha",
+                digest,
+                "--graph-optimization",
+                "extended",
+                "--out",
+                str(extended_path),
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        assert extended.returncode == 0, extended.stderr
+        extended_rows = compare.load(extended_path)
+        assert all(row["graph_optimization"] == "extended" for row in extended_rows)
         invalid_path = folder / "invalid-graph.jsonl"
         invalid = subprocess.run(
             [

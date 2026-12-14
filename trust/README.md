@@ -10,6 +10,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
 | [Could host noise explain the speed-up?](#untouched-stage) | Shown | Level 2, development data |
 | [Can anyone rerun it without the licensed driving data?](#open-workload) | Shown | Level 1, simulated |
+| [Does the 8-bit model give the same answer as the float model where the float model was sure?](#int8-confident-agreement) | Shown | Level 3, held-out data |
+| [How much faster is inference with the 8-bit model?](#int8-inference-speed) | Shown | Level 2, development data |
 
 **Next check:** Repeat the 40-pair benchmark on Apple silicon and on a second driving recording, run by someone other than the author.
 
@@ -68,6 +70,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): 108 generated 1242 by 375 pixel frames (make_open_workload.py). Plan not fixed in advance. |
 | Does not show | Synthetic images only stand in for timing, not for content. |
 | Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="int8-confident-agreement"></a>
+
+## Does the 8-bit model give the same answer as the float model where the float model was sure?
+
+**Shown.** Almost always: 181 of 182 such frames on eight driving recordings not used to build or choose it.
+
+| | |
+| --- | --- |
+| Number | 99.5 %: share of frames with the same top class, among frames where the float model's top-class probability was at least 0.5 |
+| Uncertainty | 95% interval: 97.0 to 100.0 % (exact Clopper-Pearson interval over frames) |
+| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): KITTI drives 0001, 0002, 0005, 0013, 0014, 0017, 0018, 0019 (1,662 frames), kept aside from calibration and recipe choice. Plan fixed before the result was seen. |
+| Does not show | Over all frames agreement is 80.7% (78.7 to 82.6), below a 95% limit. Agreement between models, not with ground truth. One ImageNet classifier on one CPU. |
+| Details | [native/INT8_FIDELITY.md](../native/INT8_FIDELITY.md) |
+
+<a id="int8-inference-speed"></a>
+
+## How much faster is inference with the 8-bit model?
+
+**Shown.** About two thirds less inference time per frame, faster in all 20 paired runs.
+
+| | |
+| --- | --- |
+| Number | 67.2 %: median per-run reduction in total inference time, 8-bit against float, both at graph optimization extended |
+| Uncertainty | 95% interval: 66.2 to 68.5 % (exact order-statistic interval over 20 randomized pairs) |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): KITTI drive_0001, 108 frames, one 4-core cloud host. Plan not fixed in advance. |
+| Does not show | One host and one ONNX Runtime version; Apple silicon untested. Whole-run wall time fell less: 31.0%. |
+| Details | [native/INT8_FIDELITY.md](../native/INT8_FIDELITY.md) |
 
 ## Evidence levels
 
