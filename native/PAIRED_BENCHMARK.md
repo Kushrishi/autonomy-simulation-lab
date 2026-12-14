@@ -161,6 +161,19 @@ larger share of each run. Data:
 [kitti-v1v2.json](../docs/assets/paired-benchmark/kitti-v1v2.json),
 [kitti-v0v2.json](../docs/assets/paired-benchmark/kitti-v0v2.json).
 
+## Cross-host rerun
+
+`.github/workflows/cross-host-benchmark.yml` (run by hand) repeats the
+"before PR #39 vs PR #64" comparison on GitHub-hosted Apple silicon
+(`macos-15`), Arm Linux (`ubuntu-24.04-arm`) and x86-64 Linux runners, on the
+open synthetic workload with the same model, runtime, seed and 40 pairs. Each
+host builds both arms itself; the baseline is the candidate tree with
+`preprocess_center.cpp` restored from `b010ca0`. Results are pushed to a
+`cross-host-results-<run>` branch and land in
+`docs/assets/paired-benchmark/cross-host/`. Hosted runners are shared virtual
+machines, so their whole-process numbers are noisier than a dedicated host; the
+paired, randomized design keeps that noise from favouring either arm.
+
 ## Limits
 
 - One host and one compiler; one synthetic workload and one 108-frame KITTI recording. The interval

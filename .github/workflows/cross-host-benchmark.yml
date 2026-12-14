@@ -1,0 +1,136 @@
+name: Cross-host paired benchmark
+
+# Reruns the paired benchmark (native/PAIRED_BENCHMARK.md) on GitHub-hosted
+# machines other than the original cloud host: Apple silicon, Arm Linux and
+# x86-64 Linux. Baseline = this commit with native/src/preprocess_center.cpp
+# restored to its state before the two crop optimizations (commit b010ca0, as in
+# the "Before PR #39 vs PR #64" comparison); candidate = this commit. Open synthetic workload, pinned
+# MobileNetV2 and ONNX Runtime 1.30.0, 40 randomized balanced pairs.
+# Results are pushed to a branch cross-host-results-<run id> for review.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "Measured pairs per host"
+        default: "40"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  BASELINE_COMMIT: b010ca0252ec62d5d8111fe2088a7671fc5d5ddf
+  MODEL_URL: https://media.githubusercontent.com/media/onnx/models/main/validated/vision/classification/mobilenet/model/mobilenetv2-12.onnx
+  MODEL_SHA: c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5
+
+jobs:
+  bench:
+    name: Benchmark / ${{ matrix.runtime }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            runtime: osx-arm64
+          - os: ubuntu-24.04-arm
+            runtime: linux-arm64
+          - os: ubuntu-latest
+            runtime: linux-x64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install libpng (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libpng-dev
+
+      - name: Install libpng (macOS)
+        if: runner.os == 'macOS'
+        run: brew install libpng
+
+      - name: Stage pinned ONNX Runtime
+        run: |
+          curl --fail --location --retry 3 -o ort.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.30.0/microsoft.ml.onnxruntime.1.30.0.nupkg
+          python3 native/tests/test_prepare_onnxruntime.py ort.nupkg '${{ matrix.runtime }}'
+          python3 native/tools/prepare_onnxruntime.py ort.nupkg '${{ matrix.runtime }}' "$RUNNER_TEMP/ort"
+
+      - name: Check out the baseline tree
+        run: |
+          git worktree add "$RUNNER_TEMP/baseline" HEAD
+          git show "$BASELINE_COMMIT:native/src/preprocess_center.cpp" \
+            > "$RUNNER_TEMP/baseline/native/src/preprocess_center.cpp"
+
+      - name: Build baseline and candidate (Release)
+        run: |
+          for arm in baseline candidate; do
+            if [ "$arm" = baseline ]; then src="$RUNNER_TEMP/baseline/native"; else src=native; fi
+            cmake -S "$src" -B "$RUNNER_TEMP/build-$arm" -DCMAKE_BUILD_TYPE=Release \
+              -DASL_ONNXRUNTIME_ROOT="$RUNNER_TEMP/ort"
+            cmake --build "$RUNNER_TEMP/build-$arm" --parallel --target asl-replay
+          done
+
+      - name: Fetch and verify the pinned model
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/model.onnx" "$MODEL_URL"
+          python3 -c "import hashlib,sys; d=hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest(); assert d==sys.argv[2], d" "$RUNNER_TEMP/model.onnx" "$MODEL_SHA"
+
+      - name: Run the paired benchmark
+        run: |
+          python3 native/tools/make_open_workload.py "$RUNNER_TEMP/workload"
+          python3 native/tools/paired_benchmark.py \
+            "$RUNNER_TEMP/build-baseline/asl-replay" "$RUNNER_TEMP/build-candidate/asl-replay" \
+            "$RUNNER_TEMP/workload/manifest.tsv" "$RUNNER_TEMP/model.onnx" "$RUNNER_TEMP/evidence" \
+            --model-sha "$MODEL_SHA" --pairs '${{ inputs.pairs }}' --warmup 2 --seed 101
+          mkdir -p out
+          cp "$RUNNER_TEMP/evidence/report.json" "out/${{ matrix.runtime }}.json"
+          python3 - "$BASELINE_COMMIT" "$GITHUB_SHA" "${{ matrix.os }}" "out/${{ matrix.runtime }}.json" <<'EOF'
+          import json, sys
+          baseline, candidate, runner, path = sys.argv[1:]
+          data = json.load(open(path))
+          data["cross_host"] = {"baseline_preprocess_from": baseline, "candidate_commit": candidate,
+                                "runner_label": runner}
+          json.dump(data, open(path, "w"), indent=1, sort_keys=True)
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-host-${{ matrix.runtime }}
+          path: out/
+          if-no-files-found: ignore
+
+  publish:
+    needs: bench
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cross-host-*
+          path: incoming
+          merge-multiple: true
+      - name: Push results to a review branch
+        run: |
+          shopt -s nullglob
+          files=(incoming/*.json)
+          if [ ${#files[@]} -eq 0 ]; then echo "no results"; exit 1; fi
+          mkdir -p docs/assets/paired-benchmark/cross-host
+          cp incoming/*.json docs/assets/paired-benchmark/cross-host/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="cross-host-results-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git checkout -b "$branch"
+          git add docs/assets/paired-benchmark/cross-host
+          git commit -m "Cross-host paired benchmark results (run ${GITHUB_RUN_ID})"
+          git push origin "$branch"
