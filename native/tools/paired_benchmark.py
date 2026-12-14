@@ -266,7 +266,90 @@ def benchmark(
     (output / "report.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )
+    (output / "trust-report.json").write_text(
+        json.dumps(trust_report(report), indent=2, allow_nan=False) + "\n"
+    )
     return report
+
+
+STAGE_WORDS = {
+    "decode": "image decoding",
+    "preprocess": "preprocessing",
+    "inference": "model inference",
+    "total": "all three stages",
+}
+
+
+def _speed_claim(claim_id, what, summary, confidence, data):
+    ci = summary["median_ci"]
+    if ci is None:
+        status, rng = "unclear", None
+    else:
+        low, high = ci["low_percent"], ci["high_percent"]
+        status = "shown" if low > 0 else "not shown" if high < 0 else "unclear"
+        rng = {
+            "kind": "confidence interval",
+            "level": confidence,
+            "achieved_coverage": ci["achieved_coverage"],
+            "low": {"value": round(low, 3), "text": f"{low:.1f}"},
+            "high": {"value": round(high, 3), "text": f"{high:.1f}"},
+            "method": "exact distribution-free interval for the median of paired runs",
+        }
+    value = summary["median_reduction_percent"]
+    claim = {
+        "id": claim_id,
+        "question": f"Is the candidate faster at {what}?",
+        "status": status,
+        "measure": f"median reduction in {what} time, {summary['pairs']} paired runs",
+        "unit": "%",
+        "value": {"value": round(value, 3), "text": f"{value:.1f}"},
+        "range": rng,
+        "evidence": {"data": data},
+        "limits": [
+            "This host, workload, model and pair of binaries only",
+            "Speed only; output equality is a separate check",
+        ],
+    }
+    if rng is None:
+        claim["no_range_because"] = "too few pairs for an exact interval at this level"
+    return claim
+
+
+def trust_report(report):
+    """The run's results in the trust-report/1 format shared across projects.
+
+    See https://kushrishi.com/trust. Positive values are reductions in time.
+    """
+    confidence = report["confidence"]
+    data = f"{report['pairs']} randomized pairs on {report['host']}"
+    claims = [
+        _speed_claim("whole-run", "the whole run", report["whole_process_wall"],
+                     confidence, data)
+    ]
+    for stage in STAGES:
+        claims.append(_speed_claim(stage, STAGE_WORDS[stage],
+                                   report["stage_totals"][stage], confidence, data))
+    measured = [r for r in report["runs"] if not r["label"].startswith("warmup")]
+    exact = sum(bool(r["exact_parity_with_reference"]) for r in measured)
+    claims.append({
+        "id": "output-parity",
+        "question": "Are model outputs bit-identical to the reference in every run?",
+        "status": "shown" if exact == len(measured) else "not shown",
+        "measure": f"measured runs whose outputs matched the reference exactly, of {len(measured)}",
+        "unit": "",
+        "value": {"value": exact, "text": str(exact)},
+        "range": None,
+        "no_range_because": "this is an exact count, not an estimate",
+        "evidence": {"data": data},
+        "limits": ["Equality with the reference outputs, not accuracy or safety"],
+    })
+    return {
+        "format": "trust-report/1",
+        "kind": "run",
+        "project": "Navigation & Replay",
+        "question": "Is the candidate build faster than the baseline, with identical outputs?",
+        "claims": claims,
+    }
 
 
 def describe(summary):

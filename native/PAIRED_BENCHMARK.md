@@ -35,6 +35,12 @@ rerun of that comparison on a second host.
   interval that excludes zero there points at host noise or a design problem.
 - **Decision rule**, fixed before running: the candidate is called faster only
   if the whole interval lies above 0%.
+- **Output.** `OUTPUT/report.json` holds every run and statistic.
+  `OUTPUT/trust-report.json` restates the main results (whole run, each stage,
+  output parity) in the format shared by all of Kush Rishi's projects
+  ([kushrishi.com/trust](https://kushrishi.com/trust)): value, interval with
+  level and method, status (`shown` when the interval lies above 0%, `not shown`
+  below, `unclear` across it) and limits.
 
 This follows the effect-size-with-interval reporting recommended by
 Kalibera and Jones, *Rigorous Benchmarking in Reasonable Time* (ISMM 2013), and
