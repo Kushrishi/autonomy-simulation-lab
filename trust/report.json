@@ -1,0 +1,157 @@
+{
+  "format": "trust-report/1",
+  "project": "Navigation & Replay",
+  "question": "Faster image processing for recorded driving data, checked to give identical results.",
+  "next_check": "Repeat the 40-pair benchmark on Apple silicon and on a second driving recording, run by someone other than the author.",
+  "claims": [
+    {
+      "id": "preprocessing-speed",
+      "question": "How much faster is image preprocessing on a real driving recording?",
+      "status": "shown",
+      "answer": "About 80% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.",
+      "measure": "median reduction in preprocessing time, new code against the original, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/preprocess/median_reduction_percent",
+        "shown": 80.1,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/preprocess/median_ci/low_percent",
+          "shown": 78.8,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/preprocess/median_ci/high_percent",
+          "shown": 80.8,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "KITTI drive 0001, 108 camera frames, a recording also used in earlier measurements of this project; one 4-core cloud host",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "One host, one model (MobileNetV2), one recording",
+        "Apple silicon and other machines are untested"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "whole-run-speed",
+      "question": "How much faster is the whole run?",
+      "status": "shown",
+      "answer": "About 13% less time, because preprocessing is only part of the run.",
+      "measure": "median reduction in whole-process time, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/whole_process_wall/median_reduction_percent",
+        "shown": 13.0,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/whole_process_wall/median_ci/low_percent",
+          "shown": 10.2,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/whole_process_wall/median_ci/high_percent",
+          "shown": 15.1,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "the same KITTI recording and host",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "Whole-run gains depend on the model and machine"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "untouched-stage",
+      "question": "Could host noise explain the speed-up?",
+      "status": "shown",
+      "answer": "Unlikely. Image decoding, which the change does not touch, showed no measurable change in the same runs.",
+      "measure": "median change in decoding time, a stage the change does not touch",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/decode/median_reduction_percent",
+        "shown": 0.4,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/decode/median_ci/low_percent",
+          "shown": -0.9,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/decode/median_ci/high_percent",
+          "shown": 1.6,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "the same 40 pairs",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "Rules out large drift during the runs, not every kind of host effect"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "open-workload",
+      "question": "Can anyone rerun it without the licensed driving data?",
+      "status": "shown",
+      "answer": "Yes. An open synthetic workload at the same image size gives the same preprocessing gain.",
+      "measure": "median reduction in preprocessing time on 108 synthetic frames, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/v0v2.json#/stage_totals/preprocess/median_reduction_percent",
+        "shown": 79.4,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/v0v2.json#/stage_totals/preprocess/median_ci/low_percent",
+          "shown": 79.3,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/v0v2.json#/stage_totals/preprocess/median_ci/high_percent",
+          "shown": 79.7,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 1,
+        "data": "108 generated 1242 by 375 pixel frames (make_open_workload.py)",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "Synthetic images only stand in for timing, not for content"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    }
+  ]
+}
