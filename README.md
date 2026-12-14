@@ -4,11 +4,15 @@
 [![Native CI](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/native-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+**Faster image processing for recorded driving data, checked to give identical results.**
+
 Two independent tools in one repository. A **browser route planner** for learning how path-planning algorithms behave, and a **native replay tool** that runs the same camera recording through two versions of image preprocessing and reports whether the model's outputs or speed changed.
 
-[Live demo](https://kushrishi.github.io/autonomy-simulation-lab/) · [Write-up](https://kushrishi.com/projects/autonomy-simulation-lab) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
+[Live demo](https://kushrishi.github.io/autonomy-simulation-lab/) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
-![Route planner with an edited grid, the planned route and localization estimates](docs/assets/simulator-cockpit.png)
+![Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.](docs/assets/overview.png)
+
+*Median time per frame for each stage, original code against current code, over 40 randomised pairs of runs on 108 KITTI frames. Decode and model time act as controls and barely move.*
 
 ## Result
 
@@ -43,6 +47,8 @@ ctest --test-dir native/build --output-on-failure
 ```
 
 Next: [build with ONNX Runtime and run the synthetic example](native/USABILITY.md), then [compare your own recording and open it in Rerun](native/INSTALLED_RECORDING_WORKFLOW.md).
+
+![Route planner with an edited grid, the planned route and localization estimates](docs/assets/simulator-cockpit.png)
 
 ## How the replay tool works
 
