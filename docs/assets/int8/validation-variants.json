@@ -1,0 +1,124 @@
+{
+ "drives": [
+  "2011_09_26_drive_0020_sync",
+  "2011_09_26_drive_0022_sync"
+ ],
+ "purpose": "choose a quantization recipe before the test drives (single runs, latencies indicative only)",
+ "variants": {
+  "pct": {
+   "model_sha256": "4ff7e7aec72ecbb9fb9c0748ec714d9c5de11b107b0c404a3076f3015a62d081",
+   "calibration_method": "percentile",
+   "float_nodes": 0,
+   "frames": 886,
+   "top1_agreement": 0.7483069977426636,
+   "interval": [
+    0.718369519864291,
+    0.7765828581921044
+   ],
+   "confident": {
+    "rule": "reference model's top-1 probability at least 0.5",
+    "frames": 87,
+    "top1_agreement": 1.0,
+    "top1_agreement_interval": [
+     0.958485434007363,
+     1.0
+    ]
+   },
+   "auroc": 0.7970632199067968,
+   "inference_median_ms": 5.9198655,
+   "float_inference_median_ms": 17.868266499999997
+  },
+  "minmax": {
+   "model_sha256": "d0a1397ccd214c3228d44b0b0cecb8e8a790e0b351eeec650448e3af8ef91f3a",
+   "calibration_method": "minmax",
+   "float_nodes": 0,
+   "frames": 886,
+   "top1_agreement": 0.7200902934537246,
+   "interval": [
+    0.6892651813195454,
+    0.7494438322530734
+   ],
+   "confident": {
+    "rule": "reference model's top-1 probability at least 0.5",
+    "frames": 87,
+    "top1_agreement": 1.0,
+    "top1_agreement_interval": [
+     0.958485434007363,
+     1.0
+    ]
+   },
+   "auroc": 0.7935584993427041,
+   "inference_median_ms": 6.2700425,
+   "float_inference_median_ms": 17.868266499999997
+  },
+  "entropy": {
+   "model_sha256": "d0a1397ccd214c3228d44b0b0cecb8e8a790e0b351eeec650448e3af8ef91f3a",
+   "calibration_method": "entropy",
+   "float_nodes": 0,
+   "frames": 886,
+   "top1_agreement": 0.7200902934537246,
+   "interval": [
+    0.6892651813195454,
+    0.7494438322530734
+   ],
+   "confident": {
+    "rule": "reference model's top-1 probability at least 0.5",
+    "frames": 87,
+    "top1_agreement": 1.0,
+    "top1_agreement_interval": [
+     0.958485434007363,
+     1.0
+    ]
+   },
+   "auroc": 0.7935584993427041,
+   "inference_median_ms": 5.590148,
+   "float_inference_median_ms": 17.868266499999997
+  },
+  "pct_ends": {
+   "model_sha256": "153099cde48e6766361d607d0e76c0fbf38ebbec25d1575e8c325c548c8fc58c",
+   "calibration_method": "percentile",
+   "float_nodes": 2,
+   "frames": 886,
+   "top1_agreement": 0.7595936794582393,
+   "interval": [
+    0.7300549928509104,
+    0.7873945466864398
+   ],
+   "confident": {
+    "rule": "reference model's top-1 probability at least 0.5",
+    "frames": 87,
+    "top1_agreement": 1.0,
+    "top1_agreement_interval": [
+     0.958485434007363,
+     1.0
+    ]
+   },
+   "auroc": 0.8120042693007974,
+   "inference_median_ms": 6.265580999999999,
+   "float_inference_median_ms": 17.868266499999997
+  },
+  "pct_dw": {
+   "model_sha256": "adf2fe9b725df31d3dff3354533c71a297752d009e7efc7b4d72da80252a9e02",
+   "calibration_method": "percentile",
+   "float_nodes": 19,
+   "frames": 886,
+   "top1_agreement": 0.7415349887133182,
+   "interval": [
+    0.7113705569980371,
+    0.7700834698659651
+   ],
+   "confident": {
+    "rule": "reference model's top-1 probability at least 0.5",
+    "frames": 87,
+    "top1_agreement": 1.0,
+    "top1_agreement_interval": [
+     0.958485434007363,
+     1.0
+    ]
+   },
+   "auroc": 0.8356696111077878,
+   "inference_median_ms": 7.544161000000001,
+   "float_inference_median_ms": 17.868266499999997
+  }
+ }
+}

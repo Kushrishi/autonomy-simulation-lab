@@ -1,6 +1,6 @@
 # Native replay
 
-The C++ runner verifies a recording’s manifest, frame timestamps and file hashes. It decodes PNG images to RGB8, resizes them and converts them to float32 tensors. A [Python reference test](PREPROCESSING.md) checks the preprocessing output. Optional [ONNX Runtime CPU inference](INFERENCE.md) writes per-frame results as JSON Lines for comparison.
+The C++ runner verifies a recording’s manifest, frame timestamps and file hashes. It decodes PNG images to RGB8, resizes them and converts them to float32 tensors. A [Python reference test](PREPROCESSING.md) checks the preprocessing output. Optional [ONNX Runtime CPU inference](INFERENCE.md) writes per-frame results as JSON Lines for comparison. An [8-bit version of the model](INT8_FIDELITY.md) can be made and checked frame by frame against the float one.
 
 The [quickstart](USABILITY.md) walks through installation, replaying the synthetic example twice and checking the differences. See the [data guide](ACQUISITION.md) for third-party access requirements.
 

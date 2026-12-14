@@ -25,6 +25,10 @@ Rewriting the C++ preprocessing so it skips pixels the model never sees made tha
 
 Method, statistics and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md). The first, three-pair measurement is in the [case study](native/CONTROLLED_REPLAY_CASE_STUDY.md).
 
+### An 8-bit model, checked frame by frame
+
+The replay tool can also run an 8-bit version of the model, calibrated on real frames, and report how far to trust it. On eight driving recordings kept aside from calibration (1,662 frames), inference was **67% faster** (95% CI 66 to 69) and the file 3.6 times smaller. Where the float model was sure of its answer, the 8-bit model agreed on 181 of 182 frames. Over all frames it agreed on 80.7%, mostly swapping near-tied classes, and the report ranks the frames most likely to have changed so a person can check those first. Details: [native/INT8_FIDELITY.md](native/INT8_FIDELITY.md).
+
 ## Try it
 
 **Route planner.** Open the [live demo](https://kushrishi.github.io/autonomy-simulation-lab/), or run it locally with Node.js:
