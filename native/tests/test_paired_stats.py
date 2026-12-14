@@ -80,6 +80,20 @@ def main():
         assert orders == paired_benchmark.plan_orders(pairs, 123)
         assert orders.count("AB") == pairs // 2 and len(orders) == pairs
     assert paired_benchmark.plan_orders(30, 1) != paired_benchmark.plan_orders(30, 2)
+    # The trust-report/1 record restates the published KITTI result.
+    import json
+    published = json.loads((Path(__file__).resolve().parents[2] / "docs" / "assets"
+                            / "paired-benchmark" / "kitti-v0v2.json").read_text())
+    trust = paired_benchmark.trust_report(published)
+    assert trust["format"] == "trust-report/1" and trust["kind"] == "run"
+    claims = {c["id"]: c for c in trust["claims"]}
+    pre = claims["preprocess"]
+    assert pre["status"] == "shown" and pre["value"]["text"] == "80.1"
+    assert (pre["range"]["low"]["text"], pre["range"]["high"]["text"]) == ("78.8", "80.8")
+    assert claims["whole-run"]["range"]["low"]["text"] == "10.2"
+    assert claims["decode"]["status"] == "unclear"
+    assert claims["output-parity"]["status"] == "shown"
+    assert claims["output-parity"]["value"]["value"] == 80
     print("paired statistics checks passed")
 
 
