@@ -18,7 +18,11 @@ def main():
     parser.add_argument("package", type=Path)
     parser.add_argument("runtime", choices=prepare.LIBRARIES)
     args = parser.parse_args()
-    expected_host = {"linux-x64": ("Linux", "x86_64"), "osx-arm64": ("Darwin", "arm64")}
+    expected_host = {
+        "linux-x64": ("Linux", "x86_64"),
+        "linux-arm64": ("Linux", "aarch64"),
+        "osx-arm64": ("Darwin", "arm64"),
+    }
     assert (platform.system(), platform.machine()) == expected_host[args.runtime]
     with tempfile.TemporaryDirectory(prefix="asl-runtime-package-") as temporary:
         root = Path(temporary)
@@ -41,7 +45,7 @@ def main():
                 assert (output / name).read_bytes() == archive.read(name)
         assert (output / "include/onnxruntime_cxx_api.h").is_file()
         assert (output / "VERSION_NUMBER").read_text().strip() == "1.30.0"
-        alias = "libonnxruntime.so.1" if args.runtime == "linux-x64" else "libonnxruntime.1.dylib"
+        alias = "libonnxruntime.so.1" if args.runtime.startswith("linux-") else "libonnxruntime.1.dylib"
         assert (output / "lib" / alias).is_symlink()
         library = ctypes.CDLL(str(output / "lib" / alias))
         version_function = ctypes.CFUNCTYPE(ctypes.c_char_p)
