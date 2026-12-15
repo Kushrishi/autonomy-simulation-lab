@@ -1,14 +1,14 @@
 # Navigation & Replay
 
-[![CI](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/ci.yml)
-[![Native CI](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/native-ci.yml)
+[![CI](https://github.com/Kushrishi/navigation-replay/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/navigation-replay/actions/workflows/ci.yml)
+[![Native CI](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Can image preparation for a vision model run faster without changing a single output?**
 
 Two separate tools in one repository. The **replay tool** (C++ and Python) runs the same camera recording through two versions of image preparation and reports whether the model's outputs or speed changed. The **browser route planner** is a teaching tool for path-planning algorithms.
 
-[Live demo](https://kushrishi.github.io/autonomy-simulation-lab/) · [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
+[Live demo](https://kushrishi.github.io/navigation-replay/) · [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
 ![Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.](docs/assets/overview.png)
 
@@ -31,7 +31,7 @@ The replay tool can also run an 8-bit version of the model, calibrated on real f
 
 ## Try it
 
-**Route planner.** Open the [live demo](https://kushrishi.github.io/autonomy-simulation-lab/), or run it locally with Node.js:
+**Route planner.** Open the [live demo](https://kushrishi.github.io/navigation-replay/), or run it locally with Node.js:
 
 ```bash
 npm ci
@@ -39,7 +39,7 @@ npm test
 npm run dev
 ```
 
-Then open `http://localhost:5173/autonomy-simulation-lab/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
+Then open `http://localhost:5173/navigation-replay/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
 
 **Native replay tool.** Needs a C++17 compiler, CMake 3.20+, Python 3 and libpng headers:
 
