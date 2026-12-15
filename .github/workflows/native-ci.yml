@@ -11,6 +11,8 @@ on:
       - "native/**"
       - ".clang-format"
       - ".github/workflows/native-ci.yml"
+  schedule:
+    - cron: "17 9 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -23,18 +25,10 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
+      # macOS runs weekly and on demand: hosted macOS runners are often queued past
+      # the timeout, which cancelled the job and turned main red on push.
       matrix:
-        include:
-          - os: ubuntu-latest
-            sanitizers: "ON"
-            runtime: linux-x64
-          - os: macos-15
-            sanitizers: "OFF"
-            runtime: osx-arm64
-          - os: ubuntu-24.04-arm
-            sanitizers: "ON"
-            runtime: linux-arm64
-
+        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"os":"ubuntu-latest","sanitizers":"ON","runtime":"linux-x64"},{"os":"macos-15","sanitizers":"OFF","runtime":"osx-arm64"},{"os":"ubuntu-24.04-arm","sanitizers":"ON","runtime":"linux-arm64"}]' || '[{"os":"ubuntu-latest","sanitizers":"ON","runtime":"linux-x64"},{"os":"ubuntu-24.04-arm","sanitizers":"ON","runtime":"linux-arm64"}]') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
