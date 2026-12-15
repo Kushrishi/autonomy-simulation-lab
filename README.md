@@ -21,7 +21,7 @@ The new C++ image preparation skips pixels the model never sees. That made the s
 - Measured on a real 108-frame KITTI driving recording, 40 randomized pairs of runs, one cloud host (4 vCPU Xeon), MobileNetV2 on ONNX Runtime CPU with one thread.
 - Decode and inference, which the change does not touch, showed no measurable change (their intervals include zero). That is a built-in check that the method is not picking up host noise.
 - An open synthetic workload at the same image size lets anyone rerun it: 79.4% (79.3 to 79.7) for image preparation.
-- Limits: one host, one model, one recording. Apple silicon and other machines are untested. Output equality is checked; accuracy and safety are not measured.
+- Limits: one model, one recording. The open workload was also rerun on Apple silicon (M3 Max): 81.7% (81.6 to 81.8) faster image preparation, outputs identical. Real KITTI frames are measured on one host only. Output equality is checked; accuracy and safety are not measured.
 
 Method, statistics and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md). The first, three-pair measurement is in the [case study](native/CONTROLLED_REPLAY_CASE_STUDY.md).
 
