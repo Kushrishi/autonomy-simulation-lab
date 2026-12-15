@@ -6,7 +6,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 | Question | Answer | Checked on |
 | --- | --- | --- |
-| [How much faster is image preprocessing on a real driving recording?](#preprocessing-speed) | Shown | Level 2, development data |
+| [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Shown | Level 2, development data |
 | [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
 | [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Shown | Level 4, independent data |
 | [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Shown | Level 4, independent data |
@@ -20,13 +20,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 <a id="preprocessing-speed"></a>
 
-## How much faster is image preprocessing on a real driving recording?
+## How much faster is image preparation on a real driving recording?
 
-**Shown.** About 80% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.
+**Shown.** 80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.
 
 | | |
 | --- | --- |
-| Number | 80.1 %: median reduction in preprocessing time, new code against the original, 40 randomized pairs |
+| Number | 80.1 %: median reduction in image preparation time, new code against the original, 40 randomized pairs |
 | Uncertainty | 95% interval: 78.8 to 80.8 % (exact distribution-free interval for the median of paired runs) |
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): KITTI drive 0001, 108 camera frames, a recording also used in earlier measurements of this project; one 4-core cloud host. Plan not fixed in advance. |
 | Does not show | One host, one model (MobileNetV2), one recording. Apple silicon and other machines are untested. |
@@ -36,7 +36,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is the whole run?
 
-**Shown.** About 13% less time, because preprocessing is only part of the run.
+**Shown.** 13.0% less time, because image preparation is only part of the run.
 
 | | |
 | --- | --- |
@@ -92,11 +92,11 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Can anyone rerun it without the licensed driving data?
 
-**Shown.** Yes. An open synthetic workload at the same image size gives the same preprocessing gain.
+**Shown.** Yes. An open synthetic workload at the same image size gives the same image preparation gain.
 
 | | |
 | --- | --- |
-| Number | 79.4 %: median reduction in preprocessing time on 108 synthetic frames, 40 randomized pairs |
+| Number | 79.4 %: median reduction in image preparation time on 108 synthetic frames, 40 randomized pairs |
 | Uncertainty | 95% interval: 79.3 to 79.7 % (exact distribution-free interval for the median of paired runs) |
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): 108 generated 1242 by 375 pixel frames (make_open_workload.py). Plan not fixed in advance. |
 | Does not show | Synthetic images only stand in for timing, not for content. |
@@ -110,7 +110,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 | | |
 | --- | --- |
-| Number | 81.77 %: median reduction in preprocessing time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs |
+| Number | 81.77 %: median reduction in image preparation time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs |
 | Uncertainty | 95% interval: 81.75 to 81.78 % (exact distribution-free interval for the median of paired runs) |
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): 108 generated 1242 by 375 pixel frames on three GitHub-hosted runners (run 49396536196). Plan fixed before the result was seen. |
 | Does not show | Synthetic images and shared virtual machines; the Apple runner's control stages were about ten times noisier than on Linux. |
