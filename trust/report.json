@@ -80,6 +80,69 @@
       "details": "native/PAIRED_BENCHMARK.md"
     },
     {
+      "id": "dermoscopy-identical",
+      "question": "On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?",
+      "status": "shown",
+      "answer": "No. On 300 dermoscopy images the old and new code produced identical tensors for every image, and the classifier's outputs were identical in all 80 measured runs.",
+      "measure": "dermoscopy images whose prepared tensor was identical between old and new code, out of 300",
+      "unit": "images",
+      "value": {
+        "from": "docs/assets/paired-benchmark/dermoscopy-tensor-parity.json#/builds_identical_frames",
+        "shown": 300,
+        "digits": 0
+      },
+      "range": null,
+      "no_range_because": "a count of images checked, not an estimate",
+      "evidence": {
+        "level": 4,
+        "data": "HAM10000 dermoscopy (Zenodo 7895907), 300 test-split lesions, never used while developing the code; Prediction Diff's version 2 skin-lesion classifier",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Identical outputs say nothing about whether the classifier is accurate",
+        "One model and one host"
+      ],
+      "details": "native/DERMOSCOPY_REPLAY.md"
+    },
+    {
+      "id": "dermoscopy-speed",
+      "question": "How much faster is image preparation on those dermoscopy images?",
+      "status": "shown",
+      "answer": "About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.",
+      "measure": "median reduction in image preparation time, new code against the original, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/dermoscopy-v0v2.json#/stage_totals/preprocess/median_reduction_percent",
+        "shown": 58.2,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/dermoscopy-v0v2.json#/stage_totals/preprocess/median_ci/low_percent",
+          "shown": 57.8,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/dermoscopy-v0v2.json#/stage_totals/preprocess/median_ci/high_percent",
+          "shown": 58.3,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "the same 300 dermoscopy images; one 4-core cloud host",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "One host and one model",
+        "The model-stage control moved by about 1%, so the whole-run saving may be slightly overstated"
+      ],
+      "details": "native/DERMOSCOPY_REPLAY.md"
+    },
+    {
       "id": "untouched-stage",
       "question": "Could host noise explain the speed-up?",
       "status": "shown",

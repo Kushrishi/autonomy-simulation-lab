@@ -8,6 +8,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | --- | --- | --- |
 | [How much faster is image preprocessing on a real driving recording?](#preprocessing-speed) | Shown | Level 2, development data |
 | [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
+| [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Shown | Level 4, independent data |
+| [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Shown | Level 4, independent data |
 | [Could host noise explain the speed-up?](#untouched-stage) | Shown | Level 2, development data |
 | [Can anyone rerun it without the licensed driving data?](#open-workload) | Shown | Level 1, simulated |
 | [Does the speed-up hold on other kinds of processor?](#other-chips) | Shown | Level 1, simulated |
@@ -43,6 +45,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): the same KITTI recording and host. Plan not fixed in advance. |
 | Does not show | Whole-run gains depend on the model and machine. |
 | Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="dermoscopy-identical"></a>
+
+## On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?
+
+**Shown.** No. On 300 dermoscopy images the old and new code produced identical tensors for every image, and the classifier's outputs were identical in all 80 measured runs.
+
+| | |
+| --- | --- |
+| Number | 300 images: dermoscopy images whose prepared tensor was identical between old and new code, out of 300 |
+| Uncertainty | None given: a count of images checked, not an estimate |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): HAM10000 dermoscopy (Zenodo 7895907), 300 test-split lesions, never used while developing the code; Prediction Diff's version 2 skin-lesion classifier. Plan fixed before the result was seen. |
+| Does not show | Identical outputs say nothing about whether the classifier is accurate. One model and one host. |
+| Details | [native/DERMOSCOPY_REPLAY.md](../native/DERMOSCOPY_REPLAY.md) |
+
+<a id="dermoscopy-speed"></a>
+
+## How much faster is image preparation on those dermoscopy images?
+
+**Shown.** About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.
+
+| | |
+| --- | --- |
+| Number | 58.2 %: median reduction in image preparation time, new code against the original, 40 randomized pairs |
+| Uncertainty | 95% interval: 57.8 to 58.3 % (exact distribution-free interval for the median of paired runs) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 300 dermoscopy images; one 4-core cloud host. Plan fixed before the result was seen. |
+| Does not show | One host and one model. The model-stage control moved by about 1%, so the whole-run saving may be slightly overstated. |
+| Details | [native/DERMOSCOPY_REPLAY.md](../native/DERMOSCOPY_REPLAY.md) |
 
 <a id="untouched-stage"></a>
 

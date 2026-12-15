@@ -1,0 +1,8 @@
+{
+ "manifest_sha256": "a49bdbd85d68684427ad29e327ec7ea9e227b82975cefa66e1fe9ee968c647d5",
+ "frames": 300,
+ "builds_identical_frames": 300,
+ "max_abs_error_vs_pillow": 4.995117208750344e-09,
+ "pillow": "12.3.0",
+ "failures": []
+}
