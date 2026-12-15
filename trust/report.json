@@ -154,6 +154,43 @@
       "details": "native/PAIRED_BENCHMARK.md"
     },
     {
+      "id": "other-chips",
+      "question": "Does the speed-up hold on other kinds of processor?",
+      "status": "shown",
+      "answer": "Yes. On hosted Apple silicon, Arm Linux and x86-64 Linux runners, image preparation was 78% to 82% faster in all 40 pairs on each, with identical outputs.",
+      "measure": "median reduction in preprocessing time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/cross-host/linux-arm64.json#/stage_totals/preprocess/median_reduction_percent",
+        "shown": 81.77,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/cross-host/linux-arm64.json#/stage_totals/preprocess/median_ci/low_percent",
+          "shown": 81.75,
+          "digits": 2
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/cross-host/linux-arm64.json#/stage_totals/preprocess/median_ci/high_percent",
+          "shown": 81.78,
+          "digits": 2
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 1,
+        "data": "108 generated 1242 by 375 pixel frames on three GitHub-hosted runners (run 49396536196)",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Synthetic images and shared virtual machines; the Apple runner's control stages were about ten times noisier than on Linux"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
       "id": "int8-confident-agreement",
       "question": "Does the 8-bit model give the same answer as the float model where the float model was sure?",
       "status": "shown",
