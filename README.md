@@ -25,6 +25,10 @@ The new C++ image preparation skips pixels the model never sees. That made the s
 
 Method, statistics and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md). The first, three-pair measurement is in the [case study](native/CONTROLLED_REPLAY_CASE_STUDY.md).
 
+### A skin-lesion classifier on real dermoscopy images
+
+The same check, fixed in advance and run on images the code never saw during development: 300 HAM10000 dermoscopy images and a 7-diagnosis skin-lesion classifier from [Prediction Diff's study](https://github.com/Kushrishi/prediction-diff/blob/main/docs/medical-device-update.md). Prepared images were identical for all 300, and the classifier's outputs were **bit-identical in all 80 runs**. Image preparation was **58.2% faster** (95% interval 57.8 to 58.3), less than on driving frames because these images are closer to square and less is cropped away. The whole run was 7.8% faster, though the model-stage control also moved by about 1%. Details: [native/DERMOSCOPY_REPLAY.md](native/DERMOSCOPY_REPLAY.md).
+
 ### An 8-bit model, checked frame by frame
 
 The replay tool can also run an 8-bit version of the model, calibrated on real frames, and report how far to trust it. On eight driving recordings kept aside from calibration (1,662 frames), inference was **67% faster** (95% interval 66 to 69) and the file 3.6 times smaller. Where the float model was sure of its answer, the 8-bit model agreed on 181 of 182 frames. Over all frames it agreed on 80.7%, mostly swapping near-tied classes, and the report ranks the frames most likely to have changed so a person can check those first. Details: [native/INT8_FIDELITY.md](native/INT8_FIDELITY.md).
