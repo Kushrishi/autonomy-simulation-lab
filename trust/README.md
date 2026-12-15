@@ -10,6 +10,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
 | [Could host noise explain the speed-up?](#untouched-stage) | Shown | Level 2, development data |
 | [Can anyone rerun it without the licensed driving data?](#open-workload) | Shown | Level 1, simulated |
+| [Does the speed-up hold on other kinds of processor?](#other-chips) | Shown | Level 1, simulated |
 | [Does the 8-bit model give the same answer as the float model where the float model was sure?](#int8-confident-agreement) | Shown | Level 3, held-out data |
 | [How much faster is inference with the 8-bit model?](#int8-inference-speed) | Shown | Level 2, development data |
 
@@ -69,6 +70,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Uncertainty | 95% interval: 79.3 to 79.7 % (exact distribution-free interval for the median of paired runs) |
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): 108 generated 1242 by 375 pixel frames (make_open_workload.py). Plan not fixed in advance. |
 | Does not show | Synthetic images only stand in for timing, not for content. |
+| Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="other-chips"></a>
+
+## Does the speed-up hold on other kinds of processor?
+
+**Shown.** Yes. On hosted Apple silicon, Arm Linux and x86-64 Linux runners, image preparation was 78% to 82% faster in all 40 pairs on each, with identical outputs.
+
+| | |
+| --- | --- |
+| Number | 81.77 %: median reduction in preprocessing time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs |
+| Uncertainty | 95% interval: 81.75 to 81.78 % (exact distribution-free interval for the median of paired runs) |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): 108 generated 1242 by 375 pixel frames on three GitHub-hosted runners (run 49396536196). Plan fixed before the result was seen. |
+| Does not show | Synthetic images and shared virtual machines; the Apple runner's control stages were about ten times noisier than on Linux. |
 | Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
 
 <a id="int8-confident-agreement"></a>

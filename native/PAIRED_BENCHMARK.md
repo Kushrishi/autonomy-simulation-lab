@@ -210,12 +210,44 @@ Environment: MacBook Pro, Apple M3 Max (10 performance + 4 efficiency cores),
 not offer it). ONNX Runtime CPU, one thread, graph optimization disabled.
 Data: [cross-host/osx-arm64-m3-max.json](../docs/assets/paired-benchmark/cross-host/osx-arm64-m3-max.json).
 
+## Result: hosted Apple silicon, Arm and x86-64 runners
+
+The cross-host workflow above, run once on all three GitHub-hosted runners
+(run 49396536196, candidate `ce8c00c`, baseline the same tree with
+`preprocess_center.cpp` from `b010ca0`). Each host built both arms itself,
+staged ONNX Runtime 1.30.0 for its platform and ran the open workload with
+40 pairs, 2 warm-ups per arm and seed 101. The comparison and the decision
+rule were merged before the run.
+
+| Host | Preprocessing, median reduction (exact 95% CI) | Whole process | Decode (control) | Inference (control) |
+| --- | --- | --- | --- | --- |
+| `macos-15` (Apple silicon, 3 cores) | **82.47%** (81.52 to 83.70), 40/40 | 16.56% (12.92 to 19.84), 40/40 | -1.26% (-4.07 to 1.48) | -2.86% (-5.25 to 2.25) |
+| `ubuntu-24.04-arm` (Arm, 4 cores) | **81.77%** (81.75 to 81.78), 40/40 | 17.45% (17.38 to 17.55), 40/40 | 0.09% (-0.01 to 0.15) | 0.23% (0.11 to 0.37) |
+| `ubuntu-latest` (x86-64, 4 cores) | **78.49%** (78.38 to 78.56), 40/40 | 16.23% (16.05 to 16.44), 40/40 | 0.04% (-0.16 to 0.24) | 0.30% (-0.08 to 0.85) |
+
+All 240 measured runs reproduced the reference outputs exactly. On every host
+the candidate prepared images faster in all 40 pairs, and AB-order and
+BA-order medians agreed (the largest gap, 18.3% against 14.5% whole-process on
+the macOS runner, is on the noisiest host).
+
+The Apple runner is a shared virtual machine and its controls are about ten
+times wider than on Linux, but its preprocessing result matches the dedicated
+M3 Max laptop above (81.70%). On Arm Linux the inference control's interval
+just excludes zero, with the candidate 0.2% faster at a stage it does not
+change. As with the laptop's decode control, that is read as host noise or
+binary layout and reported, not explained away; it is about 1/400 of the
+preprocessing effect.
+
+Data: [cross-host/osx-arm64.json](../docs/assets/paired-benchmark/cross-host/osx-arm64.json),
+[linux-arm64.json](../docs/assets/paired-benchmark/cross-host/linux-arm64.json),
+[linux-x64.json](../docs/assets/paired-benchmark/cross-host/linux-x64.json).
+
 ## Limits
 
-- Two hosts, two compilers and two CPU architectures for the open workload; real KITTI
-  frames on one x86-64 host only. The intervals cover repeated runs of each setup, not
+- Five hosts (two dedicated, three GitHub-hosted), two compilers and two CPU
+  architectures for the open workload; real KITTI frames on one x86-64 host only. The intervals cover repeated runs of each setup, not
   other machines or recordings.
-- Both hosts were run by the author's own setup; no independent rerun yet.
+- Every run used the author's own setup or workflow; no independent rerun yet.
 - The container was not CPU-isolated. Randomized balanced ordering keeps noise
   from favouring either arm but does not remove it.
 - No accuracy, safety or perception-quality claim; outputs are only checked to
