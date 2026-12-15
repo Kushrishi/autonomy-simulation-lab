@@ -695,6 +695,11 @@ function App() {
               Compare path planners, add noisy measurements and inspect
               localization estimates in an interactive grid environment.
             </p>
+            <p className="hero-links">
+              By <a href="https://kushrishi.com/projects/navigation-replay">Kush Rishi</a>
+              {" · "}
+              <a href="https://github.com/Kushrishi/navigation-replay">Code</a>
+            </p>
           </div>
         </header>
 
