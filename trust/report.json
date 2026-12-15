@@ -6,10 +6,10 @@
   "claims": [
     {
       "id": "preprocessing-speed",
-      "question": "How much faster is image preprocessing on a real driving recording?",
+      "question": "How much faster is image preparation on a real driving recording?",
       "status": "shown",
-      "answer": "About 80% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.",
-      "measure": "median reduction in preprocessing time, new code against the original, 40 randomized pairs",
+      "answer": "80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.",
+      "measure": "median reduction in image preparation time, new code against the original, 40 randomized pairs",
       "unit": "%",
       "value": {
         "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/preprocess/median_reduction_percent",
@@ -46,7 +46,7 @@
       "id": "whole-run-speed",
       "question": "How much faster is the whole run?",
       "status": "shown",
-      "answer": "About 13% less time, because preprocessing is only part of the run.",
+      "answer": "13.0% less time, because image preparation is only part of the run.",
       "measure": "median reduction in whole-process time, 40 randomized pairs",
       "unit": "%",
       "value": {
@@ -183,8 +183,8 @@
       "id": "open-workload",
       "question": "Can anyone rerun it without the licensed driving data?",
       "status": "shown",
-      "answer": "Yes. An open synthetic workload at the same image size gives the same preprocessing gain.",
-      "measure": "median reduction in preprocessing time on 108 synthetic frames, 40 randomized pairs",
+      "answer": "Yes. An open synthetic workload at the same image size gives the same image preparation gain.",
+      "measure": "median reduction in image preparation time on 108 synthetic frames, 40 randomized pairs",
       "unit": "%",
       "value": {
         "from": "docs/assets/paired-benchmark/v0v2.json#/stage_totals/preprocess/median_reduction_percent",
@@ -221,7 +221,7 @@
       "question": "Does the speed-up hold on other kinds of processor?",
       "status": "shown",
       "answer": "Yes. On hosted Apple silicon, Arm Linux and x86-64 Linux runners, image preparation was 78% to 82% faster in all 40 pairs on each, with identical outputs.",
-      "measure": "median reduction in preprocessing time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs",
+      "measure": "median reduction in image preparation time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs",
       "unit": "%",
       "value": {
         "from": "docs/assets/paired-benchmark/cross-host/linux-arm64.json#/stage_totals/preprocess/median_reduction_percent",
