@@ -20,14 +20,18 @@ choose the 8-bit model.
 
 Ranges are exact 95% Clopper-Pearson intervals.
 
-**Speed, paired benchmark.** On KITTI drive_0001 (108 frames), 20 randomized
+### Speed, paired benchmark
+
+On KITTI drive_0001 (108 frames), 20 randomized
 float/INT8 pairs on one 4-core cloud host, both at graph optimization `extended`:
 inference time fell 67.2% (95% CI 66.2 to 68.5), total per-frame work 34.0%
 (33.3 to 36.7) and whole-process wall time 31.0% (29.1 to 33.3). INT8 was faster in
 all 20 pairs. Decode and preprocessing did not change. Every run reproduced its own
 arm's reference outputs exactly.
 
-**Which frames changed.** The float model is unsure on most road frames (median
+### Which frames changed
+
+The float model is unsure on most road frames (median
 top-class probability 0.18), and the 8-bit model mostly swaps between near-equal
 classes there. Ranking frames by the float model's margin between its top two
 classes finds changed frames well (AUROC 0.83): the least sure tenth of frames
@@ -36,7 +40,7 @@ changed.
 
 So the honest summary is: 3.1 times faster inference and 3.6 times smaller, with
 near-identical answers where the float model was confident, and a ranked list of
-frames to check where it was not. It does **not** meet a 95% agreement limit over
+frames to check where it was not. It does not meet a 95% agreement limit over
 all frames; the report marks that limit as shown violated.
 
 ## What this does not show
@@ -53,17 +57,17 @@ all frames; the report marks that limit as shown violated.
 
 ## How it was done
 
-1. **Calibrate.** `native/tools/quantize_int8.py` upgrades the model to opset 13,
+1. Calibrate. `native/tools/quantize_int8.py` upgrades the model to opset 13,
    then runs ONNX Runtime static quantization: weights as signed 8-bit per output
    channel, activations as unsigned 8-bit per tensor, ranges from 100 frames of
    drives 0011 and 0015 (percentile 99.999). It writes a record with every
    calibration frame's hash.
-2. **Choose.** Recipes are compared on drives 0020 and 0022 only.
-3. **Test once.** Float and 8-bit results on eight unseen drives go through
+2. Choose. Recipes are compared on drives 0020 and 0022 only.
+3. Test once. Float and 8-bit results on eight unseen drives go through
    `native/tools/fidelity.py`, which reports agreement with exact intervals, the
    confident-frame check, the frame ranking, and a limit status
    (`--fail-on violation` turns it into a CI gate).
-4. **Time it.** `native/tools/paired_benchmark.py --candidate-model` runs the two
+4. Time it. `native/tools/paired_benchmark.py --candidate-model` runs the two
    models in randomized pairs and checks each arm against its own reference.
 
 `asl-replay run` now accepts `--graph-optimization extended`; ONNX Runtime needs it

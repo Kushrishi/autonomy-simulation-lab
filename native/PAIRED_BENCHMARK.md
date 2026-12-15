@@ -10,17 +10,17 @@ rerun of that comparison on a second host.
 
 `native/tools/paired_benchmark.py BASELINE CANDIDATE MANIFEST MODEL OUTPUT --model-sha SHA`
 
-- **Design.** W warm-up runs per arm are discarded, then N pairs. The order
+- Design: W warm-up runs per arm are discarded, then N pairs. The order
   inside each pair is randomized from a recorded seed and balanced (half AB,
   half BA), so drift and order effects cannot favour one arm.
-- **Parity gate.** Every run must match the first baseline run exactly: scores,
+- Parity gate: every run must match the first baseline run exactly in scores,
   top-five indices and every identity field. A candidate that changes outputs is
   refused with `failed.json`, because a timing comparison between different
   results is not an optimization result.
-- **Unit of analysis.** One pair is one observation. Frames inside a run share a
+- Unit of analysis: one pair is one observation. Frames inside a run share a
   process and caches and are not independent, so they are never pooled as if
   they were.
-- **Statistics** (`native/tools/paired_stats.py`, standard library only), on
+- Statistics (`native/tools/paired_stats.py`, standard library only), on
   ln(candidate / baseline) per pair, reported as percent reduction:
   - the median with an exact order-statistic interval (assumes only
     independent pairs);
@@ -30,12 +30,12 @@ rerun of that comparison on a second host.
   The intervals report their achieved coverage (96.2% for 40 pairs at a
   requested 95%). P-values match `scipy.stats` to the last digit in
   `tests/test_paired_stats.py`, which also checks coverage by simulation.
-- **Negative controls.** Decode and inference totals are reported with the same
+- Negative controls: decode and inference totals are reported with the same
   statistics. A preprocessing-only change should leave them unchanged, so an
   interval that excludes zero there points at host noise or a design problem.
-- **Decision rule**, fixed before running: the candidate is called faster only
+- Decision rule, fixed before running: the candidate is called faster only
   if the whole interval lies above 0%.
-- **Output.** `OUTPUT/report.json` holds every run and statistic.
+- Output: `OUTPUT/report.json` holds every run and statistic.
   `OUTPUT/trust-report.json` restates the main results (whole run, each stage,
   output parity) in the format shared by all of Kush Rishi's projects
   ([kushrishi.com/trust](https://kushrishi.com/trust)): value, interval with
@@ -69,8 +69,8 @@ identical. 40 pairs, 2 warm-ups per arm, seed 101.
 
 | Measure | Median reduction | Exact 95% CI (96.2%) | Pairs faster |
 | --- | --- | --- | --- |
-| Preprocessing stage, summed over 108 frames | **55.78%** | 55.40% to 55.95% | 40/40 |
-| Whole process (includes startup) | **12.05%** | 10.80% to 13.44% | 39/40 |
+| Preprocessing stage, summed over 108 frames | 55.78% | 55.40% to 55.95% | 40/40 |
+| Whole process (includes startup) | 12.05% | 10.80% to 13.44% | 39/40 |
 | Decode stage (negative control) | 0.65% | -0.41% to 1.36% | 24/40 |
 | Inference stage (negative control) | 1.91% | -0.35% to 4.64% | 25/40 |
 
@@ -114,11 +114,11 @@ Same host and settings, 40 pairs each:
 
 | Comparison | Measure | Median reduction | Exact 95% CI (96.2%) | Pairs faster |
 | --- | --- | --- | --- | --- |
-| PR #39 vs this change (seed 102) | Preprocessing stage | **53.96%** | 53.09% to 54.46% | 40/40 |
-| | Whole process | **5.15%** | 2.81% to 7.06% | 35/40 |
+| PR #39 vs this change (seed 102) | Preprocessing stage | 53.96% | 53.09% to 54.46% | 40/40 |
+| | Whole process | 5.15% | 2.81% to 7.06% | 35/40 |
 | | Decode / inference (controls) | -0.25% / 0.06% | -1.22 to 1.14 / -2.71 to 2.69 | 19/40, 20/40 |
-| Before PR #39 vs this change (seed 103) | Preprocessing stage | **79.39%** | 79.30% to 79.70% | 40/40 |
-| | Whole process | **15.10%** | 14.45% to 16.60% | 40/40 |
+| Before PR #39 vs this change (seed 103) | Preprocessing stage | 79.39% | 79.30% to 79.70% | 40/40 |
+| | Whole process | 15.10% | 14.45% to 16.60% | 40/40 |
 | | Decode / inference (controls) | 0.16% / 0.42% | -0.56 to 0.54 / -1.21 to 2.11 | 22/40, 21/40 |
 
 Median preprocessing time over 108 frames fell from 555 ms (before PR #39) to
@@ -144,9 +144,9 @@ not the original study's host and not Apple silicon. 40 pairs each.
 
 | Comparison | Preprocessing (exact 95% CI) | Whole process (exact 95% CI) | Pairs faster (whole) |
 | --- | --- | --- | --- |
-| Before PR #39 vs PR #39 (seed 201) | **56.74%** (54.03 to 57.54) | **8.46%** (7.10 to 11.39) | 36/40 |
-| PR #39 vs PR #64 (seed 202) | **54.15%** (51.97 to 55.67) | **2.51%** (0.37 to 4.24) | 30/40 |
-| Before PR #39 vs PR #64 (seed 203) | **80.11%** (78.82 to 80.80) | **12.98%** (10.25 to 15.12) | 40/40 |
+| Before PR #39 vs PR #39 (seed 201) | 56.74% (54.03 to 57.54) | 8.46% (7.10 to 11.39) | 36/40 |
+| PR #39 vs PR #64 (seed 202) | 54.15% (51.97 to 55.67) | 2.51% (0.37 to 4.24) | 30/40 |
+| Before PR #39 vs PR #64 (seed 203) | 80.11% (78.82 to 80.80) | 12.98% (10.25 to 15.12) | 40/40 |
 
 Decode and inference intervals included zero in all three comparisons. Every
 measured run reproduced the reference MobileNetV2 outputs exactly. Median
@@ -186,8 +186,8 @@ MobileNetV2, 40 pairs, 2 warm-ups per arm, seed 101.
 
 | Measure | Median reduction | Exact 95% CI (96.2%) | Pairs faster |
 | --- | --- | --- | --- |
-| Preprocessing stage, summed over 108 frames | **81.70%** | 81.63% to 81.79% | 40/40 |
-| Whole process (includes startup) | **12.80%** | 12.21% to 13.31% | 40/40 |
+| Preprocessing stage, summed over 108 frames | 81.70% | 81.63% to 81.79% | 40/40 |
+| Whole process (includes startup) | 12.80% | 12.21% to 13.31% | 40/40 |
 | Decode stage (negative control) | -0.55% | -1.09% to -0.04% | 13/40 |
 | Inference stage (negative control) | -0.69% | -1.11% to 0.02% | 15/40 |
 
@@ -221,9 +221,9 @@ rule were merged before the run.
 
 | Host | Preprocessing, median reduction (exact 95% CI) | Whole process | Decode (control) | Inference (control) |
 | --- | --- | --- | --- | --- |
-| `macos-15` (Apple silicon, 3 cores) | **82.47%** (81.52 to 83.70), 40/40 | 16.56% (12.92 to 19.84), 40/40 | -1.26% (-4.07 to 1.48) | -2.86% (-5.25 to 2.25) |
-| `ubuntu-24.04-arm` (Arm, 4 cores) | **81.77%** (81.75 to 81.78), 40/40 | 17.45% (17.38 to 17.55), 40/40 | 0.09% (-0.01 to 0.15) | 0.23% (0.11 to 0.37) |
-| `ubuntu-latest` (x86-64, 4 cores) | **78.49%** (78.38 to 78.56), 40/40 | 16.23% (16.05 to 16.44), 40/40 | 0.04% (-0.16 to 0.24) | 0.30% (-0.08 to 0.85) |
+| `macos-15` (Apple silicon, 3 cores) | 82.47% (81.52 to 83.70), 40/40 | 16.56% (12.92 to 19.84), 40/40 | -1.26% (-4.07 to 1.48) | -2.86% (-5.25 to 2.25) |
+| `ubuntu-24.04-arm` (Arm, 4 cores) | 81.77% (81.75 to 81.78), 40/40 | 17.45% (17.38 to 17.55), 40/40 | 0.09% (-0.01 to 0.15) | 0.23% (0.11 to 0.37) |
+| `ubuntu-latest` (x86-64, 4 cores) | 78.49% (78.38 to 78.56), 40/40 | 16.23% (16.05 to 16.44), 40/40 | 0.04% (-0.16 to 0.24) | 0.30% (-0.08 to 0.85) |
 
 All 240 measured runs reproduced the reference outputs exactly. On every host
 the candidate prepared images faster in all 40 pairs, and AB-order and
