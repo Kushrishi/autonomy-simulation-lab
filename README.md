@@ -49,7 +49,7 @@ Then open `http://localhost:5173/navigation-replay/`. Edit the grid and watch BF
 
 ### Native replay tool, prebuilt
 
-Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml) (Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
+Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml) that ran weekly or by hand (pushes build Linux only; Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
 
 ### Native replay tool, from source
 
