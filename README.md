@@ -35,7 +35,9 @@ The replay tool can also run an 8-bit version of the model, calibrated on real f
 
 ## Try it
 
-**Route planner.** Open the [live demo](https://kushrishi.github.io/navigation-replay/), or run it locally with Node.js:
+### Route planner
+
+Open the [live demo](https://kushrishi.github.io/navigation-replay/), or run it locally with Node.js:
 
 ```bash
 npm ci
@@ -45,7 +47,9 @@ npm run dev
 
 Then open `http://localhost:5173/navigation-replay/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
 
-**Native replay tool.** Needs a C++17 compiler, CMake 3.20+, Python 3 and libpng headers:
+### Native replay tool
+
+Needs a C++17 compiler, CMake 3.20+, Python 3 and libpng headers:
 
 ```bash
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Debug
@@ -60,10 +64,10 @@ Next: [build with ONNX Runtime and run the synthetic example](native/USABILITY.m
 
 ## How the replay tool works
 
-1. **Check the input.** A manifest lists every frame with its timestamp and SHA-256 hash; the runner refuses anything that does not match.
-2. **Run both versions.** Each preprocessing version decodes, resizes and normalizes the frames and runs the same ONNX model.
-3. **Compare.** Python tools match the two runs frame by frame: order, predictions and per-stage timing.
-4. **Inspect.** An optional adapter writes a [Rerun](https://rerun.io) file so you can step through any changed frames.
+1. A manifest lists every frame with its timestamp and SHA-256 hash; the runner refuses anything that does not match.
+2. Each preprocessing version decodes, resizes and normalizes the frames and runs the same ONNX model.
+3. Python tools match the two runs frame by frame: order, predictions and per-stage timing.
+4. An optional adapter writes a [Rerun](https://rerun.io) file so you can step through any changed frames.
 
 Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS 2 or Foxglove image topics, no ROS install needed). This is not a simulator: it replays recorded frames through a model. Rerun is the viewer; this tool supplies the checked inputs, tested preprocessing and the comparison.
 
