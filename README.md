@@ -92,3 +92,5 @@ I set the question for each project, fix the test plan and the held-out data in 
 ## Cite and license
 
 Cite with [CITATION.cff](CITATION.cff). Source code is under the [MIT License](LICENSE). ONNX Runtime, MobileNetV2, KITTI, libpng and Rerun are third-party components with their own terms; private recordings are not distributed here.
+
+Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/navigation-replay/issues/new/choose).
