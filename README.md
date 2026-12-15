@@ -47,7 +47,11 @@ npm run dev
 
 Then open `http://localhost:5173/navigation-replay/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
 
-### Native replay tool
+### Native replay tool, prebuilt
+
+Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml) that ran weekly or by hand (pushes build Linux only; Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
+
+### Native replay tool, from source
 
 Needs a C++17 compiler, CMake 3.20+, Python 3 and libpng headers:
 
@@ -84,7 +88,7 @@ Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS
 
 ## Known issues
 
-- No packaged native release; build from source. Installation by a new user and reopening saved Rerun sessions are untested.
+- Prebuilt packages cover Linux x64 and Apple-silicon macOS only, and are tested by unpacking on a clean CI runner, not yet by an outside user. Reopening saved Rerun sessions is untested.
 - One earlier run left temporary `.partial`/`.lock` files behind for an unknown reason; the tool now detects them and stops.
 
 Details: [release checklist](native/records/RELEASE_READINESS_2026_10.md).
