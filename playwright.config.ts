@@ -5,12 +5,12 @@ export default defineConfig({
   fullyParallel: true,
   retries: 0,
   use: {
-    baseURL: "http://127.0.0.1:4175/autonomy-simulation-lab/",
+    baseURL: "http://127.0.0.1:4175/navigation-replay/",
     trace: "retain-on-failure",
   },
   webServer: {
     command: "npm run dev -- --host 127.0.0.1 --port 4175 --strictPort",
-    url: "http://127.0.0.1:4175/autonomy-simulation-lab/",
+    url: "http://127.0.0.1:4175/navigation-replay/",
     reuseExistingServer: !process.env.CI,
   },
 });

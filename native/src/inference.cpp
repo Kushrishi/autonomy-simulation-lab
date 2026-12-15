@@ -40,7 +40,8 @@ std::string quote(const std::string& s) {
 void run_inference(const std::filesystem::path& manifest, const std::filesystem::path& model,
                    const std::string& expected_model_sha, const std::filesystem::path& output,
                    const std::string& preprocessing, const std::string& graph_optimization) {
-    if (graph_optimization != "disabled" && graph_optimization != "basic")
+    if (graph_optimization != "disabled" && graph_optimization != "basic" &&
+        graph_optimization != "extended")
         throw std::runtime_error("unknown graph optimization level");
     if (preprocessing != "asl-rgb-bilinear-v1" && preprocessing != "asl-imagenet-center-v1")
         throw std::runtime_error("unknown preprocessing contract");
@@ -61,9 +62,12 @@ void run_inference(const std::filesystem::path& manifest, const std::filesystem:
     options.SetIntraOpNumThreads(1);
     options.SetInterOpNumThreads(1);
     options.SetExecutionMode(ExecutionMode::ORT_SEQUENTIAL);
-    options.SetGraphOptimizationLevel(graph_optimization == "basic"
-                                          ? GraphOptimizationLevel::ORT_ENABLE_BASIC
-                                          : GraphOptimizationLevel::ORT_DISABLE_ALL);
+    // "extended" is needed for quantized (QDQ) models: it fuses quantize/dequantize
+    // pairs into integer kernels. Without it an 8-bit model runs in float.
+    options.SetGraphOptimizationLevel(
+        graph_optimization == "extended" ? GraphOptimizationLevel::ORT_ENABLE_EXTENDED
+        : graph_optimization == "basic"  ? GraphOptimizationLevel::ORT_ENABLE_BASIC
+                                         : GraphOptimizationLevel::ORT_DISABLE_ALL);
     Ort::Session session(env, model_snapshot.bytes.data(), model_snapshot.bytes.size(), options);
     if (session.GetInputCount() != 1 || session.GetOutputCount() != 1)
         throw std::runtime_error("one input/output required by this workload boundary");

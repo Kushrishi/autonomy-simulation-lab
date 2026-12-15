@@ -7,16 +7,16 @@ bundled. Unpack it anywhere; no compiler, CMake or source checkout is needed.
 
 Each push to `main` that touches `native/` builds `asl-replay-linux-x64.tar.gz` and
 `asl-replay-osx-arm64.tar.gz` in the
-[Native package workflow](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/native-package.yml).
+[Native package workflow](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml).
 Open the latest successful run and download the package for your system from
-**Artifacts** (GitHub asks you to sign in). Each package has a `.sha256` file;
+Artifacts (GitHub asks you to sign in). Each package has a `.sha256` file;
 the source commit is in `share/asl-replay/SOURCE_COMMIT`.
 
 ## Requirements
 
-- **Linux x64:** glibc from Ubuntu 24.04 or newer, `libpng16` (installed on most
+- Linux x64: glibc from Ubuntu 24.04 or newer, `libpng16` (installed on most
   desktops; `sudo apt-get install libpng16-16t64` otherwise) and Python 3.
-- **macOS on Apple silicon:** `brew install libpng` and Python 3.
+- macOS on Apple silicon: `brew install libpng` and Python 3.
 
 ## First run
 

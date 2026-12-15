@@ -36,7 +36,7 @@ void usage() {
               << "  asl-replay decode-png IMAGE.png [MAX_PIXELS]\n";
 #ifdef ASL_HAS_ORT
     std::cerr
-        << "  asl-replay run MANIFEST.tsv --model MODEL.onnx --model-sha SHA256 --out RESULTS.jsonl [--preprocessing CONTRACT] [--graph-optimization disabled|basic]\n";
+        << "  asl-replay run MANIFEST.tsv --model MODEL.onnx --model-sha SHA256 --out RESULTS.jsonl [--preprocessing CONTRACT] [--graph-optimization disabled|basic|extended]\n";
 #endif
 }
 

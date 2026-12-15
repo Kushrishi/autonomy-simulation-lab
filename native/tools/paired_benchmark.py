@@ -103,7 +103,14 @@ def benchmark(
     graph_optimization="disabled",
     confidence=0.95,
     timeout=600,
+    candidate_model=None,
+    candidate_model_sha=None,
+    candidate_graph_optimization=None,
 ):
+    """With ``candidate_model`` the arms run different models (for example an 8-bit
+    model against its float source). Outputs then differ by design, so each arm must
+    instead reproduce its own first run exactly; how far the outputs differ is the
+    job of fidelity.py, not of this timing benchmark."""
     if not 6 <= pairs <= 300:
         raise ValueError("pairs must be 6..300 (n >= 6 is needed for a 95% median CI)")
     if not 0 <= warmup <= 10:
@@ -114,12 +121,20 @@ def benchmark(
     binaries = {"A": Path(baseline).resolve(), "B": Path(candidate).resolve()}
     manifest, model = Path(manifest).resolve(), Path(model).resolve()
     output = Path(output).resolve()
+    models = {"A": model, "B": Path(candidate_model).resolve() if candidate_model else model}
+    shas = {"A": model_sha, "B": candidate_model_sha if candidate_model else model_sha}
+    levels = {"A": graph_optimization, "B": candidate_graph_optimization or graph_optimization}
+    same_model = candidate_model is None
     identities = {
         "baseline_binary": sha256(binaries["A"]),
         "candidate_binary": sha256(binaries["B"]),
         "manifest": sha256(manifest),
         "model": sha256(model),
     }
+    if not same_model:
+        identities["candidate_model"] = sha256(models["B"])
+        if identities["candidate_model"] != shas["B"]:
+            raise ValueError("candidate model SHA-256 mismatch before execution")
     if identities["model"] != model_sha:
         raise ValueError("model SHA-256 mismatch before execution")
     output.mkdir()
@@ -133,6 +148,10 @@ def benchmark(
         "identities": identities,
         "preprocessing": preprocessing,
         "graph_optimization": graph_optimization,
+        "candidate_graph_optimization": levels["B"],
+        "parity_rule": "every run matches the first baseline run"
+        if same_model
+        else "each arm matches its own first run (different models)",
         "confidence": confidence,
         "host": platform.platform(),
         "machine": platform.machine(),
@@ -142,24 +161,23 @@ def benchmark(
     }
     (output / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
 
-    reference = None
+    references = {}
     runs = []
 
     def execute(arm, label):
-        nonlocal reference
         result = output / f"{label}.jsonl"
         command = [
             str(binaries[arm]),
             "run",
             str(manifest),
             "--model",
-            str(model),
+            str(models[arm]),
             "--model-sha",
-            model_sha,
+            shas[arm],
             "--preprocessing",
             preprocessing,
             "--graph-optimization",
-            graph_optimization,
+            levels[arm],
             "--out",
             str(result),
         ]
@@ -179,9 +197,10 @@ def benchmark(
         ]:
             raise ValueError("binary changed during benchmark")
         records = load(result)
-        if reference is None:
-            reference = records
-        exact = parity(reference, records)
+        key = "A" if same_model else arm
+        if key not in references:
+            references[key] = records
+        exact = parity(references[key], records)
         stage_totals = {
             stage: math.fsum(r["latency_ms"][stage] for r in records) for stage in STAGES
         }
@@ -266,7 +285,90 @@ def benchmark(
     (output / "report.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )
+    (output / "trust-report.json").write_text(
+        json.dumps(trust_report(report), indent=2, allow_nan=False) + "\n"
+    )
     return report
+
+
+STAGE_WORDS = {
+    "decode": "image decoding",
+    "preprocess": "preprocessing",
+    "inference": "model inference",
+    "total": "all three stages",
+}
+
+
+def _speed_claim(claim_id, what, summary, confidence, data):
+    ci = summary["median_ci"]
+    if ci is None:
+        status, rng = "unclear", None
+    else:
+        low, high = ci["low_percent"], ci["high_percent"]
+        status = "shown" if low > 0 else "not shown" if high < 0 else "unclear"
+        rng = {
+            "kind": "confidence interval",
+            "level": confidence,
+            "achieved_coverage": ci["achieved_coverage"],
+            "low": {"value": round(low, 3), "text": f"{low:.1f}"},
+            "high": {"value": round(high, 3), "text": f"{high:.1f}"},
+            "method": "exact distribution-free interval for the median of paired runs",
+        }
+    value = summary["median_reduction_percent"]
+    claim = {
+        "id": claim_id,
+        "question": f"Is the candidate faster at {what}?",
+        "status": status,
+        "measure": f"median reduction in {what} time, {summary['pairs']} paired runs",
+        "unit": "%",
+        "value": {"value": round(value, 3), "text": f"{value:.1f}"},
+        "range": rng,
+        "evidence": {"data": data},
+        "limits": [
+            "This host, workload, model and pair of binaries only",
+            "Speed only; output equality is a separate check",
+        ],
+    }
+    if rng is None:
+        claim["no_range_because"] = "too few pairs for an exact interval at this level"
+    return claim
+
+
+def trust_report(report):
+    """The run's results in the trust-report/1 format shared across projects.
+
+    See https://kushrishi.com/trust. Positive values are reductions in time.
+    """
+    confidence = report["confidence"]
+    data = f"{report['pairs']} randomized pairs on {report['host']}"
+    claims = [
+        _speed_claim("whole-run", "the whole run", report["whole_process_wall"],
+                     confidence, data)
+    ]
+    for stage in STAGES:
+        claims.append(_speed_claim(stage, STAGE_WORDS[stage],
+                                   report["stage_totals"][stage], confidence, data))
+    measured = [r for r in report["runs"] if not r["label"].startswith("warmup")]
+    exact = sum(bool(r["exact_parity_with_reference"]) for r in measured)
+    claims.append({
+        "id": "output-parity",
+        "question": "Are model outputs bit-identical to the reference in every run?",
+        "status": "shown" if exact == len(measured) else "not shown",
+        "measure": f"measured runs whose outputs matched the reference exactly, of {len(measured)}",
+        "unit": "",
+        "value": {"value": exact, "text": str(exact)},
+        "range": None,
+        "no_range_because": "this is an exact count, not an estimate",
+        "evidence": {"data": data},
+        "limits": ["Equality with the reference outputs, not accuracy or safety"],
+    })
+    return {
+        "format": "trust-report/1",
+        "kind": "run",
+        "project": "Navigation & Replay",
+        "question": "Is the candidate build faster than the baseline, with identical outputs?",
+        "claims": claims,
+    }
 
 
 def describe(summary):
@@ -300,7 +402,12 @@ def main():
     p.add_argument("--graph-optimization", default="disabled")
     p.add_argument("--confidence", type=float, default=0.95)
     p.add_argument("--timeout", type=float, default=600)
+    p.add_argument("--candidate-model", type=Path, help="run the candidate arm on another model")
+    p.add_argument("--candidate-model-sha")
+    p.add_argument("--candidate-graph-optimization")
     a = p.parse_args()
+    if a.candidate_model and not a.candidate_model_sha:
+        p.exit(2, "--candidate-model needs --candidate-model-sha\n")
     try:
         report = benchmark(
             a.baseline,
@@ -316,6 +423,9 @@ def main():
             a.graph_optimization,
             a.confidence,
             a.timeout,
+            a.candidate_model,
+            a.candidate_model_sha,
+            a.candidate_graph_optimization,
         )
     except (ValueError, OSError, KeyError, TypeError) as error:
         p.exit(2, f"paired benchmark failed: {error}\n")

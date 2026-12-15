@@ -16,6 +16,7 @@ PACKAGE_URL = (
 )
 LIBRARIES = {
     "linux-x64": ("libonnxruntime.so", "libonnxruntime_providers_shared.so"),
+    "linux-arm64": ("libonnxruntime.so", "libonnxruntime_providers_shared.so"),
     "osx-arm64": ("libonnxruntime.dylib",),
 }
 
@@ -56,7 +57,7 @@ def prepare(package: Path, runtime: str, output: Path) -> None:
             with archive.open(source) as src, (output / target).open("xb") as dst:
                 shutil.copyfileobj(src, dst)
     # NuGet ships unversioned filenames; each binary's loader identity uses .1.
-    if runtime == "linux-x64":
+    if runtime.startswith("linux-"):
         (output / "lib/libonnxruntime.so.1").symlink_to("libonnxruntime.so")
     else:
         (output / "lib/libonnxruntime.1.dylib").symlink_to("libonnxruntime.dylib")

@@ -1,33 +1,43 @@
 # Navigation & Replay
 
-[![CI](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/ci.yml)
-[![Native CI](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/native-ci.yml)
+[![CI](https://github.com/Kushrishi/navigation-replay/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/navigation-replay/actions/workflows/ci.yml)
+[![Native CI](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Faster image processing for recorded driving data, checked to give identical results.**
+**Can image preparation for a vision model run faster without changing a single output?**
 
-Two independent tools in one repository. A **browser route planner** for learning how path-planning algorithms behave, and a **native replay tool** that runs the same camera recording through two versions of image preprocessing and reports whether the model's outputs or speed changed.
+Two separate tools in one repository. The **replay tool** (C++ and Python) runs the same camera recording through two versions of image preparation and reports whether the model's outputs or speed changed. The **browser route planner** is a teaching tool for path-planning algorithms.
 
-[Live demo](https://kushrishi.github.io/autonomy-simulation-lab/) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
+[Live demo](https://kushrishi.github.io/navigation-replay/) · [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
 ![Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.](docs/assets/overview.png)
 
-*Median time per frame for each stage, original code against current code, over 40 randomised pairs of runs on 108 KITTI frames. Decode and model time act as controls and barely move.*
+*Median time per frame for each stage, original code against new code, over 40 randomized pairs of runs on 108 KITTI frames. Decode and model time act as controls and barely move.*
 
 ## Result
 
-Rewriting the C++ preprocessing so it skips pixels the model never sees made that stage **80.1% faster** (95% CI 78.8 to 80.8) and the whole run **13.0% faster** (10.3 to 15.1), with **bit-identical model outputs** in every run.
+The new C++ image preparation skips pixels the model never sees. That made the stage **80.1% faster** (95% interval 78.8 to 80.8) and the whole run **13.0% faster** (10.2 to 15.1), with **bit-identical model outputs** in every run.
 
 - Measured on a real 108-frame KITTI driving recording, 40 randomized pairs of runs, one cloud host (4 vCPU Xeon), MobileNetV2 on ONNX Runtime CPU with one thread.
 - Decode and inference, which the change does not touch, showed no measurable change (their intervals include zero). That is a built-in check that the method is not picking up host noise.
-- An open synthetic workload at the same image size lets anyone rerun it: 79.4% (79.3 to 79.7) for preprocessing.
-- Limits: one host, one model, one recording. Apple silicon and other machines are untested. Output equality is checked; accuracy and safety are not measured.
+- An open synthetic workload at the same image size lets anyone rerun it: 79.4% (79.3 to 79.7) for image preparation.
+- Limits: one model, one recording. The open workload was also rerun on Apple silicon (M3 Max): 81.7% (81.6 to 81.8) faster image preparation, outputs identical, and on hosted Apple, Arm and x86-64 runners: 78.5% to 82.5% faster in all 40 pairs on each. Real KITTI frames are measured on one host only. Output equality is checked; accuracy and safety are not measured.
 
 Method, statistics and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md). The first, three-pair measurement is in the [case study](native/CONTROLLED_REPLAY_CASE_STUDY.md).
 
+### A skin-lesion classifier on real dermoscopy images
+
+The same check, fixed in advance and run on images the code never saw during development: 300 HAM10000 dermoscopy images and a 7-diagnosis skin-lesion classifier from [Prediction Diff's study](https://github.com/Kushrishi/prediction-diff/blob/main/docs/medical-device-update.md). Prepared images were identical for all 300, and the classifier's outputs were **bit-identical in all 80 runs**. Image preparation was **58.2% faster** (95% interval 57.8 to 58.3), less than on driving frames because these images are closer to square and less is cropped away. The whole run was 7.8% faster, though the model-stage control also moved by about 1%. Details: [native/DERMOSCOPY_REPLAY.md](native/DERMOSCOPY_REPLAY.md).
+
+### An 8-bit model, checked frame by frame
+
+The replay tool can also run an 8-bit version of the model, calibrated on real frames, and report how far to trust it. On eight driving recordings kept aside from calibration (1,662 frames), inference was **67% faster** (95% interval 66 to 69) and the file 3.6 times smaller. Where the float model was sure of its answer, the 8-bit model agreed on 181 of 182 frames. Over all frames it agreed on 80.7%, mostly swapping near-tied classes, and the report ranks the frames most likely to have changed so a person can check those first. Details: [native/INT8_FIDELITY.md](native/INT8_FIDELITY.md).
+
 ## Try it
 
-**Route planner.** Open the [live demo](https://kushrishi.github.io/autonomy-simulation-lab/), or run it locally with Node.js:
+### Route planner
+
+Open the [live demo](https://kushrishi.github.io/navigation-replay/), or run it locally with Node.js:
 
 ```bash
 npm ci
@@ -35,11 +45,15 @@ npm test
 npm run dev
 ```
 
-Then open `http://localhost:5173/autonomy-simulation-lab/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
+Then open `http://localhost:5173/navigation-replay/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
 
-**Native replay tool, prebuilt.** Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/autonomy-simulation-lab/actions/workflows/native-package.yml) (Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
+### Native replay tool, prebuilt
 
-**Native replay tool, from source.** Needs a C++17 compiler, CMake 3.20+, Python 3 and libpng headers:
+Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml) (Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
+
+### Native replay tool, from source
+
+Needs a C++17 compiler, CMake 3.20+, Python 3 and libpng headers:
 
 ```bash
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Debug
@@ -54,10 +68,10 @@ Next: [build with ONNX Runtime and run the synthetic example](native/USABILITY.m
 
 ## How the replay tool works
 
-1. **Check the input.** A manifest lists every frame with its timestamp and SHA-256 hash; the runner refuses anything that does not match.
-2. **Run both versions.** Each preprocessing version decodes, resizes and normalizes the frames and runs the same ONNX model.
-3. **Compare.** Python tools match the two runs frame by frame: order, predictions and per-stage timing.
-4. **Inspect.** An optional adapter writes a [Rerun](https://rerun.io) file so you can step through any changed frames.
+1. A manifest lists every frame with its timestamp and SHA-256 hash; the runner refuses anything that does not match.
+2. Each preprocessing version decodes, resizes and normalizes the frames and runs the same ONNX model.
+3. Python tools match the two runs frame by frame: order, predictions and per-stage timing.
+4. An optional adapter writes a [Rerun](https://rerun.io) file so you can step through any changed frames.
 
 Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS 2 or Foxglove image topics, no ROS install needed). This is not a simulator: it replays recorded frames through a model. Rerun is the viewer; this tool supplies the checked inputs, tested preprocessing and the comparison.
 
@@ -79,6 +93,12 @@ Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS
 
 Details: [release checklist](native/records/RELEASE_READINESS_2026_10.md).
 
+## How I work
+
+I set the question for each project, fix the test plan and the held-out data in the repository before the main results are run, and decide what the results show, including when a method fails. I use AI coding assistants to help write and fix code, improve the documentation and suggest ideas; the commit history shows where, I decide which changes are kept, and I am responsible for every result. Reporting each measurement with its uncertainty is a habit from my training in geomatics.
+
 ## Cite and license
 
 Cite with [CITATION.cff](CITATION.cff). Source code is under the [MIT License](LICENSE). ONNX Runtime, MobileNetV2, KITTI, libpng and Rerun are third-party components with their own terms; private recordings are not distributed here.
+
+Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/navigation-replay/issues/new/choose).

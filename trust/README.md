@@ -1,0 +1,155 @@
+# How far to trust Navigation & Replay
+
+**Can image preparation for a vision model run faster without changing a single output?**
+
+Each result below says what was measured, the number, how uncertain it is, what data it was checked on and what it does not show. Every number is read from the result file that produced it by [`check.py`](check.py), which runs with the tests, so this page cannot drift from the results. Machine-readable version: [`report.json`](report.json). The same format is used in all of Kush Rishi's projects: [kushrishi.com/trust](https://kushrishi.com/trust).
+
+| Question | Answer | Checked on |
+| --- | --- | --- |
+| [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Shown | Level 2, development data |
+| [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
+| [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Shown | Level 4, independent data |
+| [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Shown | Level 4, independent data |
+| [Could host noise explain the speed-up?](#untouched-stage) | Shown | Level 2, development data |
+| [Can anyone rerun it without the licensed driving data?](#open-workload) | Shown | Level 1, simulated |
+| [Does the speed-up hold on other kinds of processor?](#other-chips) | Shown | Level 1, simulated |
+| [Does the 8-bit model give the same answer as the float model where the float model was sure?](#int8-confident-agreement) | Shown | Level 3, held-out data |
+| [How much faster is inference with the 8-bit model?](#int8-inference-speed) | Shown | Level 2, development data |
+
+**Next check:** Repeat the 40-pair benchmark on real KITTI frames on Apple silicon and on a second driving recording, run by someone other than the author.
+
+<a id="preprocessing-speed"></a>
+
+## How much faster is image preparation on a real driving recording?
+
+**Shown.** 80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.
+
+| | |
+| --- | --- |
+| Number | 80.1 %: median reduction in image preparation time, new code against the original, 40 randomized pairs |
+| Uncertainty | 95% interval: 78.8 to 80.8 % (exact distribution-free interval for the median of paired runs) |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): KITTI drive 0001, 108 camera frames, a recording also used in earlier measurements of this project; one 4-core cloud host. Plan not fixed in advance. |
+| Does not show | One host, one model (MobileNetV2), one recording. Apple silicon and other machines are untested. |
+| Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="whole-run-speed"></a>
+
+## How much faster is the whole run?
+
+**Shown.** 13.0% less time, because image preparation is only part of the run.
+
+| | |
+| --- | --- |
+| Number | 13.0 %: median reduction in whole-process time, 40 randomized pairs |
+| Uncertainty | 95% interval: 10.2 to 15.1 % (exact distribution-free interval for the median of paired runs) |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): the same KITTI recording and host. Plan not fixed in advance. |
+| Does not show | Whole-run gains depend on the model and machine. |
+| Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="dermoscopy-identical"></a>
+
+## On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?
+
+**Shown.** No. On 300 dermoscopy images the old and new code produced identical tensors for every image, and the classifier's outputs were identical in all 80 measured runs.
+
+| | |
+| --- | --- |
+| Number | 300 images: dermoscopy images whose prepared tensor was identical between old and new code, out of 300 |
+| Uncertainty | None given: a count of images checked, not an estimate |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): HAM10000 dermoscopy (Zenodo 7895907), 300 test-split lesions, never used while developing the code; Prediction Diff's version 2 skin-lesion classifier. Plan fixed before the result was seen. |
+| Does not show | Identical outputs say nothing about whether the classifier is accurate. One model and one host. |
+| Details | [native/DERMOSCOPY_REPLAY.md](../native/DERMOSCOPY_REPLAY.md) |
+
+<a id="dermoscopy-speed"></a>
+
+## How much faster is image preparation on those dermoscopy images?
+
+**Shown.** About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.
+
+| | |
+| --- | --- |
+| Number | 58.2 %: median reduction in image preparation time, new code against the original, 40 randomized pairs |
+| Uncertainty | 95% interval: 57.8 to 58.3 % (exact distribution-free interval for the median of paired runs) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 300 dermoscopy images; one 4-core cloud host. Plan fixed before the result was seen. |
+| Does not show | One host and one model. The model-stage control moved by about 1%, so the whole-run saving may be slightly overstated. |
+| Details | [native/DERMOSCOPY_REPLAY.md](../native/DERMOSCOPY_REPLAY.md) |
+
+<a id="untouched-stage"></a>
+
+## Could host noise explain the speed-up?
+
+**Shown.** Unlikely. Image decoding, which the change does not touch, showed no measurable change in the same runs.
+
+| | |
+| --- | --- |
+| Number | 0.4 %: median change in decoding time, a stage the change does not touch |
+| Uncertainty | 95% interval: −0.9 to 1.6 % (exact distribution-free interval for the median of paired runs) |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): the same 40 pairs. Plan not fixed in advance. |
+| Does not show | Rules out large drift during the runs, not every kind of host effect. |
+| Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="open-workload"></a>
+
+## Can anyone rerun it without the licensed driving data?
+
+**Shown.** Yes. An open synthetic workload at the same image size gives the same image preparation gain.
+
+| | |
+| --- | --- |
+| Number | 79.4 %: median reduction in image preparation time on 108 synthetic frames, 40 randomized pairs |
+| Uncertainty | 95% interval: 79.3 to 79.7 % (exact distribution-free interval for the median of paired runs) |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): 108 generated 1242 by 375 pixel frames (make_open_workload.py). Plan not fixed in advance. |
+| Does not show | Synthetic images only stand in for timing, not for content. |
+| Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="other-chips"></a>
+
+## Does the speed-up hold on other kinds of processor?
+
+**Shown.** Yes. On hosted Apple silicon, Arm Linux and x86-64 Linux runners, image preparation was 78% to 82% faster in all 40 pairs on each, with identical outputs.
+
+| | |
+| --- | --- |
+| Number | 81.77 %: median reduction in image preparation time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs |
+| Uncertainty | 95% interval: 81.75 to 81.78 % (exact distribution-free interval for the median of paired runs) |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): 108 generated 1242 by 375 pixel frames on three GitHub-hosted runners (run 49396536196). Plan fixed before the result was seen. |
+| Does not show | Synthetic images and shared virtual machines; the Apple runner's control stages were about ten times noisier than on Linux. |
+| Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="int8-confident-agreement"></a>
+
+## Does the 8-bit model give the same answer as the float model where the float model was sure?
+
+**Shown.** Almost always: 181 of 182 such frames on eight driving recordings not used to build or choose it.
+
+| | |
+| --- | --- |
+| Number | 99.5 %: share of frames with the same top class, among frames where the float model's top-class probability was at least 0.5 |
+| Uncertainty | 95% interval: 97.0 to 100.0 % (exact Clopper-Pearson interval over frames) |
+| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): KITTI drives 0001, 0002, 0005, 0013, 0014, 0017, 0018, 0019 (1,662 frames), kept aside from calibration and recipe choice. Plan fixed before the result was seen. |
+| Does not show | Over all frames agreement is 80.7% (78.7 to 82.6), below a 95% limit. Agreement between models, not with ground truth. One ImageNet classifier on one CPU. |
+| Details | [native/INT8_FIDELITY.md](../native/INT8_FIDELITY.md) |
+
+<a id="int8-inference-speed"></a>
+
+## How much faster is inference with the 8-bit model?
+
+**Shown.** About two thirds less inference time per frame, faster in all 20 paired runs.
+
+| | |
+| --- | --- |
+| Number | 67.2 %: median per-run reduction in total inference time, 8-bit against float, both at graph optimization extended |
+| Uncertainty | 95% interval: 66.2 to 68.5 % (exact order-statistic interval over 20 randomized pairs) |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): KITTI drive_0001, 108 frames, one 4-core cloud host. Plan not fixed in advance. |
+| Does not show | One host and one ONNX Runtime version; Apple silicon untested. Whole-run wall time fell less: 31.0%. |
+| Details | [native/INT8_FIDELITY.md](../native/INT8_FIDELITY.md) |
+
+## Evidence levels
+
+Every project uses these five levels. Higher levels are harder to reach.
+
+1. **Simulated:** the right answer was made by a program.
+2. **Development data:** real data used while building or tuning the method.
+3. **Held-out data:** real data from the same source, kept aside until the method was fixed.
+4. **Independent data:** real data from a different source, kept aside until the method was fixed.
+5. **Outside use:** someone else ran it on their own data.

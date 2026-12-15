@@ -63,6 +63,31 @@ def main(binary):
         failed = json.loads((tmp / "changed/failed.json").read_text())
         assert failed["completed_runs"][-1]["exact_parity_with_reference"] is False
 
+        # Two different model files (here: same graph, renamed) in the two arms.
+        renamed = tmp / "renamed.onnx"
+        data = model.read_bytes()
+        assert b"infrastructure-fixture" in data
+        renamed.write_bytes(data.replace(b"infrastructure-fixture", b"infrastructure-fixturX"))
+        renamed_sha = hashlib.sha256(renamed.read_bytes()).hexdigest()
+        report = paired_benchmark.benchmark(
+            binary, binary, manifest, model, digest, tmp / "two-models",
+            pairs=6, warmup=0, seed=5, candidate_model=renamed,
+            candidate_model_sha=renamed_sha, candidate_graph_optimization="extended",
+        )
+        assert report["all_measured_runs_exact_parity"]
+        assert report["identities"]["candidate_model"] == renamed_sha
+        assert report["candidate_graph_optimization"] == "extended"
+        assert "own first run" in report["parity_rule"]
+        try:
+            paired_benchmark.benchmark(
+                binary, binary, manifest, model, digest, tmp / "two-models-bad",
+                pairs=6, candidate_model=renamed, candidate_model_sha="0" * 64,
+            )
+        except ValueError as error:
+            assert "candidate model" in str(error)
+        else:
+            raise AssertionError("wrong candidate model hash accepted")
+
         for bad in ({"pairs": 5}, {"warmup": 11}, {"confidence": 1.0}):
             try:
                 paired_benchmark.benchmark(

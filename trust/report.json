@@ -1,0 +1,337 @@
+{
+  "format": "trust-report/1",
+  "project": "Navigation & Replay",
+  "question": "Can image preparation for a vision model run faster without changing a single output?",
+  "next_check": "Repeat the 40-pair benchmark on real KITTI frames on Apple silicon and on a second driving recording, run by someone other than the author.",
+  "claims": [
+    {
+      "id": "preprocessing-speed",
+      "question": "How much faster is image preparation on a real driving recording?",
+      "status": "shown",
+      "answer": "80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.",
+      "measure": "median reduction in image preparation time, new code against the original, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/preprocess/median_reduction_percent",
+        "shown": 80.1,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/preprocess/median_ci/low_percent",
+          "shown": 78.8,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/preprocess/median_ci/high_percent",
+          "shown": 80.8,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "KITTI drive 0001, 108 camera frames, a recording also used in earlier measurements of this project; one 4-core cloud host",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "One host, one model (MobileNetV2), one recording",
+        "Apple silicon and other machines are untested"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "whole-run-speed",
+      "question": "How much faster is the whole run?",
+      "status": "shown",
+      "answer": "13.0% less time, because image preparation is only part of the run.",
+      "measure": "median reduction in whole-process time, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/whole_process_wall/median_reduction_percent",
+        "shown": 13.0,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/whole_process_wall/median_ci/low_percent",
+          "shown": 10.2,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/whole_process_wall/median_ci/high_percent",
+          "shown": 15.1,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "the same KITTI recording and host",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "Whole-run gains depend on the model and machine"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "dermoscopy-identical",
+      "question": "On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?",
+      "status": "shown",
+      "answer": "No. On 300 dermoscopy images the old and new code produced identical tensors for every image, and the classifier's outputs were identical in all 80 measured runs.",
+      "measure": "dermoscopy images whose prepared tensor was identical between old and new code, out of 300",
+      "unit": "images",
+      "value": {
+        "from": "docs/assets/paired-benchmark/dermoscopy-tensor-parity.json#/builds_identical_frames",
+        "shown": 300,
+        "digits": 0
+      },
+      "range": null,
+      "no_range_because": "a count of images checked, not an estimate",
+      "evidence": {
+        "level": 4,
+        "data": "HAM10000 dermoscopy (Zenodo 7895907), 300 test-split lesions, never used while developing the code; Prediction Diff's version 2 skin-lesion classifier",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Identical outputs say nothing about whether the classifier is accurate",
+        "One model and one host"
+      ],
+      "details": "native/DERMOSCOPY_REPLAY.md"
+    },
+    {
+      "id": "dermoscopy-speed",
+      "question": "How much faster is image preparation on those dermoscopy images?",
+      "status": "shown",
+      "answer": "About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.",
+      "measure": "median reduction in image preparation time, new code against the original, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/dermoscopy-v0v2.json#/stage_totals/preprocess/median_reduction_percent",
+        "shown": 58.2,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/dermoscopy-v0v2.json#/stage_totals/preprocess/median_ci/low_percent",
+          "shown": 57.8,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/dermoscopy-v0v2.json#/stage_totals/preprocess/median_ci/high_percent",
+          "shown": 58.3,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "the same 300 dermoscopy images; one 4-core cloud host",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "One host and one model",
+        "The model-stage control moved by about 1%, so the whole-run saving may be slightly overstated"
+      ],
+      "details": "native/DERMOSCOPY_REPLAY.md"
+    },
+    {
+      "id": "untouched-stage",
+      "question": "Could host noise explain the speed-up?",
+      "status": "shown",
+      "answer": "Unlikely. Image decoding, which the change does not touch, showed no measurable change in the same runs.",
+      "measure": "median change in decoding time, a stage the change does not touch",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/decode/median_reduction_percent",
+        "shown": 0.4,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/decode/median_ci/low_percent",
+          "shown": -0.9,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/kitti-v0v2.json#/stage_totals/decode/median_ci/high_percent",
+          "shown": 1.6,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "the same 40 pairs",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "Rules out large drift during the runs, not every kind of host effect"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "open-workload",
+      "question": "Can anyone rerun it without the licensed driving data?",
+      "status": "shown",
+      "answer": "Yes. An open synthetic workload at the same image size gives the same image preparation gain.",
+      "measure": "median reduction in image preparation time on 108 synthetic frames, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/v0v2.json#/stage_totals/preprocess/median_reduction_percent",
+        "shown": 79.4,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/v0v2.json#/stage_totals/preprocess/median_ci/low_percent",
+          "shown": 79.3,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/v0v2.json#/stage_totals/preprocess/median_ci/high_percent",
+          "shown": 79.7,
+          "digits": 1
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 1,
+        "data": "108 generated 1242 by 375 pixel frames (make_open_workload.py)",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "Synthetic images only stand in for timing, not for content"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "other-chips",
+      "question": "Does the speed-up hold on other kinds of processor?",
+      "status": "shown",
+      "answer": "Yes. On hosted Apple silicon, Arm Linux and x86-64 Linux runners, image preparation was 78% to 82% faster in all 40 pairs on each, with identical outputs.",
+      "measure": "median reduction in image preparation time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/paired-benchmark/cross-host/linux-arm64.json#/stage_totals/preprocess/median_reduction_percent",
+        "shown": 81.77,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/cross-host/linux-arm64.json#/stage_totals/preprocess/median_ci/low_percent",
+          "shown": 81.75,
+          "digits": 2
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/cross-host/linux-arm64.json#/stage_totals/preprocess/median_ci/high_percent",
+          "shown": 81.78,
+          "digits": 2
+        },
+        "method": "exact distribution-free interval for the median of paired runs"
+      },
+      "evidence": {
+        "level": 1,
+        "data": "108 generated 1242 by 375 pixel frames on three GitHub-hosted runners (run 49396536196)",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Synthetic images and shared virtual machines; the Apple runner's control stages were about ten times noisier than on Linux"
+      ],
+      "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "int8-confident-agreement",
+      "question": "Does the 8-bit model give the same answer as the float model where the float model was sure?",
+      "status": "shown",
+      "answer": "Almost always: 181 of 182 such frames on eight driving recordings not used to build or choose it.",
+      "measure": "share of frames with the same top class, among frames where the float model's top-class probability was at least 0.5",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/int8/fidelity-test.json#/confident_frames/top1_agreement",
+        "shown": 99.5,
+        "digits": 1,
+        "scale": 100
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/int8/fidelity-test.json#/confident_frames/top1_agreement_interval/0",
+          "shown": 97.0,
+          "digits": 1,
+          "scale": 100
+        },
+        "high": {
+          "from": "docs/assets/int8/fidelity-test.json#/confident_frames/top1_agreement_interval/1",
+          "shown": 100.0,
+          "digits": 1,
+          "scale": 100
+        },
+        "method": "exact Clopper-Pearson interval over frames"
+      },
+      "evidence": {
+        "level": 3,
+        "data": "KITTI drives 0001, 0002, 0005, 0013, 0014, 0017, 0018, 0019 (1,662 frames), kept aside from calibration and recipe choice",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Over all frames agreement is 80.7% (78.7 to 82.6), below a 95% limit",
+        "Agreement between models, not with ground truth",
+        "One ImageNet classifier on one CPU"
+      ],
+      "details": "native/INT8_FIDELITY.md"
+    },
+    {
+      "id": "int8-inference-speed",
+      "question": "How much faster is inference with the 8-bit model?",
+      "status": "shown",
+      "answer": "About two thirds less inference time per frame, faster in all 20 paired runs.",
+      "measure": "median per-run reduction in total inference time, 8-bit against float, both at graph optimization extended",
+      "unit": "%",
+      "value": {
+        "from": "docs/assets/int8/timing-kitti-0001.json#/stage_totals/inference/median_reduction_percent",
+        "shown": 67.2,
+        "digits": 1
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/int8/timing-kitti-0001.json#/stage_totals/inference/median_ci/low_percent",
+          "shown": 66.2,
+          "digits": 1
+        },
+        "high": {
+          "from": "docs/assets/int8/timing-kitti-0001.json#/stage_totals/inference/median_ci/high_percent",
+          "shown": 68.5,
+          "digits": 1
+        },
+        "method": "exact order-statistic interval over 20 randomized pairs"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "KITTI drive_0001, 108 frames, one 4-core cloud host",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "One host and one ONNX Runtime version; Apple silicon untested",
+        "Whole-run wall time fell less: 31.0%"
+      ],
+      "details": "native/INT8_FIDELITY.md"
+    }
+  ]
+}
