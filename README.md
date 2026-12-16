@@ -6,13 +6,13 @@
 
 **Can image preparation for a vision model run faster without changing a single output?**
 
-Two separate tools in one repository. The **replay tool** (C++ and Python) runs the same camera recording through two versions of image preparation and reports whether the model's outputs or speed changed. The **browser route planner** is a teaching tool for path-planning algorithms.
+A C++ and Python replay tool that runs one camera recording through two versions of image preparation and reports any change in outputs or speed, plus a browser route planner.
 
 [Live demo](https://kushrishi.github.io/navigation-replay/) · [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
 ![Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.](docs/assets/overview.png)
 
-*Median time per frame for each stage, original code against new code, over 40 randomized pairs of runs on 108 KITTI frames. Decode and model time act as controls and barely move.*
+*Median time per frame per stage, original against new code, 40 randomized run pairs on 108 KITTI frames.*
 
 ## Result
 
