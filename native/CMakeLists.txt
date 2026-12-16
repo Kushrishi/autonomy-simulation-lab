@@ -34,6 +34,21 @@ endif()
 
 add_executable(asl-replay src/main.cpp)
 target_link_libraries(asl-replay PRIVATE asl_replay_core)
+# Version shown by `asl-replay --version`; keep in step with CITATION.cff.
+set(ASL_VERSION "1.0.2")
+set(ASL_COMMIT "unknown")
+find_package(Git QUIET)
+if(GIT_FOUND)
+    execute_process(COMMAND "${GIT_EXECUTABLE}" rev-parse --short=12 HEAD
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        OUTPUT_VARIABLE ASL_GIT_COMMIT OUTPUT_STRIP_TRAILING_WHITESPACE
+        RESULT_VARIABLE ASL_GIT_RESULT ERROR_QUIET)
+    if(ASL_GIT_RESULT EQUAL 0 AND ASL_GIT_COMMIT)
+        set(ASL_COMMIT "${ASL_GIT_COMMIT}")
+    endif()
+endif()
+target_compile_definitions(asl-replay PRIVATE
+    ASL_VERSION="${ASL_VERSION}" ASL_COMMIT="${ASL_COMMIT}")
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     target_compile_options(asl-replay PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endif()
@@ -107,6 +122,8 @@ if(ASL_ONNXRUNTIME_ROOT)
 endif()
 add_test(NAME mcap_import COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_mcap_adapter.py $<TARGET_FILE:asl-replay>)
+# Skipped, not failed, when the optional mcap or Pillow module is missing.
+set_tests_properties(mcap_import PROPERTIES SKIP_RETURN_CODE 77)
 add_test(NAME paired_statistics COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_paired_stats.py)
 if(ASL_ONNXRUNTIME_ROOT)

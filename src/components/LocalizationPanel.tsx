@@ -12,83 +12,58 @@ function formatPosition(position: { row: number; col: number }): string {
   return `(${position.row.toFixed(2)}, ${position.col.toFixed(2)})`;
 }
 
+const emptyRows = [
+  "True position",
+  "Noisy measured",
+  "Smoothed estimate",
+  "Range LS estimate",
+  "Kalman estimate",
+  "Smoothing RMSE",
+  "Range LS RMSE",
+  "Kalman RMSE",
+];
+
 export default function LocalizationPanel({
   sample,
   metrics,
 }: LocalizationPanelProps) {
+  const rows: [string, string][] = sample
+    ? [
+        ["True position", formatPosition(sample.truePosition)],
+        ["Noisy measured", formatPosition(sample.measuredPosition)],
+        ["Smoothed estimate", formatPosition(sample.estimatedPosition)],
+        ["Range LS estimate", formatPosition(sample.rangeEstimatedPosition)],
+        ["Kalman estimate", formatPosition(sample.kalmanEstimatedPosition)],
+        ["Range observations", String(sample.rangeObservations.length)],
+        ["Smoothing error", metrics.currentError.toFixed(3)],
+        ["Range LS error", metrics.rangeCurrentError.toFixed(3)],
+        ["Kalman error", metrics.kalmanCurrentError.toFixed(3)],
+        ["Smoothing RMSE", metrics.rmse.toFixed(3)],
+        ["Range LS RMSE", metrics.rangeRmse.toFixed(3)],
+        ["Kalman RMSE", metrics.kalmanRmse.toFixed(3)],
+      ]
+    : emptyRows.map((label) => [label, ""]);
+
   return (
     <section className="panel">
       <h2>GNSS-Inspired Localization</h2>
 
-      {sample ? (
-        <>
-          <div className="metric-row">
-            <span>True position</span>
-            <strong>{formatPosition(sample.truePosition)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Noisy measured</span>
-            <strong>{formatPosition(sample.measuredPosition)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Smoothed estimate</span>
-            <strong>{formatPosition(sample.estimatedPosition)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Range LS estimate</span>
-            <strong>{formatPosition(sample.rangeEstimatedPosition)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Kalman estimate</span>
-            <strong>{formatPosition(sample.kalmanEstimatedPosition)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Range observations</span>
-            <strong>{sample.rangeObservations.length}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Smoothing error</span>
-            <strong>{metrics.currentError.toFixed(3)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Range LS error</span>
-            <strong>{metrics.rangeCurrentError.toFixed(3)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Kalman error</span>
-            <strong>{metrics.kalmanCurrentError.toFixed(3)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Smoothing RMSE</span>
-            <strong>{metrics.rmse.toFixed(3)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Range LS RMSE</span>
-            <strong>{metrics.rangeRmse.toFixed(3)}</strong>
-          </div>
-
-          <div className="metric-row">
-            <span>Kalman RMSE</span>
-            <strong>{metrics.kalmanRmse.toFixed(3)}</strong>
-          </div>
-        </>
-      ) : (
-        <p className="panel-note">
-          Run the simulation to generate GNSS-inspired noisy measurements,
-          beacon range observations, least-squares estimates, Kalman estimates,
-          and localization error metrics.
+      {sample ? null : (
+        <p className="empty-hint">
+          No estimates yet. Run the simulation to generate GNSS-inspired noisy
+          measurements, beacon range observations, least-squares estimates,
+          Kalman estimates and error metrics.
         </p>
       )}
+
+      {rows.map(([label, value]) => (
+        <div className="metric-row" key={label}>
+          <span>{label}</span>
+          <strong className={sample ? undefined : "metric-empty"}>
+            {sample ? value : "—"}
+          </strong>
+        </div>
+      ))}
 
       <p className="panel-note">
         Positions and errors use grid-cell units. Errors and RMSE are simulator

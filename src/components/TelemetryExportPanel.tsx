@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type {
   LocalizationSample,
   PlannerName,
@@ -28,6 +29,7 @@ export default function TelemetryExportPanel({
   localizationSamples,
 }: TelemetryExportPanelProps) {
   const hasTelemetry = path.length > 0;
+  const hintId = useId();
 
   const exportInput = {
     scenario,
@@ -46,6 +48,7 @@ export default function TelemetryExportPanel({
         <button
           className="secondary-button"
           disabled={!hasTelemetry}
+          aria-describedby={hasTelemetry ? undefined : hintId}
           onClick={() => downloadTelemetryJson(exportInput)}
         >
           Export JSON
@@ -54,11 +57,19 @@ export default function TelemetryExportPanel({
         <button
           className="secondary-button"
           disabled={!hasTelemetry}
+          aria-describedby={hasTelemetry ? undefined : hintId}
           onClick={() => downloadTelemetryCsv(exportInput)}
         >
           Export CSV
         </button>
       </div>
+
+      {hasTelemetry ? null : (
+        <p className="empty-hint" id={hintId}>
+          Nothing to export yet. Plan a path or run the simulation to enable
+          export.
+        </p>
+      )}
 
       <p className="panel-note">
         Export the current plan and observations through the displayed step.

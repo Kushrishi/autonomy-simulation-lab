@@ -31,6 +31,7 @@ the RGB output buffer. Preprocessing rejects malformed RGB buffers and caps outp
 ```bash
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Debug
 cmake --build native/build
+python3 -m pip install mcap==1.7.0 Pillow==12.3.0   # for the MCAP import test
 ctest --test-dir native/build --output-on-failure
 ```
 

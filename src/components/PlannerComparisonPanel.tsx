@@ -15,7 +15,7 @@ export default function PlannerComparisonPanel({
     <section className="panel">
       <h2>Planner Comparison</h2>
 
-      <div className="comparison-scroll">
+      <div className="comparison-scroll" tabIndex={0} role="region" aria-label="Planner comparison table">
         <table className="comparison-table" aria-label="Planner comparison">
           <thead>
           <tr className="comparison-header">

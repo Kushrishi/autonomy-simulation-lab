@@ -1,4 +1,4 @@
-import type { Position, Scenario, TerrainType } from "./types";
+import type { Position, Scenario, TerrainCell, TerrainType } from "./types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -48,20 +48,24 @@ function isTerrainTypeValue(value: unknown): value is TerrainType {
   return value === "normal" || value === "rough" || value === "slow";
 }
 
+type FieldResult<T> = { value: T } | { error: string };
+
 function parsePositions(
   value: unknown,
   rows: number,
   cols: number
-): Position[] | null {
+): FieldResult<Position[]> {
   if (!Array.isArray(value)) {
-    return null;
+    return { error: '"obstacles" must be a list of {"row", "col"} cells.' };
   }
 
   const positions: Position[] = [];
 
-  for (const item of value) {
+  for (const [index, item] of value.entries()) {
     if (!isValidPositionValue(item, rows, cols)) {
-      return null;
+      return {
+        error: `"obstacles[${index}]" must be a {"row", "col"} cell inside the ${rows} x ${cols} grid.`,
+      };
     }
 
     positions.push({
@@ -70,35 +74,39 @@ function parsePositions(
     });
   }
 
-  return positions;
+  return { value: positions };
 }
 
 function parseTerrain(
   value: unknown,
   rows: number,
   cols: number
-): Scenario["terrain"] | null {
+): FieldResult<TerrainCell[]> {
   if (value === undefined) {
-    return [];
+    return { value: [] };
   }
 
   if (!Array.isArray(value)) {
-    return null;
+    return { error: '"terrain" must be a list of {"position", "type"} entries.' };
   }
 
-  const terrain: Scenario["terrain"] = [];
+  const terrain: TerrainCell[] = [];
 
-  for (const item of value) {
+  for (const [index, item] of value.entries()) {
     if (!isRecord(item)) {
-      return null;
+      return { error: `"terrain[${index}]" must be an object with "position" and "type".` };
     }
 
     if (!isValidPositionValue(item.position, rows, cols)) {
-      return null;
+      return {
+        error: `"terrain[${index}].position" must be a {"row", "col"} cell inside the ${rows} x ${cols} grid.`,
+      };
     }
 
     if (!isTerrainTypeValue(item.type)) {
-      return null;
+      return {
+        error: `"terrain[${index}].type" must be "normal", "rough" or "slow".`,
+      };
     }
 
     if (item.type !== "normal") {
@@ -112,61 +120,86 @@ function parseTerrain(
     }
   }
 
-  return terrain;
+  return { value: terrain };
 }
 
-export function parseImportedScenario(value: unknown): Scenario | null {
-  if (!isRecord(value)) {
-    return null;
+export type ScenarioValidation =
+  | { scenario: Scenario; error?: undefined }
+  | { scenario?: undefined; error: string };
+
+/**
+ * Validates an imported scenario and, when it is invalid, names the first
+ * field that failed so the user can fix the file.
+ */
+export function validateImportedScenario(value: unknown): ScenarioValidation {
+  if (!isRecord(value) || Array.isArray(value)) {
+    return { error: "The file must contain one JSON object describing a scenario." };
   }
 
   const { name, rows, cols, start, goal, obstacles, terrain } = value;
 
-  if (typeof name !== "string" || !isValidGridSize(rows, cols)) {
-    return null;
+  if (typeof name !== "string") {
+    return { error: '"name" must be a string.' };
+  }
+
+  if (!isValidGridSize(rows, cols)) {
+    return { error: '"rows" and "cols" must be whole numbers from 2 to 50.' };
   }
 
   const parsedRows = Number(rows);
   const parsedCols = Number(cols);
 
   if (!isValidPositionValue(start, parsedRows, parsedCols)) {
-    return null;
+    return {
+      error: `"start" must be a {"row", "col"} cell inside the ${parsedRows} x ${parsedCols} grid.`,
+    };
   }
 
   if (!isValidPositionValue(goal, parsedRows, parsedCols)) {
-    return null;
+    return {
+      error: `"goal" must be a {"row", "col"} cell inside the ${parsedRows} x ${parsedCols} grid.`,
+    };
   }
 
   const parsedObstacles = parsePositions(obstacles, parsedRows, parsedCols);
-  const parsedTerrain = parseTerrain(terrain, parsedRows, parsedCols);
+  if ("error" in parsedObstacles) {
+    return { error: parsedObstacles.error };
+  }
 
-  if (!parsedObstacles || !parsedTerrain) {
-    return null;
+  const parsedTerrain = parseTerrain(terrain, parsedRows, parsedCols);
+  if ("error" in parsedTerrain) {
+    return { error: parsedTerrain.error };
   }
 
   return {
-    name: name.trim() || "Imported Scenario",
-    rows: parsedRows,
-    cols: parsedCols,
-    start: {
-      row: start.row,
-      col: start.col,
+    scenario: {
+      name: name.trim() || "Imported Scenario",
+      rows: parsedRows,
+      cols: parsedCols,
+      start: {
+        row: start.row,
+        col: start.col,
+      },
+      goal: {
+        row: goal.row,
+        col: goal.col,
+      },
+      obstacles: parsedObstacles.value.filter(
+        (obstacle) =>
+          !samePosition(obstacle, start) && !samePosition(obstacle, goal)
+      ),
+      terrain: parsedTerrain.value.filter(
+        (cell) =>
+          !samePosition(cell.position, start) &&
+          !samePosition(cell.position, goal) &&
+          !parsedObstacles.value.some((obstacle) =>
+            samePosition(obstacle, cell.position)
+          )
+      ),
     },
-    goal: {
-      row: goal.row,
-      col: goal.col,
-    },
-    obstacles: parsedObstacles.filter(
-      (obstacle) =>
-        !samePosition(obstacle, start) && !samePosition(obstacle, goal)
-    ),
-    terrain: parsedTerrain.filter(
-      (cell) =>
-        !samePosition(cell.position, start) &&
-        !samePosition(cell.position, goal) &&
-        !parsedObstacles.some((obstacle) =>
-          samePosition(obstacle, cell.position)
-        )
-    ),
   };
+}
+
+export function parseImportedScenario(value: unknown): Scenario | null {
+  return validateImportedScenario(value).scenario ?? null;
 }

@@ -1,153 +1,83 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ControlPanel from "./components/ControlPanel";
-import MetricsPanel from "./components/MetricsPanel";
+import Legend from "./components/Legend";
+import LocalizationPanel from "./components/LocalizationPanel";
+import MobileActionBar from "./components/MobileActionBar";
 import PlannerComparisonPanel from "./components/PlannerComparisonPanel";
+import PlaybackControls from "./components/PlaybackControls";
+import ProjectBand from "./components/ProjectBand";
+import ScenarioEditorPanel from "./components/ScenarioEditorPanel";
 import SensorPanel from "./components/SensorPanel";
 import SimulatorGrid from "./components/SimulatorGrid";
-import { getRangeSensorReadings } from "./sensors/rangeSensor";
-import { runAstar } from "./planning/astar";
-import { runBfs } from "./planning/bfs";
-import { defaultScenario, scenarios } from "./simulation/scenarios";
-import LocalizationPanel from "./components/LocalizationPanel";
 import TelemetryExportPanel from "./components/TelemetryExportPanel";
-import { parseImportedScenario } from "./simulation/scenarioImport";
-import { runDijkstra } from "./planning/dijkstra";
-import {
-  buildScenarioWithDynamicObstacle,
-  chooseDynamicObstaclePosition,
-  createReplanningScenario,
-  positionListIncludes,
-} from "./simulation/dynamicObstacles";
-import {
-  buildLocalizationSamples,
-  calculateLocalizationMetrics,
-} from "./localization/localization";
-import type {
-  EditorTool,
-  PlannerName,
-  PlannerResult,
-  Position,
-  Scenario,
-  SimulationMetrics,
-  LocalizationSample,
-  TerrainType,
-} from "./simulation/types";
+import TelemetryStrip from "./components/TelemetryStrip";
+import { useSimulation } from "./hooks/useSimulation";
+import { calculateLocalizationMetrics } from "./localization/localization";
+import { getRangeSensorReadings } from "./sensors/rangeSensor";
+import { applyEditorTool } from "./simulation/scenarioEdit";
+import { decodeHash, encodeHash, type HashState } from "./simulation/scenarioHash";
+import { validateImportedScenario } from "./simulation/scenarioImport";
+import { defaultScenario, scenarios } from "./simulation/scenarios";
+import type { EditorTool, PlannerName, Position, Scenario } from "./simulation/types";
 
-function samePosition(a: Position, b: Position): boolean {
-  return a.row === b.row && a.col === b.col;
+function readInitialHash(): HashState {
+  if (typeof window === "undefined") return {};
+  return decodeHash(window.location.hash, scenarios);
 }
 
-function removePosition(list: Position[], position: Position): Position[] {
-  return list.filter((item) => !samePosition(item, position));
-}
-
-function setScenarioTerrain(
-  scenario: Scenario,
-  position: Position,
-  type: TerrainType
-): Scenario {
-  const existingTerrain = scenario.terrain ?? [];
-
-  return {
-    ...scenario,
-    terrain: [
-      ...existingTerrain.filter(
-        (cell) => !samePosition(cell.position, position)
-      ),
-      {
-        position,
-        type,
-      },
-    ],
-  };
-}
-
-function clearScenarioTerrain(scenario: Scenario, position: Position): Scenario {
-  return {
-    ...scenario,
-    terrain: (scenario.terrain ?? []).filter(
-      (cell) => !samePosition(cell.position, position)
-    ),
-  };
+function isBuiltInName(name: string): boolean {
+  return scenarios.some((scenario) => scenario.name === name);
 }
 
 function App() {
-  const [selectedScenario, setSelectedScenario] =
-    useState<Scenario>(defaultScenario);
+  const [initialHash] = useState(readInitialHash);
 
-  const [selectedPlanner, setSelectedPlanner] = useState<PlannerName>("BFS");
-
-  const [selectedEditorTool, setSelectedEditorTool] =
-    useState<EditorTool>("obstacle");
-  const [customScenario, setCustomScenario] = useState<Scenario | null>(null);
-  const scenarioFileInputRef = useRef<HTMLInputElement | null>(null);
-  const animationTimerRef = useRef<number | null>(null);
-
-  const stopAnimation = useCallback(() => {
-    if (animationTimerRef.current !== null) {
-      window.clearInterval(animationTimerRef.current);
-      animationTimerRef.current = null;
-    }
-  }, []);
-
-  useEffect(() => stopAnimation, [stopAnimation]);
-
-  const [plannedAlgorithm, setPlannedAlgorithm] =
-    useState<PlannerName | null>(null);
-
-  const [robotPosition, setRobotPosition] = useState<Position>(
-    defaultScenario.start
+  const [selectedScenario, setSelectedScenario] = useState<Scenario>(
+    initialHash.scenario ?? defaultScenario
   );
+  const [selectedPlanner, setSelectedPlanner] = useState<PlannerName>(
+    initialHash.planner ?? "BFS"
+  );
+  const [dynamicObstacleMode, setDynamicObstacleMode] = useState(
+    initialHash.dynamic ?? false
+  );
+  const [selectedEditorTool, setSelectedEditorTool] = useState<EditorTool>("obstacle");
+  const [customScenario, setCustomScenario] = useState<Scenario | null>(
+    initialHash.scenario && !isBuiltInName(initialHash.scenario.name)
+      ? initialHash.scenario
+      : null
+  );
+  const [importError, setImportError] = useState<string | null>(null);
 
-  const [plannerResult, setPlannerResult] = useState<PlannerResult>({
-    path: [],
-    visited: [],
-    success: false,
-    pathCost: 0,
+  const sim = useSimulation({
+    scenario: selectedScenario,
+    planner: selectedPlanner,
+    dynamicMode: dynamicObstacleMode,
   });
 
-  const [visibleVisited, setVisibleVisited] = useState<Position[]>([]);
-  const [visiblePath, setVisiblePath] = useState<Position[]>([]);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  const [dynamicObstacleMode, setDynamicObstacleMode] = useState(false);
-  const [dynamicObstaclePosition, setDynamicObstaclePosition] =
-    useState<Position | null>(null);
-  const [replanCount, setReplanCount] = useState(0);
-
-  const [metrics, setMetrics] = useState<SimulationMetrics>({
-    algorithm: selectedPlanner,
-    pathLength: 0,
-    nodesVisited: 0,
-    currentStep: 0,
-    runtimeMs: 0,
-    status: "idle",
+  const resetRef = useRef(sim.reset);
+  useEffect(() => {
+    resetRef.current = sim.reset;
   });
 
-  const [localizationSamples, setLocalizationSamples] = useState<
-    LocalizationSample[]
-  >([]);
-
-  const [localizationStep, setLocalizationStep] = useState(0);
+  const {
+    displayedScenario,
+    robotPosition,
+    isAnimating,
+    metrics,
+    localizationSamples,
+    localizationStep,
+    visiblePath,
+    visibleVisited,
+  } = sim;
 
   const currentLocalizationSample = localizationSamples[localizationStep];
-
   const localizationMetrics = calculateLocalizationMetrics(
     localizationSamples,
     localizationStep
   );
 
-  // Sensor readings are recalculated whenever the robot position or scenario
-  // changes, so the sensor panel updates during robot movement.
-  const displayedScenario = useMemo(
-    () =>
-      buildScenarioWithDynamicObstacle(
-        selectedScenario,
-        dynamicObstaclePosition
-      ),
-    [selectedScenario, dynamicObstaclePosition]
-  );
-
+  // Sensor readings follow the robot, so the sensor panel updates during movement.
   const sensorReadings = useMemo(
     () => getRangeSensorReadings(displayedScenario, robotPosition, 5),
     [displayedScenario, robotPosition]
@@ -158,202 +88,62 @@ function App() {
     [customScenario]
   );
 
-  // Runs the currently selected path planner and measures its runtime.  
-  function runPlannerForScenario(
-    planner: PlannerName,
-    scenario: Scenario
-  ): {
-    result: PlannerResult;
-    runtimeMs: number;
-  } {
-    const startTime = performance.now();
+  // Opening a different shared link in the same tab replaces the setup.
+  useEffect(() => {
+    function handleHashChange() {
+      const next = decodeHash(window.location.hash, scenarios);
+      if (next.scenario) {
+        if (!isBuiltInName(next.scenario.name)) setCustomScenario(next.scenario);
+        setSelectedScenario(next.scenario);
+      }
+      if (next.planner) setSelectedPlanner(next.planner);
+      if (next.dynamic !== undefined) setDynamicObstacleMode(next.dynamic);
+      resetRef.current(next.planner, next.scenario);
+    }
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
 
-    const result =
-      planner === "BFS"
-        ? runBfs(scenario)
-        : planner === "A*"
-          ? runAstar(scenario)
-          : runDijkstra(scenario);
+  // Keep the scenario, planner and dynamic mode in the URL hash so a link
+  // reopens the same setup.
+  useEffect(() => {
+    const hash = encodeHash(selectedScenario, selectedPlanner, dynamicObstacleMode, scenarios);
+    if (window.location.hash !== hash) {
+      window.history.replaceState(null, "", hash);
+    }
+  }, [selectedScenario, selectedPlanner, dynamicObstacleMode]);
 
-    const runtimeMs = performance.now() - startTime;
-
-    return {
-      result,
-      runtimeMs,
-    };
-  }
-
-  function resetSimulation(
-    planner: PlannerName = selectedPlanner,
-    scenario: Scenario = selectedScenario
-  ) {
-    stopAnimation();
-    setPlannerResult({
-      path: [],
-      visited: [],
-      success: false,
-      pathCost: 0,
-    });
-
-    setPlannedAlgorithm(null);
-    setVisibleVisited([]);
-    setVisiblePath([]);
-    setIsAnimating(false);
-    setDynamicObstaclePosition(null);
-    setReplanCount(0);
-    setRobotPosition(scenario.start);
-    setLocalizationSamples([]);
-    setLocalizationStep(0);
-
-    setMetrics({
-      algorithm: planner,
-      pathLength: 0,
-      nodesVisited: 0,
-      currentStep: 0,
-      runtimeMs: 0,
-      status: "idle",
-    });
-  }
-
-  function runSelectedPlanner(planner: PlannerName = selectedPlanner): {
-    result: PlannerResult;
-    runtimeMs: number;
-  } {
-    return runPlannerForScenario(planner, displayedScenario);
+  function loadScenario(nextScenario: Scenario) {
+    setSelectedScenario(nextScenario);
+    sim.reset(selectedPlanner, nextScenario);
   }
 
   function handleScenarioChange(scenarioName: string) {
-    const nextScenario =
-      scenarioOptions.find((scenario) => scenario.name === scenarioName) ??
-      defaultScenario;
-
-    setSelectedScenario(nextScenario);
-    resetSimulation(selectedPlanner, nextScenario);
+    loadScenario(
+      scenarioOptions.find((scenario) => scenario.name === scenarioName) ?? defaultScenario
+    );
   }
 
   function handlePlannerChange(planner: PlannerName) {
     setSelectedPlanner(planner);
-    resetSimulation(planner, selectedScenario);
+    sim.reset(planner, selectedScenario);
   }
 
   function handleDynamicObstacleModeToggle() {
-    if (isAnimating) {
-      return;
-    }
-
+    if (isAnimating) return;
     setDynamicObstacleMode((currentValue) => !currentValue);
-    resetSimulation(selectedPlanner, selectedScenario);
-  }
-
-  function handleResetSimulation() {
-    resetSimulation(selectedPlanner, selectedScenario);
+    sim.reset(selectedPlanner, selectedScenario);
   }
 
   function handleCellEdit(position: Position) {
-    if (isAnimating) {
-      return;
-    }
-
-    let nextScenario: Scenario = selectedScenario;
-
-    if (selectedEditorTool === "start") {
-      if (samePosition(position, selectedScenario.goal)) {
-        return;
-      }
-
-      nextScenario = clearScenarioTerrain(
-        {
-          ...selectedScenario,
-          start: position,
-          obstacles: removePosition(selectedScenario.obstacles, position),
-        },
-        position
-      );
-    }
-
-    if (selectedEditorTool === "goal") {
-      if (samePosition(position, selectedScenario.start)) {
-        return;
-      }
-
-      nextScenario = clearScenarioTerrain(
-        {
-          ...selectedScenario,
-          goal: position,
-          obstacles: removePosition(selectedScenario.obstacles, position),
-        },
-        position
-      );
-    }
-
-    if (selectedEditorTool === "obstacle") {
-      if (
-        samePosition(position, selectedScenario.start) ||
-        samePosition(position, selectedScenario.goal)
-      ) {
-        return;
-      }
-
-      const alreadyObstacle = selectedScenario.obstacles.some((obstacle) =>
-        samePosition(obstacle, position)
-      );
-
-      nextScenario = clearScenarioTerrain(
-        {
-          ...selectedScenario,
-          obstacles: alreadyObstacle
-            ? removePosition(selectedScenario.obstacles, position)
-            : [...selectedScenario.obstacles, position],
-        },
-        position
-      );
-    }
-
-    if (selectedEditorTool === "rough" || selectedEditorTool === "slow") {
-      if (
-        samePosition(position, selectedScenario.start) ||
-        samePosition(position, selectedScenario.goal) ||
-        selectedScenario.obstacles.some((obstacle) =>
-          samePosition(obstacle, position)
-        )
-      ) {
-        return;
-      }
-
-      const existingTerrain = selectedScenario.terrain?.find((cell) =>
-        samePosition(cell.position, position)
-      );
-
-      if (existingTerrain?.type === selectedEditorTool) {
-        nextScenario = clearScenarioTerrain(selectedScenario, position);
-      } else {
-        nextScenario = setScenarioTerrain(
-          selectedScenario,
-          position,
-          selectedEditorTool
-        );
-      }
-    }
-
-    if (selectedEditorTool === "clear") {
-      nextScenario = clearScenarioTerrain(
-        {
-          ...selectedScenario,
-          obstacles: removePosition(selectedScenario.obstacles, position),
-        },
-        position
-      );
-    }
-
-    setSelectedScenario(nextScenario);
-    resetSimulation(selectedPlanner, nextScenario);
+    if (isAnimating) return;
+    const nextScenario = applyEditorTool(selectedScenario, selectedEditorTool, position);
+    if (nextScenario) loadScenario(nextScenario);
   }
 
   function handleExportScenario() {
     const scenarioJson = JSON.stringify(selectedScenario, null, 2);
-    const blob = new Blob([scenarioJson], {
-      type: "application/json",
-    });
+    const blob = new Blob([scenarioJson], { type: "application/json" });
 
     const safeName =
       selectedScenario.name
@@ -363,356 +153,85 @@ function App() {
 
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement("a");
-
     link.href = url;
     link.download = `${safeName}.json`;
     link.click();
-
     window.URL.revokeObjectURL(url);
   }
 
-  function handleChooseScenarioFile() {
-    scenarioFileInputRef.current?.click();
-  }
-
-  function handleImportScenario(event: ChangeEvent<HTMLInputElement>) {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
+  function handleImportFile(file: File) {
     const reader = new FileReader();
 
     reader.onload = () => {
+      let parsedJson: unknown;
       try {
-        const parsedJson = JSON.parse(String(reader.result));
-        const importedScenario = parseImportedScenario(parsedJson);
-
-        if (!importedScenario) {
-          window.alert("Invalid scenario file. Please import a valid scenario JSON file.");
-          return;
-        }
-
-        const scenarioToLoad = {
-          ...importedScenario,
-          name: importedScenario.name.startsWith("Custom:")
-            ? importedScenario.name
-            : `Custom: ${importedScenario.name}`,
-        };
-
-        setCustomScenario(scenarioToLoad);
-        setSelectedScenario(scenarioToLoad);
-        resetSimulation(selectedPlanner, scenarioToLoad);
+        parsedJson = JSON.parse(String(reader.result));
       } catch {
-        window.alert("Could not read this scenario file. Please check that it is valid JSON.");
-      } finally {
-        input.value = "";
+        setImportError(`"${file.name}" is not valid JSON. Check for a missing comma or bracket.`);
+        return;
       }
+
+      const validation = validateImportedScenario(parsedJson);
+      if (!validation.scenario) {
+        setImportError(`"${file.name}": ${validation.error}`);
+        return;
+      }
+
+      const importedScenario = validation.scenario;
+      const scenarioToLoad = {
+        ...importedScenario,
+        name: importedScenario.name.startsWith("Custom:")
+          ? importedScenario.name
+          : `Custom: ${importedScenario.name}`,
+      };
+
+      setImportError(null);
+      setCustomScenario(scenarioToLoad);
+      loadScenario(scenarioToLoad);
     };
 
     reader.onerror = () => {
-      window.alert("Could not read this scenario file.");
-      input.value = "";
+      setImportError(`Could not read "${file.name}".`);
     };
 
     reader.readAsText(file);
   }
 
-  function handlePlanPath() {
-    setLocalizationSamples([]);
-    setLocalizationStep(0);
-    setMetrics((currentMetrics) => ({
-      ...currentMetrics,
-      algorithm: selectedPlanner,
-      status: "planning",
-    }));
-
-    const { result, runtimeMs } = runSelectedPlanner();
-
-    setPlannerResult(result);
-    setPlannedAlgorithm(selectedPlanner);
-    setVisibleVisited(result.visited);
-    setVisiblePath(result.path);
-
-    setMetrics({
-      algorithm: selectedPlanner,
-      pathLength: Math.max(result.path.length - 1, 0),
-      nodesVisited: result.visited.length,
-      currentStep: 0,
-      runtimeMs,
-      status: result.success ? "complete" : "failed",
-    });
-  }
-  // Animates the planner's search process by revealing visited cells one at a time
-  // before displaying the final path.
-  function handleVisualizeSearch() {
-    stopAnimation();
-    setLocalizationSamples([]);
-    setLocalizationStep(0);
-    const { result, runtimeMs } = runSelectedPlanner();
-
-    setRobotPosition(selectedScenario.start);
-    setPlannerResult(result);
-    setPlannedAlgorithm(selectedPlanner);
-    setVisibleVisited([]);
-    setVisiblePath([]);
-    setIsAnimating(true);
-
-    setMetrics({
-      algorithm: selectedPlanner,
-      pathLength: Math.max(result.path.length - 1, 0),
-      nodesVisited: result.visited.length,
-      currentStep: 0,
-      runtimeMs,
-      status: result.success ? "searching" : "failed",
-    });
-
-    if (!result.success) {
-      setVisibleVisited(result.visited);
-      setIsAnimating(false);
-      return;
-    }
-
-    let visitedIndex = 0;
-
-    animationTimerRef.current = window.setInterval(() => {
-      const nextVisitedCells = result.visited.slice(0, visitedIndex + 1);
-
-      setVisibleVisited(nextVisitedCells);
-
-      setMetrics({
-        algorithm: selectedPlanner,
-        pathLength: Math.max(result.path.length - 1, 0),
-        nodesVisited: result.visited.length,
-        // Search visits are not robot movement steps. The robot remains at start.
-        currentStep: 0,
-        runtimeMs,
-        status:
-          visitedIndex === result.visited.length - 1 ? "complete" : "searching",
-      });
-
-      visitedIndex++;
-
-      if (visitedIndex >= result.visited.length) {
-        stopAnimation();
-        setVisiblePath(result.path);
-        setIsAnimating(false);
-      }
-    }, 18);
-  }
-  // Animates the robot along the planned path. If no current plan exists,
-  // the selected planner is run first.
-  function handleAnimate() {
-    stopAnimation();
-    const canUseExistingPlan =
-      plannerResult.path.length > 0 &&
-      plannedAlgorithm === selectedPlanner &&
-      !dynamicObstacleMode &&
-      !dynamicObstaclePosition;
-
-    const plannerRun = canUseExistingPlan
-      ? {
-        result: plannerResult,
-        runtimeMs: metrics.runtimeMs,
-      }
-      : runPlannerForScenario(selectedPlanner, displayedScenario);
-
-    const { result, runtimeMs } = plannerRun;
-
-    if (!result.success || result.path.length === 0) {
-      setMetrics({
-        algorithm: selectedPlanner,
-        pathLength: 0,
-        nodesVisited: result.visited.length,
-        currentStep: 0,
-        runtimeMs,
-        status: "failed",
-      });
-      return;
-    }
-
-    let activePath = result.path;
-    let activeVisited = result.visited;
-    let activeRuntimeMs = runtimeMs;
-    let runtimeScenario = displayedScenario;
-    let obstacleHasBeenInserted = dynamicObstaclePosition !== null;
-
-    setPlannerResult(result);
-    setPlannedAlgorithm(selectedPlanner);
-    setIsAnimating(true);
-    setVisibleVisited(activeVisited);
-    setVisiblePath(activePath);
-    setLocalizationSamples(
-      buildLocalizationSamples(
-        activePath,
-        0.35,
-        runtimeScenario.rows,
-        runtimeScenario.cols
-      )
-    );
-    setLocalizationStep(0);
-
-    setMetrics({
-      algorithm: selectedPlanner,
-      pathLength: Math.max(activePath.length - 1, 0),
-      nodesVisited: activeVisited.length,
-      currentStep: 0,
-      runtimeMs: activeRuntimeMs,
-      status: "running",
-    });
-
-    let step = 0;
-
-    animationTimerRef.current = window.setInterval(() => {
-      const currentPosition = activePath[step];
-
-      if (!currentPosition) {
-        stopAnimation();
-        setIsAnimating(false);
-        return;
-      }
-
-      setRobotPosition(currentPosition);
-      setLocalizationStep(step);
-
-      if (
-        dynamicObstacleMode &&
-        !obstacleHasBeenInserted &&
-        step > 0 &&
-        step < activePath.length - 2
-      ) {
-        const newObstaclePosition = chooseDynamicObstaclePosition(
-          activePath,
-          step,
-          runtimeScenario
-        );
-
-        if (newObstaclePosition) {
-          obstacleHasBeenInserted = true;
-          runtimeScenario = buildScenarioWithDynamicObstacle(
-            runtimeScenario,
-            newObstaclePosition
-          );
-
-          setDynamicObstaclePosition(newObstaclePosition);
-        }
-      }
-
-      const nextPosition = activePath[step + 1];
-      const routeIsBlocked =
-        nextPosition &&
-        positionListIncludes(runtimeScenario.obstacles, nextPosition);
-
-      if (routeIsBlocked) {
-        const replanningScenario = createReplanningScenario(
-          runtimeScenario,
-          currentPosition
-        );
-
-        const replanRun = runPlannerForScenario(
-          selectedPlanner,
-          replanningScenario
-        );
-
-        activeRuntimeMs += replanRun.runtimeMs;
-
-        if (!replanRun.result.success || replanRun.result.path.length === 0) {
-          setPlannerResult(replanRun.result);
-          setVisibleVisited(replanRun.result.visited);
-          setVisiblePath([]);
-          setMetrics({
-            algorithm: selectedPlanner,
-            pathLength: 0,
-            nodesVisited: replanRun.result.visited.length,
-            currentStep: step,
-            runtimeMs: activeRuntimeMs,
-            status: "failed",
-          });
-          stopAnimation();
-          setIsAnimating(false);
-          return;
-        }
-
-        activePath = replanRun.result.path;
-        activeVisited = replanRun.result.visited;
-        step = 0;
-
-        setReplanCount((currentCount) => currentCount + 1);
-        setPlannerResult(replanRun.result);
-        setPlannedAlgorithm(selectedPlanner);
-        setVisibleVisited(activeVisited);
-        setVisiblePath(activePath);
-        setLocalizationSamples(
-          buildLocalizationSamples(
-            activePath,
-            0.35,
-            runtimeScenario.rows,
-            runtimeScenario.cols
-          )
-        );
-        setLocalizationStep(0);
-
-        setMetrics({
-          algorithm: selectedPlanner,
-          pathLength: Math.max(activePath.length - 1, 0),
-          nodesVisited: activeVisited.length,
-          currentStep: 0,
-          runtimeMs: activeRuntimeMs,
-          status: "running",
-        });
-
-        return;
-      }
-
-      setMetrics({
-        algorithm: selectedPlanner,
-        pathLength: Math.max(activePath.length - 1, 0),
-        nodesVisited: activeVisited.length,
-        currentStep: step,
-        runtimeMs: activeRuntimeMs,
-        status: step === activePath.length - 1 ? "complete" : "running",
-      });
-
-      step++;
-
-      if (step >= activePath.length) {
-        stopAnimation();
-        setIsAnimating(false);
-      }
-    }, 180);
-  }
+  const actionProps = {
+    isAnimating,
+    onPlanPath: sim.planPath,
+    onVisualizeSearch: sim.visualizeSearch,
+    onAnimate: sim.runSimulation,
+    onReset: () => sim.reset(selectedPlanner, selectedScenario),
+  };
 
   return (
     <>
       <main className="app-shell">
+        <ProjectBand />
+
         <header className="hero">
-          <div>
-            <p className="eyebrow">Navigation &amp; Replay</p>
-            <h1>Interactive Robot Navigation Simulator</h1>
-            <p className="subtitle">
-              Compare path planners, add noisy measurements and inspect
-              localization estimates in an interactive grid environment.
-            </p>
-            <p className="hero-links">
-              By <a href="https://kushrishi.com/projects/navigation-replay">Kush Rishi</a>
-              {" · "}
-              <a href="https://github.com/Kushrishi/navigation-replay">Code</a>
-            </p>
-          </div>
+          <p className="eyebrow">Navigation &amp; Replay</p>
+          <h1>Route planner</h1>
+          <p className="subtitle">
+            Compare path planners, add noisy measurements and inspect
+            localization estimates in an interactive grid environment.
+          </p>
+          <p className="hero-links">
+            By <a href="https://kushrishi.com/projects/navigation-replay">Kush Rishi</a>
+            {" · "}
+            <a href="https://github.com/Kushrishi/navigation-replay">Code</a>
+          </p>
         </header>
 
-        <section className="dashboard">
-          <div className="simulator-card">
+        <div className="dashboard">
+          <section className="simulator-card" aria-labelledby="scenario-heading">
             <div className="card-header">
-              <div>
-                <h2>{selectedScenario.name}</h2>
-                <p>
-                  Compare BFS, A*, and Dijkstra path planning across configurable weighted
-                  navigation environments.
-                </p>
-              </div>
+              <h2 id="scenario-heading">{selectedScenario.name}</h2>
+              <p>
+                Compare BFS, A*, and Dijkstra path planning across configurable weighted
+                navigation environments.
+              </p>
             </div>
 
             <SimulatorGrid
@@ -724,95 +243,55 @@ function App() {
               localizationSample={currentLocalizationSample}
               onCellClick={handleCellEdit}
               editingDisabled={isAnimating}
+              dynamicObstaclePosition={sim.dynamicObstaclePosition}
             />
-            <div className="telemetry-strip" aria-label="Compact simulation telemetry">
-              <div className="telemetry-pill">
-                <span>Status</span>
-                <strong>{metrics.status}</strong>
-              </div>
 
-              <div className="telemetry-pill">
-                <span>Planner</span>
-                <strong>{metrics.algorithm}</strong>
-              </div>
+            <PlaybackControls
+              isRunning={isAnimating && !sim.isPaused && metrics.status === "running"}
+              isPaused={sim.isPaused}
+              canStepBack={sim.canStepBack}
+              canStepForward={sim.canStepForward}
+              canScrub={sim.canStep}
+              currentStep={metrics.currentStep}
+              maxStep={sim.replayMax}
+              speed={sim.speed}
+              onPause={sim.pause}
+              onResume={sim.resume}
+              onStepBack={sim.stepBack}
+              onStepForward={sim.stepForward}
+              onScrub={sim.showStep}
+              onSpeedChange={sim.changeSpeed}
+            />
 
-              <div className="telemetry-pill">
-                <span>Step</span>
-                <strong>
-                  {metrics.currentStep} / {metrics.pathLength}
-                </strong>
-              </div>
+            <TelemetryStrip
+              metrics={metrics}
+              replanCount={sim.replanCount}
+              dynamicObstacleMode={dynamicObstacleMode}
+              dynamicObstaclePosition={sim.dynamicObstaclePosition}
+            />
 
-              <div className="telemetry-pill">
-                <span>Replans</span>
-                <strong>{replanCount}</strong>
-              </div>
+            <Legend />
+          </section>
 
-              <div className="telemetry-pill">
-                <span>Dynamic Mode</span>
-                <strong>{dynamicObstacleMode ? "On" : "Off"}</strong>
-              </div>
-
-              <div className="telemetry-pill">
-                <span>Dynamic Obstacle</span>
-                <strong>
-                  {dynamicObstaclePosition
-                    ? `(${dynamicObstaclePosition.row}, ${dynamicObstaclePosition.col})`
-                    : "None"}
-                </strong>
-              </div>
-            </div>
-
-            <div className="legend">
-              <span>
-                <i className="legend-dot robot-dot"></i>Robot
-              </span>
-              <span>
-                <i className="legend-dot start-dot"></i>Start
-              </span>
-              <span>
-                <i className="legend-dot goal-dot"></i>Goal
-              </span>
-              <span>
-                <i className="legend-dot obstacle-dot"></i>Obstacle
-              </span>
-              <span>
-                <i className="legend-dot visited-dot"></i>Visited
-              </span>
-              <span>
-                <i className="legend-dot path-dot"></i>Path
-              </span>
-              <span>
-                <i className="legend-dot rough-dot"></i>Rough
-              </span>
-              <span>
-                <i className="legend-dot slow-dot"></i>Slow
-              </span>
-            </div>
-          </div>
-
-          <aside className="sidebar">
+          <div className="sidebar">
             <ControlPanel
               scenarios={scenarioOptions}
               selectedScenarioName={selectedScenario.name}
               selectedPlanner={selectedPlanner}
-              isAnimating={isAnimating}
               onScenarioChange={handleScenarioChange}
               onPlannerChange={handlePlannerChange}
-              onPlanPath={handlePlanPath}
-              onVisualizeSearch={handleVisualizeSearch}
-              onAnimate={handleAnimate}
-              onReset={handleResetSimulation}
+              {...actionProps}
             />
 
-            <section className="panel">
-              <h2>Dynamic Obstacles</h2>
+            <section className="panel" aria-labelledby="dynamic-heading">
+              <h2 id="dynamic-heading">Dynamic Obstacles</h2>
               <p className="panel-description">
-                Insert a dynamic obstacle during robot movement and replan from the robot&apos;s
-                current position when the active route becomes blocked.
+                Insert an obstacle on the route while the robot moves, then replan
+                from the robot&apos;s current position.
               </p>
 
               <button
+                type="button"
                 className={`secondary-button ${dynamicObstacleMode ? "active-mode-button" : ""}`}
                 aria-pressed={dynamicObstacleMode}
                 disabled={isAnimating}
@@ -828,94 +307,39 @@ function App() {
               </p>
             </section>
 
-            <MetricsPanel
-              metrics={metrics}
-              dynamicObstacleMode={dynamicObstacleMode}
-              replanCount={replanCount}
-              dynamicObstaclePosition={dynamicObstaclePosition}
+            <ScenarioEditorPanel
+              selectedTool={selectedEditorTool}
+              isAnimating={isAnimating}
+              importError={importError}
+              onToolChange={setSelectedEditorTool}
+              onExport={handleExportScenario}
+              onImportFile={handleImportFile}
             />
+          </div>
+        </div>
 
-            <section className="panel">
-              <h2>Scenario Editor</h2>
-              <p className="panel-description">
-                Select a tool, then click a grid cell or use the grid&apos;s keyboard controls.
-              </p>
+        <div className="dashboard-grid">
+          <SensorPanel readings={sensorReadings} />
 
-              <div className="editor-tools">
-                {(["start", "goal", "obstacle", "rough", "slow", "clear"] as EditorTool[]).map(
-                  (tool) => (
-                    <button
-                      key={tool}
-                      aria-pressed={selectedEditorTool === tool}
-                      className={`editor-tool-button ${selectedEditorTool === tool ? "active-editor-tool" : ""
-                        }`}
-                      disabled={isAnimating}
-                      onClick={() => setSelectedEditorTool(tool)}
-                    >
-                      {tool === "start"
-                        ? "Start"
-                        : tool === "goal"
-                          ? "Goal"
-                          : tool === "obstacle"
-                            ? "Obstacle"
-                            : tool === "rough"
-                              ? "Rough"
-                              : tool === "slow"
-                                ? "Slow"
-                                : "Clear"}
-                    </button>
-                  )
-                )}
-              </div>
+          <LocalizationPanel
+            sample={currentLocalizationSample}
+            metrics={localizationMetrics}
+          />
 
-              <div className="editor-actions">
-                <button
-                  className="secondary-button"
-                  disabled={isAnimating}
-                  onClick={handleExportScenario}
-                >
-                  Export Scenario
-                </button>
+          <TelemetryExportPanel
+            scenario={{ ...displayedScenario, start: visiblePath[0] ?? displayedScenario.start }}
+            algorithm={sim.plannedAlgorithm ?? selectedPlanner}
+            metrics={metrics}
+            path={visiblePath}
+            visited={visibleVisited}
+            localizationSamples={localizationSamples.slice(0, localizationStep + 1)}
+          />
 
-                <button
-                  className="secondary-button"
-                  disabled={isAnimating}
-                  onClick={handleChooseScenarioFile}
-                >
-                  Import Scenario
-                </button>
+          <PlannerComparisonPanel scenario={displayedScenario} />
+        </div>
 
-                <input
-                  ref={scenarioFileInputRef}
-                  className="hidden-file-input"
-                  type="file"
-                  accept="application/json,.json"
-                  onChange={handleImportScenario}
-                />
-              </div>
-            </section>
-          </aside>
-        </section>
+        <MobileActionBar {...actionProps} />
       </main>
-      <section className="dashboard-grid">
-        <SensorPanel readings={sensorReadings} />
-
-        <LocalizationPanel
-          sample={currentLocalizationSample}
-          metrics={localizationMetrics}
-        />
-
-        <TelemetryExportPanel
-          scenario={{ ...displayedScenario, start: visiblePath[0] ?? displayedScenario.start }}
-          algorithm={plannedAlgorithm ?? selectedPlanner}
-          metrics={metrics}
-          path={visiblePath}
-          visited={visibleVisited}
-          localizationSamples={localizationSamples.slice(0, localizationStep + 1)}
-        />
-
-        <PlannerComparisonPanel scenario={displayedScenario} />
-      </section>
     </>
   );
 }

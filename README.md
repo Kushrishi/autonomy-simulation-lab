@@ -59,9 +59,12 @@ Needs a C++17 compiler, CMake 3.20+, Python 3 and libpng headers:
 ```bash
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Debug
 cmake --build native/build
+python3 -m pip install mcap==1.7.0 Pillow==12.3.0   # for the MCAP import test
 ctest --test-dir native/build --output-on-failure
 ./native/build/asl-replay validate-manifest native/examples/manifest.tsv
 ```
+
+Without `mcap` and Pillow, CTest reports the `mcap_import` test as skipped and runs the rest. `asl-replay --help` lists the commands and `asl-replay --version` prints the version and commit.
 
 Next: [build with ONNX Runtime and run the synthetic example](native/USABILITY.md), then [compare your own recording and open it in Rerun](native/INSTALLED_RECORDING_WORKFLOW.md).
 
