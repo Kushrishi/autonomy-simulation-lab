@@ -15,8 +15,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-from mcap.writer import Writer
-from PIL import Image
+try:
+    from mcap.writer import Writer
+    from PIL import Image
+except ImportError as error:
+    # CTest reports exit code 77 as skipped (SKIP_RETURN_CODE in CMakeLists.txt).
+    print(f"skipped: {error}. Install with: python3 -m pip install mcap==1.7.0 Pillow")
+    sys.exit(77)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import mcap_adapter as m

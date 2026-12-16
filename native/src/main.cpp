@@ -7,6 +7,7 @@
 
 #include <cstdint>
 #include <iostream>
+#include <ostream>
 #include <stdexcept>
 #include <string>
 #include <map>
@@ -29,30 +30,83 @@ std::uint64_t parse_positive(const char* value, const char* name) {
     }
 }
 
-void usage() {
-    std::cerr << "usage:\n"
-              << "  asl-replay validate-manifest MANIFEST.tsv [MAX_RECORDS]\n"
-              << "  asl-replay verify-files MANIFEST.tsv [MAX_RECORDS] [MAX_FILE_BYTES]\n"
-              << "  asl-replay decode-png IMAGE.png [MAX_PIXELS]\n";
-#ifdef ASL_HAS_ORT
-    std::cerr
-        << "  asl-replay run MANIFEST.tsv --model MODEL.onnx --model-sha SHA256 --out RESULTS.jsonl [--preprocessing CONTRACT] [--graph-optimization disabled|basic|extended]\n";
+#ifndef ASL_VERSION
+#define ASL_VERSION "unknown"
 #endif
+#ifndef ASL_COMMIT
+#define ASL_COMMIT "unknown"
+#endif
+
+void usage(std::ostream& out) {
+    out << "usage: asl-replay COMMAND [ARGS]\n"
+        << "\n"
+        << "commands:\n"
+        << "  validate-manifest MANIFEST.tsv [MAX_RECORDS]\n"
+        << "      Check that a frame manifest is well formed.\n"
+        << "  verify-files MANIFEST.tsv [MAX_RECORDS] [MAX_FILE_BYTES]\n"
+        << "      Check that every listed frame file exists and matches its SHA-256.\n"
+        << "  decode-png IMAGE.png [MAX_PIXELS]\n"
+        << "      Decode one PNG frame and report its size.\n";
+#ifdef ASL_HAS_ORT
+    out << "  run MANIFEST.tsv --model MODEL.onnx --model-sha SHA256 --out RESULTS.jsonl\n"
+        << "      [--preprocessing CONTRACT] [--graph-optimization disabled|basic|extended]\n"
+        << "      Replay the frames through an ONNX model and write per-frame results.\n";
+#else
+    out << "\n"
+        << "  run is not available: this build has no ONNX Runtime\n"
+        << "  (configure with -DASL_ONNXRUNTIME_ROOT=PATH to enable it).\n";
+#endif
+    out << "\n"
+        << "options:\n"
+        << "  -h, --help     Show this help.\n"
+        << "  -V, --version  Show the version and the commit it was built from.\n";
+}
+
+bool is_known_command(const std::string& command) {
+    return command == "validate-manifest" || command == "verify-files" || command == "decode-png" ||
+           command == "run";
 }
 
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc == 2 && std::string(argv[1]) == "--help") {
-        usage();
-        return 0;
-    }
-    if (argc < 3) {
-        usage();
+    if (argc < 2) {
+        usage(std::cerr);
         return 2;
     }
 
     const std::string command = argv[1];
+
+    if (argc == 2 && (command == "--help" || command == "-h")) {
+        usage(std::cout);
+        return 0;
+    }
+    if (argc == 2 && (command == "--version" || command == "-V")) {
+        std::cout << "asl-replay " << ASL_VERSION << " (commit " << ASL_COMMIT << ")\n";
+#ifdef ASL_HAS_ORT
+        std::cout << "inference: ONNX Runtime\n";
+#else
+        std::cout << "inference: not built (no ONNX Runtime)\n";
+#endif
+        return 0;
+    }
+    if (!is_known_command(command)) {
+        std::cerr << "asl-replay: unknown command '" << command << "'\n\n";
+        usage(std::cerr);
+        return 2;
+    }
+#ifndef ASL_HAS_ORT
+    if (command == "run") {
+        std::cerr << "asl-replay: 'run' needs a build with ONNX Runtime "
+                     "(configure with -DASL_ONNXRUNTIME_ROOT=PATH)\n";
+        return 2;
+    }
+#endif
+    if (argc < 3) {
+        std::cerr << "asl-replay: '" << command << "' needs an input file\n\n";
+        usage(std::cerr);
+        return 2;
+    }
 
     try {
 #ifdef ASL_HAS_ORT
@@ -122,7 +176,8 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        usage();
+        std::cerr << "asl-replay: too many arguments for '" << command << "'\n\n";
+        usage(std::cerr);
         return 2;
     } catch (const std::exception& error) {
         std::cerr << command << " failed: " << error.what() << "\n";

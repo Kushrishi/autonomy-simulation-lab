@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import type {
   LocalizationSample,
   Position,
@@ -17,6 +17,7 @@ type SimulatorGridProps = {
   localizationSample?: LocalizationSample;
   onCellClick?: (position: Position) => void;
   editingDisabled?: boolean;
+  dynamicObstaclePosition?: Position | null;
 };
 
 function samePosition(a: Position, b: Position): boolean {
@@ -84,6 +85,7 @@ export default function SimulatorGrid({
   localizationSample,
   onCellClick,
   editingDisabled = false,
+  dynamicObstaclePosition = null,
 }: SimulatorGridProps) {
   const instructionsId = useId();
   const [activeCell, setActiveCell] = useState(0);
@@ -133,6 +135,10 @@ export default function SimulatorGrid({
         className += " obstacle";
       }
 
+      if (dynamicObstaclePosition && samePosition(position, dynamicObstaclePosition)) {
+        className += " dynamic-obstacle";
+      }
+
       if (samePosition(position, scenario.start)) {
         className += " start";
         label = "S";
@@ -143,9 +149,11 @@ export default function SimulatorGrid({
         label = "G";
       }
 
-      if (samePosition(position, robotPosition)) {
+      // The robot is drawn as an overlay ring so the Start, Goal and
+      // localization marks underneath stay visible.
+      const hasRobot = samePosition(position, robotPosition);
+      if (hasRobot) {
         className += " robot";
-        label = "●";
       }
 
       const index = row * scenario.cols + col;
@@ -184,7 +192,8 @@ export default function SimulatorGrid({
             cellRefs.current.get(next)?.focus();
           }}
         >
-          {label}
+          {hasRobot ? <span className="robot-marker" aria-hidden="true" /> : null}
+          <span className="cell-label" aria-hidden="true">{label}</span>
         </button>
       );
     }
@@ -192,18 +201,27 @@ export default function SimulatorGrid({
 
   return (
     <>
-    <p className="panel-note" id={instructionsId}>Use arrow keys to move between cells and Enter or Space to apply the selected editor tool. Editing pauses while the simulation runs.</p>
-    <div
-      className="simulator-grid"
-      role="group"
-      aria-label="Scenario editor"
-      aria-describedby={instructionsId}
-      style={{
-        gridTemplateColumns: `repeat(${scenario.cols}, 1fr)`,
-      }}
-    >
-      {cells}
-    </div>
+      <p className="panel-note" id={instructionsId}>
+        Use arrow keys to move between cells and Enter or Space to apply the
+        selected editor tool. Editing pauses while the simulation runs.
+        <span className="scroll-hint"> On a phone, swipe the grid sideways to see all of it.</span>
+      </p>
+      <div className="grid-scroll">
+        <div
+          className="simulator-grid"
+          role="group"
+          aria-label="Scenario editor"
+          aria-describedby={instructionsId}
+          style={
+            {
+              gridTemplateColumns: `repeat(${scenario.cols}, 1fr)`,
+              "--grid-cols": scenario.cols,
+            } as CSSProperties
+          }
+        >
+          {cells}
+        </div>
+      </div>
     </>
   );
 }

@@ -19,7 +19,7 @@ jobs:
   deploy:
     name: Build and deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     environment:
       name: github-pages
@@ -41,8 +41,17 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build app
         run: npm run build
+
+      - name: Install browser test runtime
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser and accessibility tests (desktop and iPhone 13)
+        run: npm run test:browser
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6

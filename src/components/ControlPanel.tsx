@@ -13,6 +13,53 @@ type ControlPanelProps = {
   onReset: () => void;
 };
 
+type ActionButtonsProps = Pick<
+  ControlPanelProps,
+  "isAnimating" | "onPlanPath" | "onVisualizeSearch" | "onAnimate" | "onReset"
+>;
+
+// Run is the one primary action; Plan and Visualize are secondary and Reset
+// is a ghost button. Shared by the sidebar and the phone action bar.
+export function ActionButtons({
+  isAnimating,
+  onPlanPath,
+  onVisualizeSearch,
+  onAnimate,
+  onReset,
+}: ActionButtonsProps) {
+  return (
+    <>
+      <button
+        type="button"
+        className="primary-button action-run"
+        disabled={isAnimating}
+        onClick={onAnimate}
+      >
+        Run Simulation
+      </button>
+      <button
+        type="button"
+        className="secondary-button action-plan"
+        disabled={isAnimating}
+        onClick={onPlanPath}
+      >
+        Plan Path
+      </button>
+      <button
+        type="button"
+        className="secondary-button action-visualize"
+        disabled={isAnimating}
+        onClick={onVisualizeSearch}
+      >
+        Visualize Search
+      </button>
+      <button type="button" className="ghost-button action-reset" onClick={onReset}>
+        Reset
+      </button>
+    </>
+  );
+}
+
 const plannerOptions: PlannerName[] = ["BFS", "A*", "Dijkstra"];
 
 export default function ControlPanel({
@@ -63,21 +110,15 @@ export default function ControlPanel({
         ))}
       </select>
 
-      <button disabled={isAnimating} onClick={onPlanPath}>
-        Plan Path
-      </button>
-
-      <button disabled={isAnimating} onClick={onVisualizeSearch}>
-        Visualize Search
-      </button>
-
-      <button disabled={isAnimating} onClick={onAnimate}>
-        Run Simulation
-      </button>
-
-      <button onClick={onReset}>
-        Reset
-      </button>
+      <div className="control-actions">
+        <ActionButtons
+          isAnimating={isAnimating}
+          onPlanPath={onPlanPath}
+          onVisualizeSearch={onVisualizeSearch}
+          onAnimate={onAnimate}
+          onReset={onReset}
+        />
+      </div>
 
       <p className="control-note">
         BFS treats all traversable cells equally. A* and Dijkstra use terrain

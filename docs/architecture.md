@@ -6,7 +6,7 @@ Neither calls the other.
 
 | Area | Implementation | Data and result |
 | --- | --- | --- |
-| Browser orchestration | `src/App.tsx`, `src/components/` | Scenario editing, stepping, panels and export |
+| Browser orchestration | `src/App.tsx`, `src/hooks/useSimulation.ts`, `src/components/` | Scenario editing, URL hash, playback, panels and export |
 | Planning | `src/planning/`, `src/simulation/terrain.ts` | BFS step-count baseline; A*/Dijkstra terrain-weighted routes |
 | Localization | `src/localization/`, `src/sensors/` | Synthetic observations, range least squares and a position/velocity Kalman filter |
 | Browser export | `src/telemetry/`, `analysis/` | Versioned JSON and CSV; offline plots and planner summaries |
@@ -42,9 +42,9 @@ preprocessing against Python references, inference and relocated installation.
 The included model is a synthetic arithmetic fixture. CI does not contain private
 recordings or replace human desktop acceptance.
 
-The browser's main component still owns several related state transitions.
-Extract a component or hook when a concrete change needs an independently
-understandable lifecycle; a broad rewrite is unnecessary for native delivery.
+Planning, search animation, robot runs, pause, step and replay live in the
+`useSimulation` hook. `App.tsx` keeps the scenario, editor and import state and
+writes the scenario, planner and dynamic mode to the URL hash.
 Current output-cleanup and artifact-recovery work is tracked in the
 [project status](status.md) and the
 [native release checklist](../native/records/RELEASE_READINESS_2026_10.md).
