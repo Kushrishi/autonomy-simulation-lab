@@ -26,7 +26,9 @@ faster, by up to three times, but they round differently, by up to 0.018.
 counts frames equal to this project's output. Every method gave the same output in
 all five rounds.
 
-**Rank.** By speed alone, this project is fifth of seven. Among the methods that
+## Rank
+
+By speed alone, this project is fifth of seven. Among the methods that
 meet the contract, it is first: OpenCV's float path from Python, the only other
 one that does, takes 3.8% longer.
 
