@@ -70,3 +70,10 @@ a real code change. With 40 null experiments, a false-claim rate is known only t
 within about 7 points. One smoke experiment with another seed (`--seed 1`) was run
 to check the script; in it hyperfine claimed a difference between the identical
 builds and the other two did not. That experiment is not part of the result.
+
+## Run note
+
+Added after the run. The run stopped after 7 of 90 experiments on 16 December 2026,
+when the project was briefly paused, and resumed about 15 minutes later from
+experiment 8 with the same seed and schedule. Result:
+[SPEED_CLAIM_COMPARISON.md](SPEED_CLAIM_COMPARISON.md).

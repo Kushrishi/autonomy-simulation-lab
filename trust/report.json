@@ -83,6 +83,32 @@
       "details": "native/PREP_HEAD_TO_HEAD.md"
     },
     {
+      "id": "speed-claim-comparison",
+      "question": "Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?",
+      "status": "shown",
+      "answer": "Second of three. It made the fewest false claims between identical builds (1 of 40), but with 10 pairs it found a planted slowdown least often (1 of 25 at about 4%, 2 of 25 at about 9%). pyperf ranks first (2 false claims; 0 and 9 of 25 found). hyperfine with its Welch t-test script found the most (3 and 12 of 25) but made 4 false claims, more than the plan allowed.",
+      "measure": "false speed claims between two identical builds, out of 40 experiments",
+      "unit": "",
+      "value": {
+        "from": "docs/assets/paired-benchmark/speed-claim-comparison.json#/summary/conditions/null/paired/faster",
+        "shown": 1,
+        "digits": 0
+      },
+      "range": null,
+      "no_range_because": "a count out of 40 experiments; the false-claim rate is known only to within about 7 points",
+      "evidence": {
+        "level": 1,
+        "data": "busy-loop slowdowns planted in copies of the source, 27-frame open synthetic workload, one 4-core cloud host, 12 executions of each build per method",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "One host, one workload, two planted sizes, 10 measured runs per build",
+        "The planted slowdowns are busy loops, not real code changes",
+        "The run paused for 15 minutes after 7 of 90 experiments and resumed with the same schedule"
+      ],
+      "details": "native/SPEED_CLAIM_COMPARISON.md"
+    },
+    {
       "id": "whole-run-speed",
       "question": "How much faster is the whole run?",
       "status": "shown",
