@@ -1,0 +1,128 @@
+{
+ "protocol": "native/PREP_HEAD_TO_HEAD_PROTOCOL.md",
+ "frames": 108,
+ "frame_size": [
+  1242,
+  375
+ ],
+ "rounds": 5,
+ "repeats_per_round": 10,
+ "methods": {
+  "Navigation & Replay (asl-rgb-bilinear-v1)": {
+   "median_ms_per_frame": 1.2293,
+   "time_ratio_to_nav": 1.0,
+   "time_ratio_to_nav_95": [
+    1.0,
+    1.0
+   ],
+   "frames_bit_identical_to_nav": 108,
+   "frames_bit_identical_to_contract": 108,
+   "frames_within_tolerance_of_contract": 108,
+   "max_abs_difference_to_nav": 0.0,
+   "max_abs_difference_to_contract": 0.0
+  },
+  "OpenCV C++, 8-bit resize": {
+   "median_ms_per_frame": 0.4151,
+   "time_ratio_to_nav": 0.3379,
+   "time_ratio_to_nav_95": [
+    0.336,
+    0.3399
+   ],
+   "frames_bit_identical_to_nav": 0,
+   "frames_bit_identical_to_contract": 0,
+   "frames_within_tolerance_of_contract": 0,
+   "max_abs_difference_to_nav": 0.013535678386688232,
+   "max_abs_difference_to_contract": 0.013535678386688232
+  },
+  "OpenCV C++, float resize": {
+   "median_ms_per_frame": 0.8029,
+   "time_ratio_to_nav": 0.653,
+   "time_ratio_to_nav_95": [
+    0.6508,
+    0.6553
+   ],
+   "frames_bit_identical_to_nav": 0,
+   "frames_bit_identical_to_contract": 0,
+   "frames_within_tolerance_of_contract": 0,
+   "max_abs_difference_to_nav": 0.00017651915550231934,
+   "max_abs_difference_to_contract": 0.00017651915550231934
+  },
+  "OpenCV Python, 8-bit resize": {
+   "median_ms_per_frame": 0.8852,
+   "time_ratio_to_nav": 0.7238,
+   "time_ratio_to_nav_95": [
+    0.7203,
+    0.7278
+   ],
+   "frames_bit_identical_to_nav": 0,
+   "frames_bit_identical_to_contract": 0,
+   "frames_within_tolerance_of_contract": 0,
+   "max_abs_difference_to_nav": 0.01353543996810913,
+   "max_abs_difference_to_contract": 0.01353543996810913
+  },
+  "OpenCV Python, float resize": {
+   "median_ms_per_frame": 1.2728,
+   "time_ratio_to_nav": 1.0377,
+   "time_ratio_to_nav_95": [
+    1.0351,
+    1.0403
+   ],
+   "frames_bit_identical_to_nav": 0,
+   "frames_bit_identical_to_contract": 0,
+   "frames_within_tolerance_of_contract": 108,
+   "max_abs_difference_to_nav": 7.152557373046875e-07,
+   "max_abs_difference_to_contract": 7.152557373046875e-07
+  },
+  "torchvision v2, 8-bit resize": {
+   "median_ms_per_frame": 0.8233,
+   "time_ratio_to_nav": 0.6708,
+   "time_ratio_to_nav_95": [
+    0.6682,
+    0.6735
+   ],
+   "frames_bit_identical_to_nav": 0,
+   "frames_bit_identical_to_contract": 0,
+   "frames_within_tolerance_of_contract": 0,
+   "max_abs_difference_to_nav": 0.017507106065750122,
+   "max_abs_difference_to_contract": 0.017507106065750122
+  },
+  "torchvision v2, float resize": {
+   "median_ms_per_frame": 1.3846,
+   "time_ratio_to_nav": 1.1342,
+   "time_ratio_to_nav_95": [
+    1.1264,
+    1.1444
+   ],
+   "frames_bit_identical_to_nav": 0,
+   "frames_bit_identical_to_contract": 0,
+   "frames_within_tolerance_of_contract": 0,
+   "max_abs_difference_to_nav": 0.00022342801094055176,
+   "max_abs_difference_to_contract": 0.00022342801094055176
+  }
+ },
+ "rank_by_time": [
+  "OpenCV C++, 8-bit resize",
+  "OpenCV C++, float resize",
+  "torchvision v2, 8-bit resize",
+  "OpenCV Python, 8-bit resize",
+  "Navigation & Replay (asl-rgb-bilinear-v1)",
+  "OpenCV Python, float resize",
+  "torchvision v2, float resize"
+ ],
+ "rank_among_methods_meeting_contract": [
+  "Navigation & Replay (asl-rgb-bilinear-v1)",
+  "OpenCV Python, float resize"
+ ],
+ "nav_first_among_contract": true,
+ "platform": {
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "opencv_python": "5.1.0",
+  "opencv_cpp": "4.6.0",
+  "torch": "2.9.1+cpu",
+  "torchvision": "0.24.1+cpu",
+  "threads": 1
+ }
+}

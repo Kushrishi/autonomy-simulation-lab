@@ -22,6 +22,7 @@ The new C++ image preparation skips pixels the model never sees. That made the s
 - Decode and inference, which the change does not touch, showed no measurable change (their intervals include zero). That is a built-in check that the method is not picking up host noise.
 - An open synthetic workload at the same image size lets anyone rerun it: 79.4% (79.3 to 79.7) for image preparation.
 - Limits: one model, one recording. The open workload was also rerun on Apple silicon (M3 Max): 81.7% (81.6 to 81.8) faster image preparation, outputs identical, and on hosted Apple, Arm and x86-64 runners: 78.5% to 82.5% faster in all 40 pairs on each. Real KITTI frames are measured on one host only. Output equality is checked; accuracy and safety are not measured.
+- Against common libraries, on the same frames and one thread ([plan fixed first](native/PREP_HEAD_TO_HEAD_PROTOCOL.md), [result](native/PREP_HEAD_TO_HEAD.md)): this is the only one of seven methods whose output matches its written contract bit for bit, and the faster of the two within its 1e-6 tolerance. OpenCV's C++ 8-bit resize is about three times faster, but it rounds differently, by up to 0.014.
 
 Method, statistics and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md). The first, three-pair measurement is in the [case study](native/CONTROLLED_REPLAY_CASE_STUDY.md).
 
