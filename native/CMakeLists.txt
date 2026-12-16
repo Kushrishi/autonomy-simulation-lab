@@ -93,6 +93,8 @@ target_link_libraries(asl_preprocess_center_parity_tests PRIVATE asl_replay_core
 add_test(NAME preprocessing_center_bitwise_parity COMMAND asl_preprocess_center_parity_tests)
 add_executable(asl_preprocess_probe tests/preprocess_probe.cpp)
 target_link_libraries(asl_preprocess_probe PRIVATE asl_replay_core)
+add_executable(asl_prep_timing tools/prep_timing.cpp)
+target_link_libraries(asl_prep_timing PRIVATE asl_replay_core)
 add_test(NAME preprocessing_parity COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/preprocess_reference.py $<TARGET_FILE:asl_preprocess_probe>)
 if(ASL_ONNXRUNTIME_ROOT)
