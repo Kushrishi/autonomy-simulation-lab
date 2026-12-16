@@ -1,0 +1,2691 @@
+{
+ "protocol": "native/SPEED_CLAIM_COMPARISON_PROTOCOL.md",
+ "summary": {
+  "conditions": {
+   "null": {
+    "paired": {
+     "experiments": 40,
+     "slower": 0,
+     "faster": 1
+    },
+    "hyperfine": {
+     "experiments": 40,
+     "slower": 1,
+     "faster": 3
+    },
+    "pyperf": {
+     "experiments": 40,
+     "slower": 1,
+     "faster": 1
+    }
+   },
+   "small": {
+    "paired": {
+     "experiments": 25,
+     "slower": 1,
+     "faster": 0
+    },
+    "hyperfine": {
+     "experiments": 25,
+     "slower": 3,
+     "faster": 1
+    },
+    "pyperf": {
+     "experiments": 25,
+     "slower": 0,
+     "faster": 0
+    }
+   },
+   "large": {
+    "paired": {
+     "experiments": 25,
+     "slower": 2,
+     "faster": 0
+    },
+    "hyperfine": {
+     "experiments": 25,
+     "slower": 12,
+     "faster": 0
+    },
+    "pyperf": {
+     "experiments": 25,
+     "slower": 9,
+     "faster": 0
+    }
+   }
+  }
+ },
+ "pooled_slowdown_percent": {
+  "null": -0.4,
+  "small": 3.73,
+  "large": 8.73
+ },
+ "rank": {
+  "eligible": [
+   "pyperf",
+   "paired"
+  ],
+  "order": [
+   "pyperf",
+   "paired",
+   "hyperfine"
+  ],
+  "order_by_detection": [
+   "hyperfine",
+   "pyperf",
+   "paired"
+  ]
+ },
+ "experiments": [
+  {
+   "index": 0,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 6.867146913883937,
+     "p_value": 0.116
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -6.373787363383965,
+     "interval_percent": [
+      -25.104696347852617,
+      4.288476465921831
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 4.432155190776421,
+     "t_score": 1.4106118035009017
+    }
+   }
+  },
+  {
+   "index": 1,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.056691608166885,
+     "p_value": 0.557
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -7.938990847455885,
+     "interval_percent": [
+      -21.8705605070336,
+      9.96989710485744
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.046405540663578,
+     "t_score": -0.6063762219071923
+    }
+   }
+  },
+  {
+   "index": 2,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.7024620334205256,
+     "t_score": -0.13192660364137415
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 6.2122618288537375,
+     "interval_percent": [
+      -28.589707078243265,
+      18.463864970439715
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -10.471440960992151,
+     "p_value": 0.0537
+    }
+   }
+  },
+  {
+   "index": 3,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.33910722064781,
+     "t_score": -0.8507730603229698
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.044020530905557,
+     "interval_percent": [
+      -12.864645074286262,
+      21.648490636687978
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.4874474324403595,
+     "p_value": 0.725
+    }
+   }
+  },
+  {
+   "index": 4,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -6.299987879751856,
+     "p_value": 0.129
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.3154762286951245,
+     "t_score": -0.698426881964997
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -5.695035166850926,
+     "interval_percent": [
+      -27.142019684135544,
+      4.60751151363924
+     ]
+    }
+   }
+  },
+  {
+   "index": 5,
+   "condition": "large",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -5.376960324442037,
+     "interval_percent": [
+      -33.38185164976455,
+      10.426445583326593
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.845301760521936,
+     "p_value": 0.494
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -12.001207087168787,
+     "t_score": -2.6313290681136667
+    }
+   }
+  },
+  {
+   "index": 6,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -17.425903065314508,
+     "p_value": 0.00874
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -13.658527196980552,
+     "t_score": -2.5510718870451607
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 3.822376981445086,
+     "interval_percent": [
+      -30.39772550376838,
+      5.778688590572445
+     ]
+    }
+   }
+  },
+  {
+   "index": 7,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.086466903002631,
+     "p_value": 0.0428
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -5.937469739332779,
+     "interval_percent": [
+      -16.16581584382717,
+      1.662183787026339
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -14.086471710188974,
+     "t_score": -3.854750754072136
+    }
+   }
+  },
+  {
+   "index": 8,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -9.214502132682622,
+     "t_score": -1.5926194257918238
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.8053006728529395,
+     "p_value": 0.475
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -2.9751822759122692,
+     "interval_percent": [
+      -7.706181304247406,
+      14.62212369890209
+     ]
+    }
+   }
+  },
+  {
+   "index": 9,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.014236179337625,
+     "t_score": -0.787413511951468
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 5.23484541201098,
+     "interval_percent": [
+      -1.1386609550257942,
+      14.763121664704881
+     ]
+    },
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 12.988762958791778,
+     "p_value": 0.0309
+    }
+   }
+  },
+  {
+   "index": 10,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -7.590844635289318,
+     "t_score": -1.4608932121131575
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 2.595345748284583,
+     "interval_percent": [
+      -17.31299804389794,
+      17.73095245768982
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -6.146703705838186,
+     "p_value": 0.192
+    }
+   }
+  },
+  {
+   "index": 11,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.157814480360544,
+     "t_score": -0.8701385359815118
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.9357132298431825,
+     "interval_percent": [
+      -7.316464473166673,
+      12.107679228769053
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -6.287631987250131,
+     "p_value": 0.289
+    }
+   }
+  },
+  {
+   "index": 12,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -7.924764998177936,
+     "interval_percent": [
+      -23.813998221208664,
+      6.875591866491549
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 3.772511107047738,
+     "p_value": 0.315
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.1857419659937807,
+     "t_score": 0.2867488305929486
+    }
+   }
+  },
+  {
+   "index": 13,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.191808008973096,
+     "t_score": -0.8029597646014769
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -10.588930729094326,
+     "p_value": 0.0551
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -2.7606823873385977,
+     "interval_percent": [
+      -14.797290341738222,
+      7.436145499646008
+     ]
+    }
+   }
+  },
+  {
+   "index": 14,
+   "condition": "large",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -12.101029407947106,
+     "interval_percent": [
+      -28.790295126213895,
+      6.746011784968598
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -23.70308653153621,
+     "p_value": 0.000126
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.4569992569756014,
+     "t_score": -0.7704008743083948
+    }
+   }
+  },
+  {
+   "index": 15,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -6.405110584813922,
+     "t_score": -1.4127728452557269
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 4.0763953851205015,
+     "p_value": 0.261
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.7356432862473015,
+     "interval_percent": [
+      -5.670071159803958,
+      12.901781348897822
+     ]
+    }
+   }
+  },
+  {
+   "index": 16,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -14.374498087972064,
+     "p_value": 0.0167
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -13.417762281532575,
+     "interval_percent": [
+      -28.020182874527766,
+      4.451834652597997
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.16797488520507997,
+     "t_score": 0.042508988610282385
+    }
+   }
+  },
+  {
+   "index": 17,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 6.417769002410944,
+     "interval_percent": [
+      -3.899684111542956,
+      17.226891482062268
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.501255466144837,
+     "p_value": 0.501
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.45356970519879747,
+     "t_score": 0.1068669086362605
+    }
+   }
+  },
+  {
+   "index": 18,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 2.8231134252268197,
+     "t_score": 0.7082915526327301
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.860809970606764,
+     "p_value": 0.0393
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -10.899333374679166,
+     "interval_percent": [
+      -19.920054009402577,
+      3.1082526027005897
+     ]
+    }
+   }
+  },
+  {
+   "index": 19,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 5.886464330278196,
+     "interval_percent": [
+      -9.621902933115468,
+      10.248318988713157
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -19.419622391655356,
+     "p_value": 0.0091
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -7.403095892001654,
+     "t_score": -1.6696521546918204
+    }
+   }
+  },
+  {
+   "index": 20,
+   "condition": "large",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.7476970877959186,
+     "interval_percent": [
+      -12.71632809743024,
+      10.390176795577899
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -12.920322755394963,
+     "t_score": -2.9275988932904333
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -15.786398143946666,
+     "p_value": 1.9e-05
+    }
+   }
+  },
+  {
+   "index": 21,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.0561329096435506,
+     "t_score": -1.228049240788625
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -6.291719952107044,
+     "p_value": 0.0564
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.4117041319179569,
+     "interval_percent": [
+      -15.0541238211781,
+      11.399353555302339
+     ]
+    }
+   }
+  },
+  {
+   "index": 22,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "faster",
+     "estimate_percent": 12.41044484026067,
+     "t_score": 3.5079647682725628
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.7755773485888637,
+     "interval_percent": [
+      -8.30216722226167,
+      16.041534884399834
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.634079405175127,
+     "p_value": 0.614
+    }
+   }
+  },
+  {
+   "index": 23,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.4832406439716737,
+     "p_value": 0.622
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -2.1579119304039773,
+     "interval_percent": [
+      -12.686989197271892,
+      18.749920021001433
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.1337887798653523,
+     "t_score": 0.27912551216191867
+    }
+   }
+  },
+  {
+   "index": 24,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.75476084534896,
+     "p_value": 0.385
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -14.470160912800157,
+     "t_score": -3.778450763818617
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -7.768992164022848,
+     "interval_percent": [
+      -30.037099038836534,
+      8.085139852093038
+     ]
+    }
+   }
+  },
+  {
+   "index": 25,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 2.4116964400578533,
+     "interval_percent": [
+      -30.067564151599058,
+      15.083740867750883
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 8.84095080785391,
+     "p_value": 0.0583
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -1.6655745822996781,
+     "t_score": -0.35614724251204016
+    }
+   }
+  },
+  {
+   "index": 26,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 2.143348359315733,
+     "interval_percent": [
+      -10.38317814382892,
+      6.620202563527933
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.4122292454778815,
+     "p_value": 0.573
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.269240798183093,
+     "t_score": -0.9759097769902082
+    }
+   }
+  },
+  {
+   "index": 27,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 2.1422233463625706,
+     "interval_percent": [
+      -15.854799435437661,
+      10.458253950680563
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -8.35338267444834,
+     "t_score": -1.9566672132596383
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.5356206725168806,
+     "p_value": 0.665
+    }
+   }
+  },
+  {
+   "index": 28,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -3.871307884765307,
+     "interval_percent": [
+      -24.757518108351206,
+      14.482150685582074
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.1929487784586605,
+     "p_value": 0.393
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.671694599362541,
+     "t_score": -0.9282596308661689
+    }
+   }
+  },
+  {
+   "index": 29,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -16.197277246918908,
+     "p_value": 0.0101
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -6.726368158821816,
+     "t_score": -1.5547653612354198
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -7.005228512881767,
+     "interval_percent": [
+      -39.96992977589922,
+      6.863939594420754
+     ]
+    }
+   }
+  },
+  {
+   "index": 30,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.488697123208449,
+     "p_value": 0.754
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.8497256997033436,
+     "t_score": -0.7620191325089116
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -2.55638794189883,
+     "interval_percent": [
+      -11.634555237037292,
+      22.283672884150786
+     ]
+    }
+   }
+  },
+  {
+   "index": 31,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.5382726087425995,
+     "p_value": 0.301
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 2.5017980824962205,
+     "t_score": 0.6047475290333211
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.5969586721949591,
+     "interval_percent": [
+      -18.933166213330143,
+      12.273991673236706
+     ]
+    }
+   }
+  },
+  {
+   "index": 32,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.2147352799909656,
+     "t_score": -0.8317916892110074
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.27069859696617904,
+     "interval_percent": [
+      -9.133398772682732,
+      10.148318023107873
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -5.330547748870895,
+     "p_value": 0.432
+    }
+   }
+  },
+  {
+   "index": 33,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.84169579825886,
+     "interval_percent": [
+      -11.574931974993952,
+      13.970328113857278
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.334455173501973,
+     "t_score": -1.3124572489544892
+    },
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 15.423429628987485,
+     "p_value": 0.00193
+    }
+   }
+  },
+  {
+   "index": 34,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.7670155895999295,
+     "interval_percent": [
+      -8.83482431717546,
+      6.158279501708009
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.9140904021822456,
+     "p_value": 0.54
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 6.67408742934501,
+     "t_score": 1.6422856276714526
+    }
+   }
+  },
+  {
+   "index": 35,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -7.523439342810079,
+     "t_score": -2.248877447646234
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -16.421712713709425,
+     "p_value": 0.00304
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -3.923293951007434,
+     "interval_percent": [
+      -12.198037408726625,
+      5.708055470858209
+     ]
+    }
+   }
+  },
+  {
+   "index": 36,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 7.580506986813996,
+     "p_value": 0.0308
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.7787399834808584,
+     "interval_percent": [
+      -18.5680477696865,
+      15.618160282425798
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.528810267353411,
+     "t_score": -1.204327855957019
+    }
+   }
+  },
+  {
+   "index": 37,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.308481479351544,
+     "t_score": -0.7520907376626588
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.9718330629630678,
+     "interval_percent": [
+      -17.720949451647083,
+      15.836394629006778
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -10.42613817170408,
+     "p_value": 0.0268
+    }
+   }
+  },
+  {
+   "index": 38,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -11.350593202597992,
+     "p_value": 0.000783
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.548037047167908,
+     "t_score": -1.1198377856967932
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -11.519678212060679,
+     "interval_percent": [
+      -28.635143368526904,
+      12.031460317770904
+     ]
+    }
+   }
+  },
+  {
+   "index": 39,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.2212388856674785,
+     "t_score": -1.1588386099369352
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -9.590735295178554,
+     "p_value": 0.0376
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -6.670348809692372,
+     "interval_percent": [
+      -26.420639210064834,
+      0.4183849745940993
+     ]
+    }
+   }
+  },
+  {
+   "index": 40,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.8533276377565198,
+     "p_value": 0.582
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.9959509495101049,
+     "t_score": -0.2519492328968424
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -6.005038679097585,
+     "interval_percent": [
+      -20.848822842823523,
+      7.673271961923023
+     ]
+    }
+   }
+  },
+  {
+   "index": 41,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.181033585917124,
+     "interval_percent": [
+      -12.314931984854605,
+      24.22294535502173
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -6.439141711404139,
+     "t_score": -1.2767185517144857
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 10.041128187877336,
+     "p_value": 0.0978
+    }
+   }
+  },
+  {
+   "index": 42,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.8537489673943437,
+     "p_value": 0.575
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.56620552897515,
+     "interval_percent": [
+      -17.90262158585014,
+      8.829407186990457
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -1.1142865944522296,
+     "t_score": -0.29214983795963534
+    }
+   }
+  },
+  {
+   "index": 43,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -16.152796200079433,
+     "interval_percent": [
+      -29.81326531294002,
+      7.243601797827404
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.254004980599291,
+     "t_score": -1.0513050068716174
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -5.602871276156751,
+     "p_value": 0.294
+    }
+   }
+  },
+  {
+   "index": 44,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 4.848956644616276,
+     "interval_percent": [
+      -5.643923167882958,
+      14.098314966238835
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 3.648273085981668,
+     "p_value": 0.352
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.22405420309421498,
+     "t_score": 0.04554052966190532
+    }
+   }
+  },
+  {
+   "index": 45,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -6.962196513737817,
+     "interval_percent": [
+      -13.548110853655038,
+      9.757370658513832
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -7.1583417756941214,
+     "t_score": -1.6640604045922816
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -5.773672689646281,
+     "p_value": 0.267
+    }
+   }
+  },
+  {
+   "index": 46,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.4537481583493115,
+     "t_score": -0.5970655610020587
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 4.675990199126556,
+     "p_value": 0.364
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 7.590001680806768,
+     "interval_percent": [
+      -28.29228086285809,
+      14.912252290998362
+     ]
+    }
+   }
+  },
+  {
+   "index": 47,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 0.28700957677642025,
+     "p_value": 0.961
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.206537159946989,
+     "t_score": -1.315778346462487
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.7529547907450316,
+     "interval_percent": [
+      -5.804336813159727,
+      11.706865626616224
+     ]
+    }
+   }
+  },
+  {
+   "index": 48,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.9837660492942897,
+     "p_value": 0.591
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.2075217677948844,
+     "t_score": -0.671009794325738
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -11.216758441738083,
+     "interval_percent": [
+      -27.51897328667372,
+      7.018537968403537
+     ]
+    }
+   }
+  },
+  {
+   "index": 49,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.2620695316182484,
+     "interval_percent": [
+      -27.34693817303253,
+      14.309758510712744
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.949456325939237,
+     "t_score": -0.6677487517556554
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -0.2845673003754712,
+     "p_value": 0.961
+    }
+   }
+  },
+  {
+   "index": 50,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.5047187373706814,
+     "p_value": 0.674
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.255766756042023,
+     "t_score": -0.9720695502803378
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -11.460732442000964,
+     "interval_percent": [
+      -29.51566328355735,
+      1.6664569077867841
+     ]
+    }
+   }
+  },
+  {
+   "index": 51,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.433745399462995,
+     "p_value": 0.303
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.389431834573299,
+     "t_score": -0.8891253520757971
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.4838931522866083,
+     "interval_percent": [
+      -14.160365281221443,
+      15.909316972150812
+     ]
+    }
+   }
+  },
+  {
+   "index": 52,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.391633737968582,
+     "t_score": -0.930375717815756
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 5.484165830474341,
+     "p_value": 0.254
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 9.3541984815128,
+     "interval_percent": [
+      -18.28963121798648,
+      20.947712181418375
+     ]
+    }
+   }
+  },
+  {
+   "index": 53,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -6.218822998615958,
+     "t_score": -1.6528961149045294
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.262153568135019,
+     "interval_percent": [
+      -16.25222977204619,
+      7.688411526217043
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -17.761641755499944,
+     "p_value": 0.00894
+    }
+   }
+  },
+  {
+   "index": 54,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 5.265168499090411,
+     "interval_percent": [
+      -14.867257959425917,
+      17.106166799190014
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.586080485721266,
+     "t_score": -1.2291525386469297
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.839793627321234,
+     "p_value": 0.0451
+    }
+   }
+  },
+  {
+   "index": 55,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.2719304087676964,
+     "t_score": 0.3819045823789051
+    },
+    "paired": {
+     "claim": "faster",
+     "estimate_percent": 4.835206970142025,
+     "interval_percent": [
+      0.14829420486689449,
+      10.16033643457359
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 4.557388412888996,
+     "p_value": 0.318
+    }
+   }
+  },
+  {
+   "index": 56,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 3.6827758005462563,
+     "t_score": 0.9901661378237175
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.1586679059026013,
+     "p_value": 0.487
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -7.726691377248751,
+     "interval_percent": [
+      -13.854613454082788,
+      11.901443664429701
+     ]
+    }
+   }
+  },
+  {
+   "index": 57,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -7.120437741310459,
+     "p_value": 0.284
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -5.018748184681132,
+     "interval_percent": [
+      -14.921729919219452,
+      4.034558978382052
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 8.337297536406274,
+     "t_score": 1.5685967948291322
+    }
+   }
+  },
+  {
+   "index": 58,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -6.767172200082405,
+     "p_value": 0.205
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -10.291621070370294,
+     "interval_percent": [
+      -21.042467380878183,
+      -2.348439518691703
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.0067072949297575,
+     "t_score": -1.1464897564989547
+    }
+   }
+  },
+  {
+   "index": 59,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -11.938643427949437,
+     "t_score": -2.2452688700433807
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -10.636579956706793,
+     "p_value": 0.208
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -11.829389340881713,
+     "interval_percent": [
+      -20.20099190749658,
+      15.079805304989103
+     ]
+    }
+   }
+  },
+  {
+   "index": 60,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 3.1603811810412052,
+     "t_score": 0.8578103722454452
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -0.9702817858870505,
+     "p_value": 0.853
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -3.1564377260173915,
+     "interval_percent": [
+      -18.925830911828733,
+      10.448795093573427
+     ]
+    }
+   }
+  },
+  {
+   "index": 61,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.7884926755213582,
+     "p_value": 0.722
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.053409591120283,
+     "t_score": -1.0625114289991857
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 7.696298891456344,
+     "interval_percent": [
+      -3.697188211793545,
+      14.411600657528501
+     ]
+    }
+   }
+  },
+  {
+   "index": 62,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 0.2621542477354577,
+     "p_value": 0.964
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.2717265086768634,
+     "t_score": -0.6367165957589667
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 9.302658248115725,
+     "interval_percent": [
+      -8.290746379339552,
+      24.865012034218047
+     ]
+    }
+   }
+  },
+  {
+   "index": 63,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -19.435061843464972,
+     "t_score": -4.223265555709133
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.402620426581837,
+     "p_value": 0.387
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -10.11918245072556,
+     "interval_percent": [
+      -40.22356438610015,
+      2.325205932607144
+     ]
+    }
+   }
+  },
+  {
+   "index": 64,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.8295171943556001,
+     "t_score": 0.14542214270222367
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.7619548330368495,
+     "p_value": 0.757
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.0343804054532502,
+     "interval_percent": [
+      -19.400436254558517,
+      14.87122373833496
+     ]
+    }
+   }
+  },
+  {
+   "index": 65,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.8748153104181542,
+     "p_value": 0.792
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 3.6854653589140973,
+     "t_score": 0.6935882773380427
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 4.6920360086398,
+     "interval_percent": [
+      -38.22543389375805,
+      34.73372047895168
+     ]
+    }
+   }
+  },
+  {
+   "index": 66,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.8596529019970545,
+     "t_score": -0.1371074284195747
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -12.977153607035973,
+     "interval_percent": [
+      -28.72604735896658,
+      -4.308597070207365
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.040387435010451,
+     "p_value": 0.514
+    }
+   }
+  },
+  {
+   "index": 67,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 10.094873836704387,
+     "p_value": 0.134
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.67975309077657,
+     "interval_percent": [
+      -15.795788272642586,
+      17.685386534910506
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 7.391267831106829,
+     "t_score": 1.519241530865859
+    }
+   }
+  },
+  {
+   "index": 68,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.2255071251956924,
+     "p_value": 0.632
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -17.439563241041967,
+     "interval_percent": [
+      -31.95863153310514,
+      1.5725264030398756
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -16.439825700403453,
+     "t_score": -3.0029193378063606
+    }
+   }
+  },
+  {
+   "index": 69,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.340863304502294,
+     "t_score": -0.3694371445264109
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.8972059908767935,
+     "interval_percent": [
+      -23.877672764765645,
+      7.8780816659473345
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -6.3538514823028525,
+     "p_value": 0.107
+    }
+   }
+  },
+  {
+   "index": 70,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.8165470859175414,
+     "interval_percent": [
+      -6.593772765259631,
+      12.704600288775126
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.471821197896887,
+     "t_score": -1.2891622447845215
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.6012646449471433,
+     "p_value": 0.592
+    }
+   }
+  },
+  {
+   "index": 71,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -2.798089372815138,
+     "interval_percent": [
+      -11.315980450967844,
+      3.4763885831752828
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.485960087073824,
+     "p_value": 0.53
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.4825842891708305,
+     "t_score": -0.6073329974351482
+    }
+   }
+  },
+  {
+   "index": 72,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -6.449083903816044,
+     "t_score": -1.3018320725050248
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.8871532648416363,
+     "p_value": 0.491
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.1399451760300217,
+     "interval_percent": [
+      -9.469378815503893,
+      6.719242561623862
+     ]
+    }
+   }
+  },
+  {
+   "index": 73,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 6.362561891218244,
+     "p_value": 0.282
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -7.681124298712083,
+     "interval_percent": [
+      -21.526711010636145,
+      9.786740776133673
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.6705557918549765,
+     "t_score": -0.18269032400363805
+    }
+   }
+  },
+  {
+   "index": 74,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -0.17444619058633037,
+     "p_value": 0.975
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -11.615455167013744,
+     "interval_percent": [
+      -22.83439694211311,
+      4.127577448059617
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.148331402423567,
+     "t_score": -1.4923236660080659
+    }
+   }
+  },
+  {
+   "index": 75,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 10.770444443910032,
+     "p_value": 0.0855
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -3.572628416988932,
+     "interval_percent": [
+      -7.414627934901796,
+      6.402630854598224
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.117341441523224,
+     "t_score": -0.5042519717012078
+    }
+   }
+  },
+  {
+   "index": 76,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -11.03721568520346,
+     "p_value": 0.0998
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 4.151799578492421,
+     "t_score": 1.1406164239121694
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 3.8561373057933945,
+     "interval_percent": [
+      -5.726003327196638,
+      17.302744474044506
+     ]
+    }
+   }
+  },
+  {
+   "index": 77,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -6.226629592093236,
+     "t_score": -1.231469030191703
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -6.7857517310113025,
+     "p_value": 0.248
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -8.020904450719035,
+     "interval_percent": [
+      -15.182624205777184,
+      12.129087770032443
+     ]
+    }
+   }
+  },
+  {
+   "index": 78,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 3.4762204730256707,
+     "interval_percent": [
+      -6.028602328257993,
+      11.816517326088505
+     ]
+    },
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 11.439883574544407,
+     "p_value": 0.0475
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.13297922982882238,
+     "t_score": -0.03583150439929539
+    }
+   }
+  },
+  {
+   "index": 79,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.006872145807390595,
+     "t_score": -0.0018618060812241486
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 6.191179704710759,
+     "p_value": 0.177
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.44516184820902,
+     "interval_percent": [
+      -11.61302717948236,
+      18.334872806636316
+     ]
+    }
+   }
+  },
+  {
+   "index": 80,
+   "condition": "large",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.8652668759598505,
+     "interval_percent": [
+      -25.90972329375103,
+      1.7878201396267834
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -7.256769057315293,
+     "t_score": -1.8937096364161188
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 0.16425697598623223,
+     "p_value": 0.974
+    }
+   }
+  },
+  {
+   "index": 81,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 10.240576170257166,
+     "interval_percent": [
+      -2.467409950325239,
+      15.233555431512102
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.067922400323451,
+     "t_score": 0.21622948561325947
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 5.421803984941409,
+     "p_value": 0.272
+    }
+   }
+  },
+  {
+   "index": 82,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.911942211032906,
+     "t_score": -1.5228511178913464
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -11.861972706760216,
+     "interval_percent": [
+      -15.365260351308518,
+      1.5713234872496762
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.7252385311297256,
+     "p_value": 0.607
+    }
+   }
+  },
+  {
+   "index": 83,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.331004392122684,
+     "interval_percent": [
+      -25.070640574845736,
+      6.680496200923791
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -6.2412935391405355,
+     "t_score": -1.6615741822984265
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.508718930719424,
+     "p_value": 0.473
+    }
+   }
+  },
+  {
+   "index": 84,
+   "condition": "large",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -6.747384916486143,
+     "interval_percent": [
+      -30.83386414785423,
+      9.718205231426424
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -21.07139441757788,
+     "p_value": 0.00338
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -9.112184396841094,
+     "t_score": -1.843135035925059
+    }
+   }
+  },
+  {
+   "index": 85,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.480859144107785,
+     "p_value": 0.486
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.967420155853541,
+     "t_score": -1.1013258836995383
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -12.178335500722849,
+     "interval_percent": [
+      -25.395881264852015,
+      -2.572492022613204
+     ]
+    }
+   }
+  },
+  {
+   "index": 86,
+   "condition": "large",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -8.582072275913344,
+     "interval_percent": [
+      -35.24696526562001,
+      2.3725870425282403
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -11.953120442349817,
+     "p_value": 0.0426
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.561335709988933,
+     "t_score": -0.6897206693271676
+    }
+   }
+  },
+  {
+   "index": 87,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.813548862160453,
+     "p_value": 0.609
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.24339185907352,
+     "interval_percent": [
+      -24.942730365850462,
+      2.2952538976678483
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.9913233544206146,
+     "t_score": 0.22477086521140252
+    }
+   }
+  },
+  {
+   "index": 88,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -3.1356195290623834,
+     "interval_percent": [
+      -28.21865987819916,
+      13.349148991114902
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -1.9096782859367778,
+     "t_score": -0.5039520637839887
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.9049853498175784,
+     "p_value": 0.666
+    }
+   }
+  },
+  {
+   "index": 89,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 5.551738269215001,
+     "p_value": 0.223
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.2614940393689036,
+     "interval_percent": [
+      -20.712841551608307,
+      15.524126457166199
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -6.7576641607890675,
+     "t_score": -2.097439973123079
+    }
+   }
+  }
+ ]
+}

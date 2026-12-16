@@ -8,6 +8,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | --- | --- | --- |
 | [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Shown | Level 2, development data |
 | [How does the image preparation compare with OpenCV and torchvision on the same frames?](#library-comparison) | Shown | Level 2, development data |
+| [Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?](#speed-claim-comparison) | Shown | Level 1, simulated |
 | [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
 | [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Shown | Level 4, independent data |
 | [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Shown | Level 4, independent data |
@@ -46,6 +47,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): KITTI drive 0001, 108 frames, the recording of the earlier speed results; one 4-core cloud host. Plan fixed before the result was seen. |
 | Does not show | One host, one frame size, one thread. Library versions as installed on 16 December 2026 (OpenCV 5.1 Python, 4.6 C++; torchvision 0.24). Python timings include call overhead. |
 | Details | [native/PREP_HEAD_TO_HEAD.md](../native/PREP_HEAD_TO_HEAD.md) |
+
+<a id="speed-claim-comparison"></a>
+
+## Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?
+
+**Shown.** Second of three. It made the fewest false claims between identical builds (1 of 40), but with 10 pairs it found a planted slowdown least often (1 of 25 at about 4%, 2 of 25 at about 9%). pyperf ranks first (2 false claims; 0 and 9 of 25 found). hyperfine with its Welch t-test script found the most (3 and 12 of 25) but made 4 false claims, more than the plan allowed.
+
+| | |
+| --- | --- |
+| Number | 1: false speed claims between two identical builds, out of 40 experiments |
+| Uncertainty | None given: a count out of 40 experiments; the false-claim rate is known only to within about 7 points |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): busy-loop slowdowns planted in copies of the source, 27-frame open synthetic workload, one 4-core cloud host, 12 executions of each build per method. Plan fixed before the result was seen. |
+| Does not show | One host, one workload, two planted sizes, 10 measured runs per build. The planted slowdowns are busy loops, not real code changes. The run paused for 15 minutes after 7 of 90 experiments and resumed with the same schedule. |
+| Details | [native/SPEED_CLAIM_COMPARISON.md](../native/SPEED_CLAIM_COMPARISON.md) |
 
 <a id="whole-run-speed"></a>
 
