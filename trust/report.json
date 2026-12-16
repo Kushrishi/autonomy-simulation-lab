@@ -38,9 +38,49 @@
       },
       "limits": [
         "One host, one model (MobileNetV2), one recording",
-        "Apple silicon and other machines are untested"
+        "Apple silicon and other machines are untested",
+        "Compared with its own older code; against OpenCV and torchvision see library-comparison"
       ],
       "details": "native/PAIRED_BENCHMARK.md"
+    },
+    {
+      "id": "library-comparison",
+      "question": "How does the image preparation compare with OpenCV and torchvision on the same frames?",
+      "status": "shown",
+      "answer": "It is the only one of seven methods whose output matches its contract bit for bit, and faster than the only other one within the contract's tolerance: OpenCV's float path from Python takes 3.8% longer. By speed alone it is fifth of seven: OpenCV's C++ 8-bit resize takes about a third of the time but rounds differently, by up to 0.014.",
+      "measure": "time of OpenCV's float resize from Python divided by this project's, geometric mean over 108 KITTI frames, one thread",
+      "unit": "",
+      "value": {
+        "from": "docs/assets/paired-benchmark/prep-head-to-head.json#/methods/OpenCV Python, float resize/time_ratio_to_nav",
+        "shown": 1.038,
+        "digits": 3
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "docs/assets/paired-benchmark/prep-head-to-head.json#/methods/OpenCV Python, float resize/time_ratio_to_nav_95/0",
+          "shown": 1.035,
+          "digits": 3
+        },
+        "high": {
+          "from": "docs/assets/paired-benchmark/prep-head-to-head.json#/methods/OpenCV Python, float resize/time_ratio_to_nav_95/1",
+          "shown": 1.04,
+          "digits": 3
+        },
+        "method": "bootstrap over frames, 2,000 draws"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "KITTI drive 0001, 108 frames, the recording of the earlier speed results; one 4-core cloud host",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "One host, one frame size, one thread",
+        "Library versions as installed on 16 December 2026 (OpenCV 5.1 Python, 4.6 C++; torchvision 0.24)",
+        "Python timings include call overhead"
+      ],
+      "details": "native/PREP_HEAD_TO_HEAD.md"
     },
     {
       "id": "whole-run-speed",

@@ -7,6 +7,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Question | Answer | Checked on |
 | --- | --- | --- |
 | [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Shown | Level 2, development data |
+| [How does the image preparation compare with OpenCV and torchvision on the same frames?](#library-comparison) | Shown | Level 2, development data |
 | [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
 | [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Shown | Level 4, independent data |
 | [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Shown | Level 4, independent data |
@@ -29,8 +30,22 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 80.1 %: median reduction in image preparation time, new code against the original, 40 randomized pairs |
 | Uncertainty | 95% interval: 78.8 to 80.8 % (exact distribution-free interval for the median of paired runs) |
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): KITTI drive 0001, 108 camera frames, a recording also used in earlier measurements of this project; one 4-core cloud host. Plan not fixed in advance. |
-| Does not show | One host, one model (MobileNetV2), one recording. Apple silicon and other machines are untested. |
+| Does not show | One host, one model (MobileNetV2), one recording. Apple silicon and other machines are untested. Compared with its own older code; against OpenCV and torchvision see library-comparison. |
 | Details | [native/PAIRED_BENCHMARK.md](../native/PAIRED_BENCHMARK.md) |
+
+<a id="library-comparison"></a>
+
+## How does the image preparation compare with OpenCV and torchvision on the same frames?
+
+**Shown.** It is the only one of seven methods whose output matches its contract bit for bit, and faster than the only other one within the contract's tolerance: OpenCV's float path from Python takes 3.8% longer. By speed alone it is fifth of seven: OpenCV's C++ 8-bit resize takes about a third of the time but rounds differently, by up to 0.014.
+
+| | |
+| --- | --- |
+| Number | 1.038: time of OpenCV's float resize from Python divided by this project's, geometric mean over 108 KITTI frames, one thread |
+| Uncertainty | 95% interval: 1.035 to 1.040 (bootstrap over frames, 2,000 draws) |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): KITTI drive 0001, 108 frames, the recording of the earlier speed results; one 4-core cloud host. Plan fixed before the result was seen. |
+| Does not show | One host, one frame size, one thread. Library versions as installed on 16 December 2026 (OpenCV 5.1 Python, 4.6 C++; torchvision 0.24). Python timings include call overhead. |
+| Details | [native/PREP_HEAD_TO_HEAD.md](../native/PREP_HEAD_TO_HEAD.md) |
 
 <a id="whole-run-speed"></a>
 
