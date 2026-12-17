@@ -15,7 +15,7 @@ test("has no WCAG 2.1 A/AA violations before and after a run", async ({ page }) 
 test("links the demo to the replay result", async ({ page }) => {
   await page.goto("./");
   const band = page.getByRole("complementary", { name: "About this page" });
-  await expect(band).toContainText("80.1% faster (95% interval 78.8 to 80.8)");
+  await expect(band).toContainText("80.1% less time (95% interval 78.8 to 80.8)");
   await expect(band.getByRole("link", { name: "Read the result" })).toHaveAttribute(
     "href",
     "https://github.com/Kushrishi/navigation-replay#result"
