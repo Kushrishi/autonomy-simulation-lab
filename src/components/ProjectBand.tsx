@@ -12,9 +12,9 @@ export default function ProjectBand() {
       </p>
       <p className="project-band-result">
         <span className="project-band-label">Replay tool result</span>
-        The new C++ image preparation skips pixels the model never sees. That
-        made the stage 80.1% faster (95% interval 78.8 to 80.8) and the whole
-        run 13.0% faster (10.2 to 15.1), with bit-identical model outputs in
+        The new C++ image preparation skips pixels the model never sees. The
+        stage took 80.1% less time (95% interval 78.8 to 80.8) and the whole
+        run 13.0% less time (10.2 to 15.1), with bit-identical model outputs in
         every run.
       </p>
       <p className="project-band-links">
