@@ -41,8 +41,9 @@ cmake --workflow --preset first-run
 ```
 
 This configures a Release build in `build/first-run`, builds it, and runs the
-tests, including the `worked_example` test that runs Part 1 of this page. It
-ends with:
+tests, including the `worked_example` test that runs Part 1 of this page. With
+CMake 3.28 it ends as below; newer versions word the summary line slightly
+differently (`100% tests passed out of 16`).
 
 ```text
 100% tests passed, 0 tests failed out of 16
