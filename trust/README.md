@@ -9,6 +9,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Shown | Level 2, development data |
 | [How does the image preparation compare with OpenCV and torchvision on the same frames?](#library-comparison) | Shown | Level 2, development data |
 | [Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?](#speed-claim-comparison) | Shown | Level 1, simulated |
+| [Does reading the paired runs with a signed-rank interval fix the paired benchmark's low detection without more false claims?](#speed-claim-retest) | Not shown | Level 1, simulated |
 | [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
 | [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Shown | Level 4, independent data |
 | [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Shown | Level 4, independent data |
@@ -61,6 +62,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): busy-loop slowdowns planted in copies of the source, 27-frame open synthetic workload, one 4-core cloud host, 12 executions of each build per method. Plan fixed before the result was seen. |
 | Does not show | One host, one workload, two planted sizes, 10 measured runs per build. The planted slowdowns are busy loops, not real code changes. The run paused for 15 minutes after 7 of 90 experiments and resumed with the same schedule. |
 | Details | [native/SPEED_CLAIM_COMPARISON.md](../native/SPEED_CLAIM_COMPARISON.md) |
+
+<a id="speed-claim-retest"></a>
+
+## Does reading the paired runs with a signed-rank interval fix the paired benchmark's low detection without more false claims?
+
+**Not shown.** No, by the plan's rule. On a second host the signed-rank reading found the most planted slowdowns (19 and 22 of 25, against 15 and 21 for the old rule on the same runs) but made 5 false claims in 40 identical-build experiments, above the plan's limit of 2. Every method broke that limit on this host (pyperf 8, hyperfine 9), so it ranks first of three only by having the fewest. The tool keeps its median rule.
+
+| | |
+| --- | --- |
+| Number | 5: false speed claims between two identical builds, out of 40 experiments |
+| Uncertainty | None given: a count out of 40 experiments; the false-claim rate is known only to within about 7 to 10 points |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): busy-loop slowdowns of about 4.6% and 9.1% planted in copies of the source, 27-frame open synthetic workload, one 4-core cloud host, 12 executions of each build per method. Plan fixed before the result was seen. |
+| Does not show | One host, one workload, two planted sizes, 10 measured runs per build. The host's speed drifted during the run, and every method made more false claims than on the first test's host. The machine restarted during experiment 25 and the run resumed with the same schedule. |
+| Details | [native/SPEED_CLAIM_RETEST.md](../native/SPEED_CLAIM_RETEST.md) |
 
 <a id="whole-run-speed"></a>
 

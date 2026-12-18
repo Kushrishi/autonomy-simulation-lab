@@ -1,0 +1,4515 @@
+{
+ "protocol": "native/SPEED_CLAIM_RETEST_PROTOCOL.md",
+ "plan_commit": "c28ef88",
+ "seed": 20261218,
+ "summary": {
+  "conditions": {
+   "null": {
+    "paired": {
+     "experiments": 40,
+     "slower": 2,
+     "faster": 1
+    },
+    "paired_hl": {
+     "experiments": 40,
+     "slower": 3,
+     "faster": 2
+    },
+    "hyperfine": {
+     "experiments": 40,
+     "slower": 4,
+     "faster": 5
+    },
+    "pyperf": {
+     "experiments": 40,
+     "slower": 2,
+     "faster": 6
+    }
+   },
+   "small": {
+    "paired": {
+     "experiments": 25,
+     "slower": 15,
+     "faster": 0
+    },
+    "paired_hl": {
+     "experiments": 25,
+     "slower": 19,
+     "faster": 0
+    },
+    "hyperfine": {
+     "experiments": 25,
+     "slower": 16,
+     "faster": 0
+    },
+    "pyperf": {
+     "experiments": 25,
+     "slower": 13,
+     "faster": 0
+    }
+   },
+   "large": {
+    "paired": {
+     "experiments": 25,
+     "slower": 21,
+     "faster": 0
+    },
+    "paired_hl": {
+     "experiments": 25,
+     "slower": 22,
+     "faster": 0
+    },
+    "hyperfine": {
+     "experiments": 25,
+     "slower": 21,
+     "faster": 0
+    },
+    "pyperf": {
+     "experiments": 25,
+     "slower": 22,
+     "faster": 0
+    }
+   }
+  }
+ },
+ "false_claims": {
+  "paired": 3,
+  "paired_hl": 5,
+  "hyperfine": 9,
+  "pyperf": 8
+ },
+ "pooled_slowdown_percent": {
+  "null": -0.57,
+  "small": 4.61,
+  "large": 9.12
+ },
+ "median_baseline_cv_percent": 4.6,
+ "rank": {
+  "within_false_claim_limit": [],
+  "by_false_claims": [
+   "paired_hl",
+   "pyperf",
+   "hyperfine"
+  ],
+  "ranked_first": "paired_hl",
+  "decision": "fix fails: paired_hl made 5 false claims, more than 2",
+  "by_detection": [
+   "paired_hl",
+   "hyperfine",
+   "pyperf"
+  ]
+ },
+ "run_note": "The cloud machine restarted during experiment 25; the run resumed from experiment 25 with the same seed and schedule. Experiments 0-24 were kept; the unfinished experiment 25 was run again from its start.",
+ "experiments": [
+  {
+   "index": 0,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.058967428776916,
+     "t_score": -2.0604749793489248
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -6.937006728486472,
+     "p_value": 0.000341
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -4.671098047182665,
+     "interval_percent": [
+      -9.328518600058832,
+      -1.7971627101705634
+     ],
+     "wall_log_ratios": [
+      0.04012220068286921,
+      0.01781204652352225,
+      0.03298964579657021,
+      0.13880126936619763,
+      0.0703373599410496,
+      0.0891870955636931,
+      0.023495278191947848,
+      0.05118349608959228,
+      0.009964250766413933,
+      0.08174614291866478
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -5.302134422829097,
+     "interval_percent": [
+      -8.922520157345515,
+      -2.5726196536944634
+     ]
+    }
+   }
+  },
+  {
+   "index": 1,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.7744391335420504,
+     "p_value": 0.429
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -5.42023493506707,
+     "t_score": -2.7600971443863638
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.616592688876198,
+     "interval_percent": [
+      -7.332475509899239,
+      6.737741951511178
+     ],
+     "wall_log_ratios": [
+      0.07076107871247399,
+      -0.06975468250033694,
+      -0.08214784964451174,
+      0.04256429777146842,
+      -0.03439410492005416,
+      0.04769966817875419,
+      0.08391090446302012,
+      0.0487501601490243,
+      0.041205588875077505,
+      0.07075304720468896
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -4.206632076723449,
+     "interval_percent": [
+      -6.527992086325063,
+      1.707660407065481
+     ]
+    }
+   }
+  },
+  {
+   "index": 2,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.5998784987693035,
+     "t_score": -1.229535082179217
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.2717472565257681,
+     "interval_percent": [
+      -8.978501855794452,
+      2.34364025719892
+     ],
+     "wall_log_ratios": [
+      -0.02371540285166441,
+      -0.04124392797348755,
+      0.015538948461785029,
+      -0.019518335193168663,
+      0.02407432522721811,
+      0.004221444769208388,
+      0.046200530779481046,
+      0.11244620203292612,
+      0.009735620845716225,
+      0.08598044610773897
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 0.0070890411351332006,
+     "p_value": 0.997
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -1.5660305694554122,
+     "interval_percent": [
+      -6.006881242718176,
+      1.2770249218316043
+     ]
+    }
+   }
+  },
+  {
+   "index": 3,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.5637691599754913,
+     "t_score": -0.3568916567575466
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.6875069812823718,
+     "interval_percent": [
+      -0.11777805535120311,
+      7.287398410997959
+     ],
+     "wall_log_ratios": [
+      0.005903921499643762,
+      -0.014324652547787385,
+      -0.005198268177948754,
+      0.0011770875141080953,
+      -0.07566578318377938,
+      -0.01333126702939866,
+      -0.028717267403123373,
+      -0.051970841722463544,
+      -0.019713499813680455,
+      -0.08523704792838432
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -3.784175312118143,
+     "p_value": 0.0168
+    },
+    "paired_hl": {
+     "claim": "faster",
+     "estimate_percent": 2.392454353772,
+     "interval_percent": [
+      0.6058661596444304,
+      5.0643451958971575
+     ]
+    }
+   }
+  },
+  {
+   "index": 4,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.574013100103011,
+     "t_score": 1.0421540546239825
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -2.0660955268423598,
+     "interval_percent": [
+      -3.6213329644305015,
+      -0.08817713622990553
+     ],
+     "wall_log_ratios": [
+      0.026130007710385646,
+      0.003349489005781463,
+      0.022646402730413375,
+      0.0008813828303121812,
+      0.03625298585533995,
+      -0.029947755189602014,
+      0.017306888320961885,
+      0.03184622843198141,
+      0.018254422867663638,
+      0.03557303928445097
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 3.3369801347906236,
+     "p_value": 0.148
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -1.874062628995099,
+     "interval_percent": [
+      -2.988762494348962,
+      -0.09496872888565822
+     ]
+    }
+   }
+  },
+  {
+   "index": 5,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -3.0920646997844248,
+     "t_score": -1.8358191573172236
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.0394107580131706,
+     "interval_percent": [
+      -2.906196758356061,
+      6.081302212634698
+     ],
+     "wall_log_ratios": [
+      -0.10507201887531427,
+      -0.023651518968746302,
+      0.007787701931862615,
+      0.06864150769540746,
+      -0.001483457645797217,
+      0.021503119230928392,
+      -0.019413549507260937,
+      -0.06274069513043508,
+      -0.04997255914912453,
+      0.028647676208331734
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.1345954552267168,
+     "p_value": 0.452
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 1.2488847211177379,
+     "interval_percent": [
+      -2.2749914637156365,
+      4.874447259635861
+     ]
+    }
+   }
+  },
+  {
+   "index": 6,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -6.275458263048983,
+     "t_score": -3.957180080355121
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.2547857139431757,
+     "p_value": 0.183
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -10.247852694619276,
+     "interval_percent": [
+      -11.119645973561276,
+      -5.806850929720353
+     ],
+     "wall_log_ratios": [
+      0.09106344343816353,
+      0.10405825947462655,
+      0.10543732646985184,
+      0.08481157943107401,
+      0.15102057801144034,
+      0.0810754485931717,
+      0.035903533701851245,
+      0.05644508492872374,
+      0.10481349913940742,
+      0.10438886122514958
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -9.796894105998666,
+     "interval_percent": [
+      -11.119645973561276,
+      -7.266499069219101
+     ]
+    }
+   }
+  },
+  {
+   "index": 7,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -5.1568462145279215,
+     "p_value": 0.00242
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.5331505896344688,
+     "t_score": 0.8038013829576802
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -4.946444326261723,
+     "interval_percent": [
+      -7.3303612762387615,
+      -2.845138629593569
+     ],
+     "wall_log_ratios": [
+      0.05695840353241185,
+      0.043325160120925015,
+      0.04242801026219429,
+      0.028054162387974556,
+      0.05971119472445558,
+      0.03238431646416121,
+      0.07074138053190207,
+      0.13943976484293832,
+      0.008513293606404255,
+      0.05323479990311864
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -5.063818151726895,
+     "interval_percent": [
+      -8.735371894190669,
+      -3.2914395042687117
+     ]
+    }
+   }
+  },
+  {
+   "index": 8,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -8.271916797763602,
+     "p_value": 0.000998
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -3.9433529427068237,
+     "interval_percent": [
+      -8.575331812159014,
+      -2.163249432960379
+     ],
+     "wall_log_ratios": [
+      0.023878490870534726,
+      0.04636174662007285,
+      0.04129081552327321,
+      0.04900093663839006,
+      0.021401832522445843,
+      0.08227404849221853,
+      0.11245237179977208,
+      0.011893010033484183,
+      0.03606094750927154,
+      0.031691623496596134
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.712136741360771,
+     "t_score": -1.7538741099184212
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -4.117124862647681,
+     "interval_percent": [
+      -7.054239508829108,
+      -2.690223123781399
+     ]
+    }
+   }
+  },
+  {
+   "index": 9,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.2861450931686882,
+     "interval_percent": [
+      -4.267218164319586,
+      0.6883513771302918
+     ],
+     "wall_log_ratios": [
+      0.0035990419096549376,
+      0.01774893077149657,
+      0.0036911957629424735,
+      0.002115687638358867,
+      -0.0011454987812680806,
+      -0.06676091552134587,
+      0.04540762880974231,
+      -0.006907314436577562,
+      0.04178682330070693,
+      -0.0050530002805330735
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.148752196493665,
+     "p_value": 0.11
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.3986110796711406,
+     "t_score": -0.21792723275657586
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.29076607697908763,
+     "interval_percent": [
+      -2.299951158138569,
+      1.2409406449380267
+     ]
+    }
+   }
+  },
+  {
+   "index": 10,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.5285056136162369,
+     "interval_percent": [
+      -3.104607355552158,
+      2.526649531063696
+     ],
+     "wall_log_ratios": [
+      -0.006374981267152147,
+      0.002878899870425491,
+      -0.012947688412780475,
+      0.08918397225782802,
+      0.013127377191862043,
+      0.03057389225701457,
+      0.02293556578005348,
+      0.007663378609237784,
+      -0.025591173869069082,
+      -0.050804633470299405
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 0.5435571494163072,
+     "p_value": 0.743
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.3357492548941252,
+     "t_score": 0.8093750946171704
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.5006429179024607,
+     "interval_percent": [
+      -3.2307305308391543,
+      1.866229024167565
+     ]
+    }
+   }
+  },
+  {
+   "index": 11,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -2.975168263934158,
+     "interval_percent": [
+      -3.7739396487139976,
+      -1.1940126141870122
+     ],
+     "wall_log_ratios": [
+      0.029368868340908554,
+      0.029266508378601945,
+      0.031371979525976604,
+      0.024998340314058783,
+      0.030468491172818114,
+      0.026913884092494133,
+      0.011869405223589057,
+      0.003324193704239218,
+      0.03704469010756841,
+      0.04677132134683519
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -8.91600829202397,
+     "t_score": -4.53851439070476
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.1687919577131334,
+     "p_value": 0.491
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -2.910674450963513,
+     "interval_percent": [
+      -3.653646257277643,
+      -1.7499438625558472
+     ]
+    }
+   }
+  },
+  {
+   "index": 12,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.5973464808239015,
+     "t_score": -0.3338407958534415
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.6263774260071298,
+     "interval_percent": [
+      -0.42132405329107225,
+      0.8346522045579952
+     ],
+     "wall_log_ratios": [
+      0.0004937447470129401,
+      -0.008381549300717593,
+      0.00026347244506296397,
+      -0.011319967741069295,
+      -0.006819049370578979,
+      0.015027988577865168,
+      -0.006470905810092651,
+      -0.0060960421904997,
+      0.0042043896868033115,
+      -0.006983309534541825
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 3.2011510274517763,
+     "p_value": 0.0963
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.3272422378718609,
+     "interval_percent": [
+      -0.40304399865740415,
+      0.7571490093144506
+     ]
+    }
+   }
+  },
+  {
+   "index": 13,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -5.888515915290138,
+     "p_value": 0.00811
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -1.683864076896957,
+     "t_score": -1.0645855525657086
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.67072955901946,
+     "interval_percent": [
+      -13.836635495298278,
+      4.507012230918683
+     ],
+     "wall_log_ratios": [
+      0.13384363524474713,
+      -0.0827367082670773,
+      0.12959421267736773,
+      0.04680062536396732,
+      -0.046117367699030666,
+      0.03794542929616967,
+      0.0645324653474592,
+      0.03803785529233345,
+      0.07742567558106167,
+      0.044498030519104635
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -4.67072955901946,
+     "interval_percent": [
+      -9.326740639610009,
+      0.4077632986976387
+     ]
+    }
+   }
+  },
+  {
+   "index": 14,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -4.143333018527295,
+     "interval_percent": [
+      -12.595024525562648,
+      -1.8412125333283402
+     ],
+     "wall_log_ratios": [
+      0.1479671538511957,
+      0.018244674448314523,
+      0.03273652514752467,
+      0.051730191535527714,
+      0.11862734157925141,
+      0.04070951109678695,
+      0.004965310263993273,
+      0.03396200215721851,
+      0.040486421714598944,
+      0.04329025628133562
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -3.3355410819366105,
+     "t_score": -4.97112283495733
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -4.202799757933162,
+     "p_value": 1.58e-08
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -4.277803460950724,
+     "interval_percent": [
+      -9.455932516982802,
+      -2.5818263326148783
+     ]
+    }
+   }
+  },
+  {
+   "index": 15,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -4.930312476781462,
+     "t_score": -8.768193400706421
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -4.206436982075612,
+     "interval_percent": [
+      -4.935501974674672,
+      -3.1904463062441213
+     ],
+     "wall_log_ratios": [
+      0.005144359915703297,
+      0.041026609342388214,
+      0.041380824023622094,
+      0.048175708522359896,
+      0.04422223099381286,
+      0.11920905763616121,
+      0.039371676623340374,
+      0.03725732710139127,
+      0.03140608822218464,
+      0.04477013295660614
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -2.6646998778410813,
+     "p_value": 1.02e-06
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -4.206436982075612,
+     "interval_percent": [
+      -7.8215729859972605,
+      -2.7018592229260507
+     ]
+    }
+   }
+  },
+  {
+   "index": 16,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -4.477227978891762,
+     "t_score": -3.0974034873825875
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -8.314551517363512,
+     "interval_percent": [
+      -13.537075633617746,
+      -6.724129843938642
+     ],
+     "wall_log_ratios": [
+      0.07820120083338945,
+      0.0815374432349363,
+      0.09348114079423656,
+      0.0729468114540839,
+      0.08724366626728959,
+      0.07442361910879611,
+      0.1664409512466796,
+      0.12695925515731354,
+      0.06507709336843212,
+      0.059242459737309114
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.343698079157179,
+     "p_value": 2.54e-05
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.624026284745234,
+     "interval_percent": [
+      -12.71517565884226,
+      -7.292648896793197
+     ]
+    }
+   }
+  },
+  {
+   "index": 17,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -2.7529458441085897,
+     "p_value": 0.0402
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.1032780335469505,
+     "t_score": 0.7674599207135997
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.6619065370362387,
+     "interval_percent": [
+      -9.86884606107228,
+      0.6160587320471755
+     ],
+     "wall_log_ratios": [
+      0.03438048958880112,
+      0.09411715990329529,
+      0.0002768810915262299,
+      0.09895646079604417,
+      -0.0061796420376803865,
+      -0.0063717956805254515,
+      4.6630494715879894e-05,
+      0.0039181932752145945,
+      0.009276317814218137,
+      0.030488945908566243
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -1.7352403260375349,
+     "interval_percent": [
+      -5.305634301670792,
+      0.11300853532972832
+     ]
+    }
+   }
+  },
+  {
+   "index": 18,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -5.992454873966446,
+     "t_score": -3.7185877732786077
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -9.103058868946512,
+     "p_value": 9.66e-05
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -4.742107911479021,
+     "interval_percent": [
+      -5.800470858210738,
+      -3.994349980656575
+     ],
+     "wall_log_ratios": [
+      0.039166384568439065,
+      0.052358846762795785,
+      0.04674606421198847,
+      0.04149071130116638,
+      0.0493861227367535,
+      0.03771074041655008,
+      0.045915991471897295,
+      0.04256557630581858,
+      0.18429994582117376,
+      0.05638478388188244
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -4.80431712926952,
+     "interval_percent": [
+      -11.821444229973954,
+      -4.269985728650871
+     ]
+    }
+   }
+  },
+  {
+   "index": 19,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.8402763638388109,
+     "t_score": 0.9442248741164669
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -0.08846196371723458,
+     "p_value": 0.92
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.02965359916449195,
+     "interval_percent": [
+      -1.2526444939467973,
+      2.813106877368965
+     ],
+     "wall_log_ratios": [
+      -0.028534328031399984,
+      -0.011135010261183641,
+      0.0015122038760636471,
+      -0.02883931852551984,
+      0.029145827258335137,
+      0.0002512739969308581,
+      0.01244863811620995,
+      -4.984551131938238e-05,
+      0.00034171007014433067,
+      0.006512592126064031
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.025130556888597333,
+     "interval_percent": [
+      -0.952569851280427,
+      1.414777045612814
+     ]
+    }
+   }
+  },
+  {
+   "index": 20,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.569126543092075,
+     "p_value": 4.19e-06
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -7.911437255147202,
+     "interval_percent": [
+      -10.681271054908681,
+      -7.0308572115546975
+     ],
+     "wall_log_ratios": [
+      0.07217539350648555,
+      0.10148445291699362,
+      0.09566743862159194,
+      0.06794699205352575,
+      0.07290068827634212,
+      0.0890382831212182,
+      0.07458453327269482,
+      0.1452757441428845,
+      0.0018861011738637642,
+      0.07769682535943362
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -14.941396827325049,
+     "t_score": -9.664982364355623
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.433780825142435,
+     "interval_percent": [
+      -11.250181675842441,
+      -5.304427315065174
+     ]
+    }
+   }
+  },
+  {
+   "index": 21,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.238766359061086,
+     "t_score": -1.8439113380291572
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.0992291931425369,
+     "p_value": 0.679
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.08433820941102788,
+     "interval_percent": [
+      -8.12307223548876,
+      0.5228260937400697
+     ],
+     "wall_log_ratios": [
+      -4.0561216681424925e-05,
+      0.07809995006907076,
+      -0.032324509955500715,
+      0.13098647639000557,
+      0.006997910825576191,
+      0.06731647287997221,
+      -0.004063970421479438,
+      -0.0034913926080349608,
+      -0.005241976118866558,
+      0.0017266145112205878
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.7022453419097019,
+     "interval_percent": [
+      -6.766386471557184,
+      0.46421649601371406
+     ]
+    }
+   }
+  },
+  {
+   "index": 22,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.1203056920478849,
+     "interval_percent": [
+      -0.46494524952238603,
+      4.430747870743579
+     ],
+     "wall_log_ratios": [
+      0.0023109394957938133,
+      -0.00819550329420488,
+      0.04764304065027749,
+      0.004638677177613945,
+      -0.045231329604582635,
+      -0.048004131558165,
+      -0.045319048112009735,
+      -0.04522717461529408,
+      0.001991674961119205,
+      -0.01433706436435774
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.1826003126639617,
+     "p_value": 0.246
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.10039623882129867,
+     "t_score": -0.2791978263916799
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 2.013471932599087,
+     "interval_percent": [
+      -0.3320677343102485,
+      4.422165748667062
+     ]
+    }
+   }
+  },
+  {
+   "index": 23,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -10.383047879293672,
+     "p_value": 9.31e-17
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -8.922756278746945,
+     "interval_percent": [
+      -9.872055509898203,
+      -8.302891545309187
+     ],
+     "wall_log_ratios": [
+      0.08735875324425224,
+      0.08735511870530946,
+      0.004971672418567089,
+      0.08640152619192631,
+      0.09414637111343603,
+      0.08453604787034964,
+      0.08405448678877338,
+      0.08247970917515766,
+      0.09584978065191417,
+      0.0797616670651011
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -9.482814906895932,
+     "t_score": -28.316161939179374
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.922756278746945,
+     "interval_percent": [
+      -9.447407233750083,
+      -5.080761090550356
+     ]
+    }
+   }
+  },
+  {
+   "index": 24,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -2.6475314662679272,
+     "t_score": -2.0855350826217696
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.19990446541274798,
+     "interval_percent": [
+      -1.6769835560934698,
+      1.435546269938448
+     ],
+     "wall_log_ratios": [
+      0.002890820691781845,
+      -0.010964891469446103,
+      -0.014459499215899287,
+      0.016630774403626498,
+      -0.008274456491913506,
+      -0.003686506314596445,
+      0.010663857256574238,
+      -0.08819662775150401,
+      0.020544159460449046,
+      -0.00031558450687939874
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -0.27053211224472573,
+     "p_value": 0.866
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.1896021256124869,
+     "interval_percent": [
+      -0.9808589501386633,
+      3.515028611094817
+     ]
+    }
+   }
+  },
+  {
+   "index": 25,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -4.456149788119079,
+     "p_value": 0.00543
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -4.8478413826240185,
+     "interval_percent": [
+      -16.172872242904578,
+      -1.0079825403311427
+     ],
+     "wall_log_ratios": [
+      0.08662672787253556,
+      0.14990917371218926,
+      0.02052328548457743,
+      0.03634836936450833,
+      0.010029362782846444,
+      0.05833159758794241,
+      0.011382193637558886,
+      -0.02898228070799861,
+      0.15578081399355112,
+      0.08103813735059172
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.6898715547772234,
+     "t_score": -1.4394024687381446
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -5.50361235552328,
+     "interval_percent": [
+      -10.973404292853939,
+      -1.4782859865248854
+     ]
+    }
+   }
+  },
+  {
+   "index": 26,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -7.324352563345005,
+     "interval_percent": [
+      -13.553244086269277,
+      -4.971197034249353
+     ],
+     "wall_log_ratios": [
+      0.061814598146465366,
+      0.06092100912754133,
+      0.05978823799768596,
+      0.08427759877080808,
+      0.08027076562203304,
+      0.07955619308843834,
+      0.15345200696991923,
+      -0.07107247370429262,
+      0.12710165182749125,
+      0.048515812578945876
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.6734079782924303,
+     "p_value": 0.143
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -6.280785310351589,
+     "t_score": -3.3354433517459507
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -7.324352563345005,
+     "interval_percent": [
+      -11.251155607093688,
+      -2.8410687858856365
+     ]
+    }
+   }
+  },
+  {
+   "index": 27,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.198060771691425,
+     "interval_percent": [
+      -11.26888794563583,
+      1.7710112393883426
+     ],
+     "wall_log_ratios": [
+      0.07467093914454721,
+      0.03883355286973619,
+      0.05172062646851064,
+      -0.011698681613533374,
+      -0.020911028382460197,
+      0.03885880816137154,
+      0.10677949993400043,
+      -0.017868812962756036,
+      0.043387856881901415,
+      0.1544266211168244
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.597223165840611,
+     "p_value": 0.479
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -8.758357105436687,
+     "t_score": -4.020200333281103
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -4.434287187889496,
+     "interval_percent": [
+      -9.49680880815551,
+      -1.053750246481
+     ]
+    }
+   }
+  },
+  {
+   "index": 28,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -1.305797387250629,
+     "t_score": -0.7510754370180982
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -4.187818312659153,
+     "p_value": 0.0348
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -2.5428492117997026,
+     "interval_percent": [
+      -6.736437784112037,
+      0.804544210563396
+     ],
+     "wall_log_ratios": [
+      0.03706758056700228,
+      -0.027364302553370728,
+      0.09765462708292383,
+      -0.00807798132073682,
+      0.006395117569282779,
+      0.045603459698476324,
+      0.0015179037735223529,
+      0.013153552085533786,
+      0.04387280304912445,
+      0.06519241153069319
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -2.545248125524302,
+     "interval_percent": [
+      -5.60469106800916,
+      -0.15190563725595574
+     ]
+    }
+   }
+  },
+  {
+   "index": 29,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.419390068551657,
+     "p_value": 0.00234
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -10.74054707655765,
+     "interval_percent": [
+      -25.832485294228814,
+      0.7631397634778603
+     ],
+     "wall_log_ratios": [
+      0.055265849709984854,
+      -0.12374186853974443,
+      0.268527622350985,
+      0.0011428214847778737,
+      0.11115776104887028,
+      0.17245932540204428,
+      0.125460011839145,
+      0.09288197011868578,
+      -0.007660665749204519,
+      0.2297813546265565
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -9.292624490569889,
+     "t_score": -2.8145563141824677
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -9.733220963381939,
+     "interval_percent": [
+      -19.437218990223105,
+      -0.0859440757439156
+     ]
+    }
+   }
+  },
+  {
+   "index": 30,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.7137012820033695,
+     "t_score": -1.015414917548015
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -11.08492277684392,
+     "p_value": 0.0221
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -10.742008143626624,
+     "interval_percent": [
+      -37.61364469636676,
+      -4.908247632901497
+     ],
+     "wall_log_ratios": [
+      -0.33454835556265994,
+      0.47402443314065035,
+      0.07332421089046526,
+      0.2813537191315623,
+      0.31927989663247125,
+      0.0819039315019951,
+      0.08870508022340483,
+      0.04791595008802587,
+      0.11536103798068405,
+      0.19679857261938935
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -14.952780310834557,
+     "interval_percent": [
+      -32.49221713795851,
+      0.7605162749689587
+     ]
+    }
+   }
+  },
+  {
+   "index": 31,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -10.894434116187002,
+     "t_score": -2.409594843726286
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 5.748769336896043,
+     "p_value": 0.2
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -8.045866987840844,
+     "interval_percent": [
+      -14.279083520414249,
+      11.758437755852814
+     ],
+     "wall_log_ratios": [
+      0.06792568985678824,
+      0.13347337174496862,
+      0.059078709299959696,
+      0.13486962987086168,
+      0.07502927073435484,
+      -0.1250921067101383,
+      0.09276573542780409,
+      0.079742019887396,
+      0.11654762605280174,
+      -0.19907841507825996
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -7.887865826223828,
+     "interval_percent": [
+      -11.32746695142204,
+      4.042556963701571
+     ]
+    }
+   }
+  },
+  {
+   "index": 32,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.5186712008279701,
+     "t_score": 0.6185778275103061
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -1.942965731950519,
+     "interval_percent": [
+      -7.160515328877248,
+      -0.7630696328585707
+     ],
+     "wall_log_ratios": [
+      0.017235211741574892,
+      -0.07892289385018016,
+      0.010070763924841035,
+      0.00876625432513615,
+      0.007601729828410678,
+      0.16487378967091912,
+      0.05176054403988321,
+      0.021251411093486095,
+      0.02379615072152084,
+      0.06915766764350655
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.795471230934187,
+     "p_value": 0.6
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -2.147883046739363,
+     "interval_percent": [
+      -9.006547119058261,
+      0.48707125244973337
+     ]
+    }
+   }
+  },
+  {
+   "index": 33,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.4761670065790433,
+     "interval_percent": [
+      -5.892960182214635,
+      8.010666508858844
+     ],
+     "wall_log_ratios": [
+      -0.02347202369361236,
+      -0.010714690085765614,
+      0.12458948901663967,
+      0.0024933387172193316,
+      -0.09210677205382065,
+      -0.08349755597433185,
+      0.057258588321011515,
+      0.038595769359342974,
+      0.03238096960100923,
+      0.0268142154930282
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.497499540692762,
+     "t_score": -1.5577980336010413
+    },
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 6.880673197777565,
+     "p_value": 0.00179
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -1.089203068187894,
+     "interval_percent": [
+      -5.185863999829543,
+      3.969286042177922
+     ]
+    }
+   }
+  },
+  {
+   "index": 34,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.454141781710755,
+     "p_value": 0.00817
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -16.768872280107527,
+     "interval_percent": [
+      -28.12902279382119,
+      -8.504212600898441
+     ],
+     "wall_log_ratios": [
+      0.18533435366242607,
+      0.10055190071877593,
+      0.3223245690596941,
+      0.08161881205345262,
+      0.1810795535003032,
+      0.18285590065072352,
+      0.128973135372255,
+      0.08476797101021466,
+      0.03241037830828631,
+      0.24786756082688252
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -18.539849404025468,
+     "t_score": -3.4467986082691415
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -15.366418767674595,
+     "interval_percent": [
+      -24.031047425327046,
+      -9.53624974525984
+     ]
+    }
+   }
+  },
+  {
+   "index": 35,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.7725771523601321,
+     "interval_percent": [
+      -10.627223522972805,
+      8.608965452458172
+     ],
+     "wall_log_ratios": [
+      0.04213145059221727,
+      0.08701249913797127,
+      -0.09002280262863084,
+      -0.050765344004000935,
+      0.03525380419722074,
+      -0.09541761651117771,
+      0.11965028340451761,
+      0.10099601678069914,
+      -0.07330081480561187,
+      -0.05878740600010945
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.633071897475592,
+     "t_score": -0.7746087780849714
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -6.330229458416725,
+     "p_value": 0.0153
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.2793093572474037,
+     "interval_percent": [
+      -7.418661039232077,
+      7.04842062079657
+     ]
+    }
+   }
+  },
+  {
+   "index": 36,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.7107452313004146,
+     "p_value": 0.546
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 2.2417809128611466,
+     "t_score": 0.5720770099712275
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.5808932746881554,
+     "interval_percent": [
+      -6.020172283280845,
+      7.924701537171086
+     ],
+     "wall_log_ratios": [
+      0.053566316267247505,
+      0.007238952622141191,
+      -0.0825634821435746,
+      -0.057875828224464146,
+      0.024131593680075957,
+      -0.005522231466032369,
+      0.05845919457761341,
+      0.07069628124280523,
+      0.049601178308893344,
+      -0.0958565454057031
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.08587290749222376,
+     "interval_percent": [
+      -5.293736324847131,
+      4.308705363710585
+     ]
+    }
+   }
+  },
+  {
+   "index": 37,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 2.118994115873285,
+     "interval_percent": [
+      -3.9817005086326462,
+      6.853905692552398
+     ],
+     "wall_log_ratios": [
+      -0.07100101888612684,
+      -0.0352876000342667,
+      0.03904474102333118,
+      0.02117489687640794,
+      -0.04743704769328373,
+      -0.11190951525670376,
+      -0.043596888254219715,
+      0.048393939231561454,
+      0.0351362615442076,
+      -0.00754774148365339
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -1.5725067718721952,
+     "t_score": -0.7159426753374798
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.6455945935337946,
+     "p_value": 0.51
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 1.3045238956814087,
+     "interval_percent": [
+      -2.8555693856639364,
+      5.568827819636946
+     ]
+    }
+   }
+  },
+  {
+   "index": 38,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -12.243568008236206,
+     "t_score": -4.703147964694859
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -8.137702060647278,
+     "p_value": 0.00911
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -6.037750581452195,
+     "interval_percent": [
+      -14.03730873905693,
+      -2.0780292107709375
+     ],
+     "wall_log_ratios": [
+      0.05833432349047379,
+      0.1313554785062267,
+      0.022968367486412695,
+      0.020567327101201353,
+      -0.008717429093614046,
+      0.057608903108461555,
+      0.08440491214444598,
+      0.058915641075360556,
+      0.22708202805537772,
+      0.09271932933031034
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -6.323805929608506,
+     "interval_percent": [
+      -13.317700624167372,
+      -2.541674043089337
+     ]
+    }
+   }
+  },
+  {
+   "index": 39,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -10.856245234127915,
+     "t_score": -4.5099765896024016
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -9.666744990783238,
+     "interval_percent": [
+      -16.446224376231267,
+      -3.1983254539094563
+     ],
+     "wall_log_ratios": [
+      0.08689862429439346,
+      -0.2877742060286272,
+      0.1522593871135938,
+      0.08314057100663348,
+      0.09632428424270792,
+      0.17139043308693483,
+      0.03148244070591684,
+      0.12716104066428627,
+      0.08917858017738801,
+      0.09537340044378513
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -6.781277254895968,
+     "p_value": 0.0194
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -9.622330576654313,
+     "interval_percent": [
+      -13.785456491267546,
+      6.55128561747631
+     ]
+    }
+   }
+  },
+  {
+   "index": 40,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -7.029996731149679,
+     "p_value": 0.123
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -7.16265912660452,
+     "t_score": -1.4840410707176352
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -6.466042380723946,
+     "interval_percent": [
+      -14.182968535416741,
+      2.8796032358452184
+     ],
+     "wall_log_ratios": [
+      0.04461336791345226,
+      -0.029218773387113966,
+      0.1326319629437857,
+      0.12089833942505655,
+      0.28793520558171204,
+      0.036909839130527713,
+      0.0806984269513792,
+      -0.0029723518907830934,
+      -0.07066958754509127,
+      0.11686674616756347
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -6.466042380723946,
+     "interval_percent": [
+      -14.182968535416741,
+      -0.3852936420395192
+     ]
+    }
+   }
+  },
+  {
+   "index": 41,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 9.115669653917191,
+     "p_value": 0.00309
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.464898126002434,
+     "interval_percent": [
+      -4.893542334013334,
+      0.7986679072737757
+     ],
+     "wall_log_ratios": [
+      0.001386380613437988,
+      -0.008018743433328795,
+      0.027699062205390125,
+      -0.007102378608385267,
+      -0.004129274997900099,
+      0.02802723482262801,
+      -0.015729226470434676,
+      0.19834311426737675,
+      0.04777576730965622,
+      0.031439425293535855
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 7.092352036032368,
+     "t_score": 1.493123483548918
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -1.464898126002434,
+     "interval_percent": [
+      -9.983721821966096,
+      0.6055599713659099
+     ]
+    }
+   }
+  },
+  {
+   "index": 42,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -6.40269041741397,
+     "interval_percent": [
+      -10.82493458860827,
+      -2.680005221550208
+     ],
+     "wall_log_ratios": [
+      0.051995626208004866,
+      -0.03229434545375926,
+      0.06305659847274078,
+      0.02644722086749803,
+      0.06106475448270149,
+      0.25864008610202055,
+      0.09048613869788066,
+      0.08010844405590176,
+      0.033429752879325626,
+      0.10278160442050356
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -1.4865034085315143,
+     "t_score": -0.44717352226468593
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -8.949700917737037,
+     "p_value": 0.000554
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -6.508711982971271,
+     "interval_percent": [
+      -15.320342120656981,
+      -2.952331754993631
+     ]
+    }
+   }
+  },
+  {
+   "index": 43,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -9.387821748458002,
+     "t_score": -5.8651616949420475
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -13.343135957341357,
+     "interval_percent": [
+      -30.96197558620557,
+      -1.3056044192403249
+     ],
+     "wall_log_ratios": [
+      0.2697368323779681,
+      0.13477183311441737,
+      0.08667297540021028,
+      0.08676345417180285,
+      -0.1350314447183543,
+      0.34674981266309274,
+      0.15376938088877545,
+      0.23031533198881543,
+      0.012971548703998309,
+      0.11572743279535323
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.698358574081698,
+     "p_value": 0.00637
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -13.343135957341357,
+     "interval_percent": [
+      -25.899694935429206,
+      -4.879506033970249
+     ]
+    }
+   }
+  },
+  {
+   "index": 44,
+   "condition": "large",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -8.146331585026555,
+     "interval_percent": [
+      -11.671447960899206,
+      -5.054266284985021
+     ],
+     "wall_log_ratios": [
+      0.03175880567710925,
+      0.09837592847455515,
+      0.1103908738125112,
+      0.0830118226391673,
+      0.09713226605650382,
+      0.06842481404184922,
+      0.07361826964296823,
+      0.1418938869044486,
+      0.0555448204508326,
+      0.049306852424824736
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -5.735692171192031,
+     "t_score": -1.3592036083266408
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -4.8267140854377555,
+     "p_value": 0.111
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.31233554177544,
+     "interval_percent": [
+      -11.002595856294239,
+      -5.90638040656617
+     ]
+    }
+   }
+  },
+  {
+   "index": 45,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -11.001872901152932,
+     "t_score": -2.3550167701936924
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 0.18151155473040692,
+     "p_value": 0.958
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.4807239113519888,
+     "interval_percent": [
+      -9.690820833685931,
+      13.82045735895745
+     ],
+     "wall_log_ratios": [
+      0.011742500096203826,
+      0.27122626755217716,
+      0.092495502620626,
+      0.029593454258299318,
+      -0.06866674054339703,
+      0.017654864413227937,
+      -0.07087806813174663,
+      0.075627952985414,
+      -0.2874727661199906,
+      -0.14873736083417827
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.2377764836510199,
+     "interval_percent": [
+      -9.690820833685931,
+      10.39935922113645
+     ]
+    }
+   }
+  },
+  {
+   "index": 46,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 9.147348581483527,
+     "p_value": 0.0509
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -9.254271112302238,
+     "t_score": -1.8222020886582448
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.5112148297248487,
+     "interval_percent": [
+      -5.208237314858266,
+      3.2319152593917044
+     ],
+     "wall_log_ratios": [
+      0.06490731261680997,
+      -0.006769050047880909,
+      -0.00916967442941587,
+      0.012003256379225705,
+      0.05077141272215462,
+      0.0015273951878042038,
+      -0.05161213640577093,
+      -0.032852949162463924,
+      0.008670856073836924,
+      0.009533700511544535
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.2620530769641194,
+     "interval_percent": [
+      -3.0611748602796807,
+      2.079211209299947
+     ]
+    }
+   }
+  },
+  {
+   "index": 47,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -5.886663572355544,
+     "p_value": 0.0846
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.209570575814192,
+     "interval_percent": [
+      -11.163285232731578,
+      8.992916837539067
+     ],
+     "wall_log_ratios": [
+      -0.012135863841113802,
+      0.013036610390335558,
+      0.09012093508248338,
+      -0.007035006649019302,
+      0.08467479687536662,
+      0.06943096410927636,
+      -0.16853163391772183,
+      0.13821782817724065,
+      -0.0942328455502594,
+      0.10582997254028233
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.15440586304509285,
+     "t_score": -0.0539433130031326
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -3.693522817164996,
+     "interval_percent": [
+      -9.430661576409438,
+      4.8342744645919815
+     ]
+    }
+   }
+  },
+  {
+   "index": 48,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.6613286470082858,
+     "interval_percent": [
+      -3.118848544256303,
+      3.8504184466670477
+     ],
+     "wall_log_ratios": [
+      0.02515279309264541,
+      0.030712006407654178,
+      -0.014667118072584698,
+      0.0010743740812377814,
+      -0.0090749772389485,
+      -0.023639233748873886,
+      0.10421456913674891,
+      -0.004195525044489174,
+      -0.03926506598219077,
+      -0.05938546547917576
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -0.8174689301521543,
+     "p_value": 0.825
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.5542247124905364,
+     "t_score": -0.26540471873496607
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.42673984551997446,
+     "interval_percent": [
+      -3.3007810996821485,
+      2.8734623435509365
+     ]
+    }
+   }
+  },
+  {
+   "index": 49,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -1.6340487918598212,
+     "t_score": -1.2115993800313787
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.0689710521198723,
+     "p_value": 0.406
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.24991268464853444,
+     "interval_percent": [
+      -6.370147086081368,
+      6.021560201654674
+     ],
+     "wall_log_ratios": [
+      0.016065066447342687,
+      0.06175477905238986,
+      -0.023273707593875294,
+      -0.06429304186971405,
+      0.10534782312173246,
+      -0.028121388560654013,
+      0.021294092312717942,
+      -0.062104793873387666,
+      -0.0023468879355086803,
+      -0.0026576218177559925
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.23441361471516764,
+     "interval_percent": [
+      -4.189071497024033,
+      3.2770969270133232
+     ]
+    }
+   }
+  },
+  {
+   "index": 50,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -8.605679783606979,
+     "t_score": -3.8556637048566778
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -5.947829810576688,
+     "p_value": 0.0195
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -11.09635320237432,
+     "interval_percent": [
+      -14.081091787307297,
+      -5.374298877554384
+     ],
+     "wall_log_ratios": [
+      0.17196976933445507,
+      0.13173934099769571,
+      0.06311979074639569,
+      0.1191846717962542,
+      -0.019617567335510677,
+      0.13045070553610608,
+      0.10289170622693587,
+      0.08577458242697684,
+      0.05234857671800296,
+      0.10756366508842692
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -10.23337969092417,
+     "interval_percent": [
+      -13.934177526726565,
+      -5.698082853215691
+     ]
+    }
+   }
+  },
+  {
+   "index": 51,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 5.708467886536317,
+     "p_value": 0.0385
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.5984980138979079,
+     "interval_percent": [
+      -1.1563191060978362,
+      26.869406196172285
+     ],
+     "wall_log_ratios": [
+      -0.00921549560088512,
+      -0.0027904282302346644,
+      0.05592623730617658,
+      0.011496848300111757,
+      -0.07283435978182821,
+      -0.031402046209913236,
+      0.0041656612820320195,
+      -0.002085317034707498,
+      -0.31292338689917476,
+      -0.32131319144876475
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 3.0950964974186146,
+     "t_score": 1.7574659413587785
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 2.010393680406952,
+     "interval_percent": [
+      -0.7861999270420972,
+      14.960285554069541
+     ]
+    }
+   }
+  },
+  {
+   "index": 52,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -3.710220767612138,
+     "interval_percent": [
+      -6.130862961668204,
+      -1.5008241051468696
+     ],
+     "wall_log_ratios": [
+      0.021589536789694788,
+      -0.04243079332053503,
+      0.024002786645437046,
+      0.03980119868114525,
+      0.036987790247114107,
+      0.014896731723320357,
+      0.03587318037806356,
+      0.04449066213695681,
+      0.05950270292819866,
+      0.07166990627560152
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -6.588401275375455,
+     "t_score": -2.7397099291869735
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.740494690465072,
+     "p_value": 0.00688
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -3.483989547704014,
+     "interval_percent": [
+      -5.090526598403855,
+      -0.8572489946158557
+     ]
+    }
+   }
+  },
+  {
+   "index": 53,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -5.556623479873379,
+     "p_value": 0.0149
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -6.553238284463281,
+     "interval_percent": [
+      -18.09556773586596,
+      -1.30744787023509
+     ],
+     "wall_log_ratios": [
+      0.09149338556908601,
+      0.03545574293685183,
+      0.03449141530726027,
+      0.16632400675538597,
+      0.012989745468461265,
+      0.013855514192781889,
+      0.11486564021017973,
+      -0.07479338461139057,
+      0.1457782368848908,
+      0.17416140507036387
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.9921474860041357,
+     "t_score": -0.3526150085124506
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -7.805737170209492,
+     "interval_percent": [
+      -14.205285764932963,
+      -1.3951946688779193
+     ]
+    }
+   }
+  },
+  {
+   "index": 54,
+   "condition": "large",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -8.257599761221869,
+     "interval_percent": [
+      -15.336622267838273,
+      -1.678904882808352
+     ],
+     "wall_log_ratios": [
+      0.059676047765496495,
+      0.14268481676809197,
+      0.01664967060308931,
+      -0.010580289229595297,
+      0.07587376662984155,
+      0.10585498732656118,
+      0.07579848764540789,
+      0.08599839824162303,
+      0.08281300152335501,
+      0.1864188050597146
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -9.28060121334482,
+     "p_value": 0.00349
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -21.75384563585938,
+     "t_score": -5.894141568776087
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.42607766421899,
+     "interval_percent": [
+      -13.232144563611904,
+      -3.8900413575725157
+     ]
+    }
+   }
+  },
+  {
+   "index": 55,
+   "condition": "large",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -9.634825765447118,
+     "interval_percent": [
+      -11.816419625575382,
+      -4.862516506355852
+     ],
+     "wall_log_ratios": [
+      -0.05393613729402066,
+      0.18656695786446462,
+      0.09110394553576388,
+      0.09755447662300823,
+      0.047479939593829804,
+      0.07672940195077331,
+      0.0928658372388284,
+      0.05905845698418057,
+      0.11168823000974606,
+      0.0962314278134524
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -5.410317152966004,
+     "p_value": 0.00409
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.8131702401009577,
+     "t_score": 0.1508535497890238
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.91236080203408,
+     "interval_percent": [
+      -12.414578917161979,
+      -2.929700145531311
+     ]
+    }
+   }
+  },
+  {
+   "index": 56,
+   "condition": "small",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.8308960271704469,
+     "t_score": 0.5156379275808364
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -5.627700844465333,
+     "interval_percent": [
+      -15.205726527587649,
+      -2.728205339839418
+     ],
+     "wall_log_ratios": [
+      0.04277388289857714,
+      0.034284585871369684,
+      0.0667270560763269,
+      0.07399733718803535,
+      0.08502042985420254,
+      0.037926560137570085,
+      0.15247694677487847,
+      0.1415492704790912,
+      0.026916531408125006,
+      0.011844547159420184
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -12.026563502693111,
+     "p_value": 0.000693
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -6.14676307958022,
+     "interval_percent": [
+      -10.975377154250099,
+      -3.48790767889513
+     ]
+    }
+   }
+  },
+  {
+   "index": 57,
+   "condition": "large",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -6.32897781784576,
+     "interval_percent": [
+      -18.24716913586737,
+      1.4579438103864084
+     ],
+     "wall_log_ratios": [
+      0.05374086416517218,
+      0.039512304926222534,
+      0.1676069014429943,
+      0.08549919248190085,
+      0.1860648278497317,
+      -0.014686762542244906,
+      -0.008948030147768479,
+      -0.023555882653968765,
+      0.06899446849287244,
+      0.07258007919430176
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -13.643492661152168,
+     "t_score": -6.54816027181192
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -6.651109620674434,
+     "p_value": 0.00112
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -6.450057839906864,
+     "interval_percent": [
+      -12.738731607965104,
+      -1.520695753213297
+     ]
+    }
+   }
+  },
+  {
+   "index": 58,
+   "condition": "large",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -9.398528997492717,
+     "interval_percent": [
+      -12.135985299664354,
+      -4.108328620963375
+     ],
+     "wall_log_ratios": [
+      -0.011642274025274528,
+      0.0719539678496336,
+      0.18154734528960215,
+      0.05959563514367538,
+      0.09693895914959093,
+      0.11454210327884513,
+      0.08870788213158796,
+      0.09496097155344797,
+      0.0909466335024153,
+      0.040261792397591346
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -14.155687494634606,
+     "t_score": -4.764040539373004
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -6.700944509595819,
+     "p_value": 0.00721
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.811458882551616,
+     "interval_percent": [
+      -12.135985299664354,
+      -4.357085086589962
+     ]
+    }
+   }
+  },
+  {
+   "index": 59,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.0824174636546955,
+     "t_score": -1.2430289745569452
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.3860131293759625,
+     "p_value": 0.339
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.0823704621139463,
+     "interval_percent": [
+      -9.152016528599516,
+      7.812074057459261
+     ],
+     "wall_log_ratios": [
+      0.006051823958760676,
+      -0.08134101907096415,
+      0.0875713716754953,
+      -0.033979195019139395,
+      -0.026684639710514456,
+      -0.11351487582109625,
+      -0.01220840378278904,
+      0.10863643379058521,
+      0.003813275505127065,
+      -0.00955701031350125
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 1.0823704621139463,
+     "interval_percent": [
+      -4.6752300416945225,
+      5.337362607678731
+     ]
+    }
+   }
+  },
+  {
+   "index": 60,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -8.163971779369916,
+     "t_score": -5.56522808642256
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -8.523309666266577,
+     "interval_percent": [
+      -11.573735322571377,
+      -4.176713687917921
+     ],
+     "wall_log_ratios": [
+      0.0808707306256017,
+      0.08927900110037837,
+      0.10951548968882777,
+      0.0827188684790904,
+      0.040918441273129574,
+      0.07790812340807975,
+      0.08295404999848417,
+      0.021125625939240448,
+      0.11953537767092608,
+      0.07682091001707408
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -9.497936114920979,
+     "p_value": 6.04e-06
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.375415899686601,
+     "interval_percent": [
+      -10.3759136442644,
+      -5.675438875003436
+     ]
+    }
+   }
+  },
+  {
+   "index": 61,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -7.527093092617165,
+     "p_value": 4.84e-05
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -11.562545064085983,
+     "interval_percent": [
+      -15.03830666382906,
+      -3.3362034724830014
+     ],
+     "wall_log_ratios": [
+      0.10631266714171358,
+      0.14009498833379652,
+      0.03281759797741578,
+      0.053102817092747584,
+      0.12033486222522388,
+      0.15217449353601348,
+      0.10243751744086187,
+      0.0067631265643657915,
+      0.11251771270142623,
+      0.13057740896988257
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -14.099006779317325,
+     "t_score": -5.529813902155027
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -10.809093395541858,
+     "interval_percent": [
+      -13.907317263798546,
+      -6.145479960861344
+     ]
+    }
+   }
+  },
+  {
+   "index": 62,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -4.714177012116205,
+     "t_score": -1.1276602191367453
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.7993825410727906,
+     "interval_percent": [
+      -5.868199547810882,
+      7.810067822263811
+     ],
+     "wall_log_ratios": [
+      0.025259006321789186,
+      -0.0019513551736926604,
+      -0.08131925685704125,
+      -0.014100539490884974,
+      -0.015743903296498853,
+      0.05541541152529519,
+      0.06192343241045776,
+      -0.10169078821533122,
+      0.057024733967850974,
+      -0.017560068641279937
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.3995802696346926,
+     "p_value": 0.594
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.7993825410727906,
+     "interval_percent": [
+      -4.116180405503944,
+      4.737274521103774
+     ]
+    }
+   }
+  },
+  {
+   "index": 63,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 0.11511426711122708,
+     "p_value": 0.953
+    },
+    "pyperf": {
+     "claim": "faster",
+     "estimate_percent": 7.406585306569968,
+     "t_score": 2.6423302524248027
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.9051514175511652,
+     "interval_percent": [
+      -8.45120057119695,
+      3.230401461227106
+     ],
+     "wall_log_ratios": [
+      -0.019724612496537307,
+      -0.02415499920505306,
+      -0.018746052897892825,
+      -0.03283730571629903,
+      0.004787414487470024,
+      0.08113012149734777,
+      0.09122688508936175,
+      -0.04821436983285156,
+      0.008020888115806297,
+      -0.027843512559237883
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.96370554268147,
+     "interval_percent": [
+      -3.6397892576634616,
+      2.8093966414373894
+     ]
+    }
+   }
+  },
+  {
+   "index": 64,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.176535861865482,
+     "interval_percent": [
+      -5.8052353355176,
+      3.047534922603423
+     ],
+     "wall_log_ratios": [
+      -0.030949378347308435,
+      0.054723927877865744,
+      0.0400719572938386,
+      0.09945093200705603,
+      0.047903111509664066,
+      0.041761511318578456,
+      -0.04505810885054747,
+      0.037075496476865304,
+      0.05642981553432101,
+      0.036132498409046414
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -0.8320568222769609,
+     "p_value": 0.65
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -8.513830548577129,
+     "t_score": -1.627840129599646
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -4.176535861865482,
+     "interval_percent": [
+      -5.8052353355176,
+      -0.2594921025344865
+     ]
+    }
+   }
+  },
+  {
+   "index": 65,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -7.515885778302134,
+     "t_score": -4.657613071358444
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -8.205320241108494,
+     "interval_percent": [
+      -19.070102087668104,
+      -1.7866133916317528
+     ],
+     "wall_log_ratios": [
+      0.06830499978149514,
+      0.07373193627561646,
+      0.08398876302607772,
+      0.09268481760600904,
+      0.18181296531521784,
+      0.037245047527209287,
+      0.10113229270830354,
+      0.017708410381681777,
+      0.17454222684985032,
+      0.0019460936920952796
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -8.176780310036325,
+     "p_value": 6.08e-06
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.676824239734549,
+     "interval_percent": [
+      -13.79922152347195,
+      -4.390389263412242
+     ]
+    }
+   }
+  },
+  {
+   "index": 66,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -1.8973759241888155,
+     "interval_percent": [
+      -6.759325794019211,
+      0.4105761212118475
+     ],
+     "wall_log_ratios": [
+      -0.020817627395197668,
+      0.016957320239930324,
+      0.003004656203601474,
+      0.09522201103822726,
+      0.06540682337298234,
+      0.03910934822550723,
+      -0.0018461072364898033,
+      0.02063468461811131,
+      0.052267660680233294,
+      -0.004114212991608812
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.0545517759855136,
+     "p_value": 0.313
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.7329358802344199,
+     "t_score": -0.410832211968797
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -2.436890839634631,
+     "interval_percent": [
+      -5.365772751761266,
+      0.05546245329246524
+     ]
+    }
+   }
+  },
+  {
+   "index": 67,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -3.245766151394669,
+     "interval_percent": [
+      -5.582655340709408,
+      4.231492454766306
+     ],
+     "wall_log_ratios": [
+      0.1408323354650832,
+      0.04185977330259366,
+      0.0543239231262556,
+      -0.09405963633245713,
+      0.03176894928476476,
+      0.028991156126203264,
+      -0.04323628631585026,
+      0.02152948109961918,
+      0.032115129144554874,
+      0.039256885255192504
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 1.0729641378636412,
+     "t_score": 0.7871216698835355
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -4.791739737926348,
+     "p_value": 0.00679
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -3.2278968955083087,
+     "interval_percent": [
+      -5.582655340709408,
+      2.5762272307963463
+     ]
+    }
+   }
+  },
+  {
+   "index": 68,
+   "condition": "large",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -6.308265836196814,
+     "p_value": 0.00191
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -8.939384520470405,
+     "interval_percent": [
+      -13.97483430382307,
+      -7.703665046888575
+     ],
+     "wall_log_ratios": [
+      0.13080748631630626,
+      0.08840277410071037,
+      0.0742134277427654,
+      0.12059193234752148,
+      0.03162913261504035,
+      0.07668770307137118,
+      0.2077012323821052,
+      0.07789802720094638,
+      0.10767616355080975,
+      0.08284009838000096
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -8.428168813657022,
+     "t_score": -5.0485871271652565
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -9.99427477671575,
+     "interval_percent": [
+      -15.13755178151024,
+      -7.836991762247347
+     ]
+    }
+   }
+  },
+  {
+   "index": 69,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.656987696552604,
+     "t_score": -1.0016103113909083
+    },
+    "paired": {
+     "claim": "faster",
+     "estimate_percent": 1.0014220267450136,
+     "interval_percent": [
+      0.05064825546441387,
+      7.2564298495688355
+     ],
+     "wall_log_ratios": [
+      -0.01145543421675622,
+      -0.10456579936899413,
+      -0.06320682011391703,
+      -0.008596172363457553,
+      -0.005143790205249439,
+      -0.07533181142725591,
+      -0.000506610860258084,
+      0.01200734190464469,
+      -0.008673965509600947,
+      -0.06138334918732353
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.3111065808247835,
+     "p_value": 0.425
+    },
+    "paired_hl": {
+     "claim": "faster",
+     "estimate_percent": 3.359792548294138,
+     "interval_percent": [
+      0.4541049724997026,
+      6.039441730608031
+     ]
+    }
+   }
+  },
+  {
+   "index": 70,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 4.441508468279021,
+     "p_value": 0.0176
+    },
+    "pyperf": {
+     "claim": "faster",
+     "estimate_percent": 5.189443475920552,
+     "t_score": 2.418533878740514
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.8614369798337407,
+     "interval_percent": [
+      -9.522924259166743,
+      4.639311309652427
+     ],
+     "wall_log_ratios": [
+      -0.02766852793772005,
+      -0.047503760692646516,
+      0.03785871688549115,
+      -0.010475293350479224,
+      0.09322313866528979,
+      0.007255634464958083,
+      -0.04598432629160846,
+      -0.08913036200028475,
+      -0.006828082552164231,
+      0.09096369532197401
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.40545626777221955,
+     "interval_percent": [
+      -4.296519605271976,
+      4.494306864275743
+     ]
+    }
+   }
+  },
+  {
+   "index": 71,
+   "condition": "large",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -12.259249727338473,
+     "interval_percent": [
+      -14.559039203683689,
+      -9.65264786123894
+     ],
+     "wall_log_ratios": [
+      -0.03764461308386355,
+      0.1254379742707437,
+      0.092147436885553,
+      0.11263158430183783,
+      0.12735726499487462,
+      0.10950829289809397,
+      0.1359201303497211,
+      0.1098289196569004,
+      0.20873416504781328,
+      0.11864989600915064
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -15.32616257474051,
+     "p_value": 7.04e-08
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -7.49679367639664,
+     "t_score": -4.2576648247848325
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -12.46514141855628,
+     "interval_percent": [
+      -16.234649327757754,
+      -5.036503762552513
+     ]
+    }
+   }
+  },
+  {
+   "index": 72,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.01520579313459,
+     "p_value": 0.0545
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -2.297781076602168,
+     "interval_percent": [
+      -5.311467348560006,
+      0.7823440076499155
+     ],
+     "wall_log_ratios": [
+      0.03499211976106412,
+      0.018348127296948784,
+      0.05175212891820581,
+      0.02189950161186902,
+      0.11108228865315743,
+      -0.0030373318791598364,
+      0.02353609114504152,
+      0.029477694200954353,
+      -0.007854203740648885,
+      -0.009310826083563687
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.010872641608261624,
+     "t_score": 0.006391564338850982
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -2.297781076602168,
+     "interval_percent": [
+      -5.311467348560006,
+      -0.6314188735815351
+     ]
+    }
+   }
+  },
+  {
+   "index": 73,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -3.748047453179537,
+     "p_value": 0.195
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.8109470856524803,
+     "interval_percent": [
+      -2.8577876977657235,
+      4.614968027110688
+     ],
+     "wall_log_ratios": [
+      0.028177146230877866,
+      -0.03626844683687869,
+      0.0022731047399778635,
+      0.01855800787493682,
+      -0.01855816768536415,
+      -0.023511405949537847,
+      -0.07423655748661094,
+      0.06045749933276722,
+      0.01593534300887462,
+      -0.04724851740237235
+     ]
+    },
+    "pyperf": {
+     "claim": "faster",
+     "estimate_percent": 3.517565600968231,
+     "t_score": 2.1658068045731573
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.8109470856524803,
+     "interval_percent": [
+      -2.117065056036793,
+      3.5342078879210037
+     ]
+    }
+   }
+  },
+  {
+   "index": 74,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -9.07269697469777,
+     "t_score": -5.094691637487462
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -7.989620413047893,
+     "interval_percent": [
+      -11.73964583760647,
+      -6.8784911418926065
+     ],
+     "wall_log_ratios": [
+      0.11100138851584143,
+      0.09039982943605196,
+      0.1319963336639419,
+      0.050662684685371294,
+      0.10009633183745362,
+      0.06980550859459139,
+      0.06652240639045752,
+      0.06838638548200764,
+      0.07891424863123875,
+      0.07481560983062821
+     ]
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -12.342605268353024,
+     "p_value": 4.43e-05
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -8.611566311889685,
+     "interval_percent": [
+      -10.616703855280974,
+      -7.054081727843586
+     ]
+    }
+   }
+  },
+  {
+   "index": 75,
+   "condition": "null",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "faster",
+     "estimate_percent": 4.847249273355603,
+     "t_score": 2.5901352779780313
+    },
+    "hyperfine": {
+     "claim": "faster",
+     "estimate_percent": 5.5298753568314485,
+     "p_value": 0.00094
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 2.1610376408881526,
+     "interval_percent": [
+      -2.86172318419462,
+      4.347678010997125
+     ],
+     "wall_log_ratios": [
+      -0.01954328194352507,
+      -0.04445021450518385,
+      -0.022577084463979963,
+      -0.031414622873225405,
+      -0.01611062292313119,
+      -0.021117515841665203,
+      -0.0386030369760262,
+      -0.0917760013836799,
+      0.028215406932670366,
+      0.08800551435588752
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 2.232412933185701,
+     "interval_percent": [
+      -2.5008841790183256,
+      4.347678010997125
+     ]
+    }
+   }
+  },
+  {
+   "index": 76,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -5.209748108976053,
+     "interval_percent": [
+      -6.744493611860158,
+      -2.162326063447617
+     ],
+     "wall_log_ratios": [
+      0.06332460132776462,
+      0.06526788269993783,
+      0.052765218987789735,
+      0.04880632632311771,
+      0.045208106683853,
+      0.02563658032534907,
+      0.021392794304782442,
+      0.06189704505441991,
+      0.009457599465252316,
+      0.1039553498072393
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -5.3359932689529765,
+     "t_score": -2.3510675437960087
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -6.239009897512204,
+     "p_value": 0.0141
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -5.020634387219269,
+     "interval_percent": [
+      -6.694130887493888,
+      -3.1600427290323196
+     ]
+    }
+   }
+  },
+  {
+   "index": 77,
+   "condition": "small",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -3.981343497089296,
+     "interval_percent": [
+      -9.395505349359357,
+      4.420882748502908
+     ],
+     "wall_log_ratios": [
+      -0.026135578135941726,
+      -0.04521582858383496,
+      0.09191091659043253,
+      0.05027078483121517,
+      0.08148991981077337,
+      -0.047959911940312974,
+      0.017385336371420233,
+      0.044530229536558434,
+      0.03355238568345098,
+      0.08979961859783754
+     ]
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -5.6400522749576965,
+     "t_score": -2.9051383225074834
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -4.734552598495245,
+     "p_value": 0.0404
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -3.1441958534730308,
+     "interval_percent": [
+      -7.060142827380078,
+      0.7177878220369749
+     ]
+    }
+   }
+  },
+  {
+   "index": 78,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "paired",
+    "hyperfine"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -8.27318017101204,
+     "t_score": -4.493147958461882
+    },
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -10.186197797039021,
+     "interval_percent": [
+      -18.10557518373632,
+      -3.704445969350889
+     ],
+     "wall_log_ratios": [
+      0.104087325996522,
+      0.10783424221489442,
+      0.08360183056596623,
+      0.08346802236155992,
+      0.17939171342599777,
+      0.03637480170685749,
+      0.10079073262417292,
+      0.09321217944753771,
+      -0.032184596113149916,
+      0.16640874341459647
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.8521458072200625,
+     "p_value": 0.278
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -10.037511167628764,
+     "interval_percent": [
+      -14.482070440518058,
+      -3.854928704698146
+     ]
+    }
+   }
+  },
+  {
+   "index": 79,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.8008024105104492,
+     "p_value": 0.121
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 0.8747661038057686,
+     "interval_percent": [
+      -4.099470053582532,
+      4.96605317251495
+     ],
+     "wall_log_ratios": [
+      -0.007125055467256449,
+      0.022997293270795537,
+      -0.05093602319034748,
+      -0.01044723738743624,
+      0.034632483721086585,
+      -0.035975215894103484,
+      -0.11077391329888367,
+      -0.04630143187591793,
+      0.040176698876190305,
+      0.07714578949893516
+     ]
+    },
+    "pyperf": {
+     "claim": "faster",
+     "estimate_percent": 5.425366020033118,
+     "t_score": 3.3234430663001966
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 0.7099732437906625,
+     "interval_percent": [
+      -3.391159674776967,
+      4.524587451577022
+     ]
+    }
+   }
+  },
+  {
+   "index": 80,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "paired",
+    "pyperf"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.3022220388377868,
+     "p_value": 0.312
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.5461543802905764,
+     "interval_percent": [
+      -9.572476941914054,
+      9.137023023649938
+     ],
+     "wall_log_ratios": [
+      -0.12298359695120487,
+      0.09141603419646048,
+      -0.08084477012363862,
+      0.022780161863043838,
+      -0.014734871555831704,
+      -0.0958175617609321,
+      -0.016429768470432395,
+      0.06991534378384226,
+      0.11173371992837698,
+      -0.046774024082913854
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 2.6090040567360417,
+     "t_score": 1.3920398475815905
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 1.1925254849953437,
+     "interval_percent": [
+      -4.969476739149448,
+      6.733265275315947
+     ]
+    }
+   }
+  },
+  {
+   "index": 81,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": "slower",
+     "estimate_percent": -4.37074835056348,
+     "interval_percent": [
+      -7.129677649052191,
+      -1.7546556722630724
+     ],
+     "wall_log_ratios": [
+      0.06886985531192583,
+      0.06099117974159765,
+      0.03229432469595109,
+      0.06648967554454754,
+      0.05315065833755542,
+      0.01242041937875862,
+      0.08440253290567758,
+      0.017394393280596963,
+      0.02754996983337653,
+      0.03240786563724965
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.196871154994784,
+     "p_value": 0.16
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -5.598305488812061,
+     "t_score": -2.9970449307918288
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -4.774763669329207,
+     "interval_percent": [
+      -6.708487811180297,
+      -2.5213752074947804
+     ]
+    }
+   }
+  },
+  {
+   "index": 82,
+   "condition": "small",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -5.990714373532935,
+     "interval_percent": [
+      -11.233962767709048,
+      1.3350212420813024
+     ],
+     "wall_log_ratios": [
+      0.09546808837520278,
+      0.061526848338905496,
+      0.1729856090778481,
+      0.027935053762125406,
+      0.09483939427158537,
+      0.03801067970559208,
+      -0.013440127661726657,
+      0.05483575973541564,
+      -0.015253363478609719,
+      0.1064655697699451
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -1.4785924627113367,
+     "p_value": 0.407
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -3.087765092259076,
+     "t_score": -2.50567030387929
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -6.345904825445436,
+     "interval_percent": [
+      -10.623994614984355,
+      -2.0913501332527895
+     ]
+    }
+   }
+  },
+  {
+   "index": 83,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.5202239160807087,
+     "interval_percent": [
+      -2.3158154030979095,
+      5.861571750084038
+     ],
+     "wall_log_ratios": [
+      -0.013833294814349938,
+      0.006418284132373508,
+      -0.07902506281987576,
+      -0.016950394022170388,
+      -0.060403846033844445,
+      0.017417494859569706,
+      0.022894073291160093,
+      0.13734102319326755,
+      0.003959224392073531,
+      0.009824207356305474
+     ]
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -2.8461532426288016,
+     "t_score": -1.4973199111737001
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 0.7807599037319313,
+     "p_value": 0.59
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.17937067935434037,
+     "interval_percent": [
+      -3.9218084529267783,
+      3.565232371175886
+     ]
+    }
+   }
+  },
+  {
+   "index": 84,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 1.1506491993993118,
+     "p_value": 0.567
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": 0.8792029845166915,
+     "t_score": 0.4109335170509198
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.0666947858521736,
+     "interval_percent": [
+      -0.47108732494423045,
+      4.475683858341373
+     ],
+     "wall_log_ratios": [
+      -0.04578384730879524,
+      0.003812473440774075,
+      0.004699811811806358,
+      -0.0009010975155312529,
+      0.003016963098881733,
+      -0.05704308688747168,
+      -0.023732146278123593,
+      0.021415198830547502,
+      -0.04578935162701191,
+      -0.02054739765764725
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 1.7656213715914748,
+     "interval_percent": [
+      -0.38197501621393126,
+      3.416353399684291
+     ]
+    }
+   }
+  },
+  {
+   "index": 85,
+   "condition": "null",
+   "order": [
+    "paired",
+    "hyperfine",
+    "pyperf"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.28951354945860874,
+     "interval_percent": [
+      -5.589956510569483,
+      5.12730476939981
+     ],
+     "wall_log_ratios": [
+      -0.04081954694661906,
+      -0.05263424326196581,
+      -0.1886620855586131,
+      0.054393071959515524,
+      0.03844602084921555,
+      0.009911904188542209,
+      -0.009485188174007824,
+      -0.004129998866298586,
+      0.08869900426623613,
+      0.054302563147201735
+     ]
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -0.046703628621669324,
+     "p_value": 0.98
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.17206857749043625,
+     "t_score": -0.08875969710007138
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.28951354945860874,
+     "interval_percent": [
+      -4.751379942663858,
+      6.493058031727516
+     ]
+    }
+   }
+  },
+  {
+   "index": 86,
+   "condition": "null",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": -2.2971158862091556,
+     "p_value": 0.241
+    },
+    "pyperf": {
+     "claim": null,
+     "estimate_percent": -0.9830151968726053,
+     "t_score": -0.568466760156532
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": 1.3295330711325493,
+     "interval_percent": [
+      -0.9879536628164765,
+      4.369638511628915
+     ],
+     "wall_log_ratios": [
+      -0.0010807320116249088,
+      0.009831053074673283,
+      -0.0053543338586762535,
+      -0.06063647348566503,
+      -0.0446798275608881,
+      0.005794503521063996,
+      -0.021414675947154613,
+      -0.02279047237185433,
+      0.08057676312000703,
+      -0.0268811563791407
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": 1.1864655436508054,
+     "interval_percent": [
+      -1.8110509542728304,
+      3.250715722488351
+     ]
+    }
+   }
+  },
+  {
+   "index": 87,
+   "condition": "large",
+   "order": [
+    "pyperf",
+    "hyperfine",
+    "paired"
+   ],
+   "results": {
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -11.505092553490059,
+     "t_score": -6.707222279345566
+    },
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -9.05170925558978,
+     "p_value": 0.000558
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -4.73946434485204,
+     "interval_percent": [
+      -9.588804756886947,
+      1.4469036043024408
+     ],
+     "wall_log_ratios": [
+      0.02351425484103236,
+      0.09156503692975844,
+      0.0404269829717828,
+      0.08410639198643292,
+      0.08867798792707231,
+      -0.014574733342635487,
+      0.1062645381558257,
+      -0.01787321617394488,
+      0.05218459444618865,
+      0.030636382746891393
+     ]
+    },
+    "paired_hl": {
+     "claim": "slower",
+     "estimate_percent": -4.73946434485204,
+     "interval_percent": [
+      -9.023382322602313,
+      -1.3010028291789322
+     ]
+    }
+   }
+  },
+  {
+   "index": 88,
+   "condition": "null",
+   "order": [
+    "paired",
+    "pyperf",
+    "hyperfine"
+   ],
+   "results": {
+    "paired": {
+     "claim": null,
+     "estimate_percent": -0.5898979201629295,
+     "interval_percent": [
+      -3.3063826691830833,
+      0.9919700435334078
+     ],
+     "wall_log_ratios": [
+      0.008331596508175068,
+      0.032528975926523644,
+      0.003983475217461934,
+      -0.01721798614777839,
+      -0.0011053585510856052,
+      0.01738738732424347,
+      -0.008903428286394255,
+      -0.009969228471414364,
+      0.14022763788914366,
+      0.00777982147584745
+     ]
+    },
+    "pyperf": {
+     "claim": "faster",
+     "estimate_percent": 6.301437436620693,
+     "t_score": 3.79795784640425
+    },
+    "hyperfine": {
+     "claim": null,
+     "estimate_percent": 2.1388714647251894,
+     "p_value": 0.267
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -0.6176532457491613,
+     "interval_percent": [
+      -6.729691526313397,
+      0.5521990959470591
+     ]
+    }
+   }
+  },
+  {
+   "index": 89,
+   "condition": "small",
+   "order": [
+    "hyperfine",
+    "pyperf",
+    "paired"
+   ],
+   "results": {
+    "hyperfine": {
+     "claim": "slower",
+     "estimate_percent": -5.665864652424069,
+     "p_value": 0.0199
+    },
+    "pyperf": {
+     "claim": "slower",
+     "estimate_percent": -5.283589856417059,
+     "t_score": -2.9130763870716674
+    },
+    "paired": {
+     "claim": null,
+     "estimate_percent": -2.4288885695777696,
+     "interval_percent": [
+      -8.836109201516717,
+      3.0228538237802915
+     ],
+     "wall_log_ratios": [
+      -0.030694841674988607,
+      -0.05060542172288247,
+      0.0787413170787885,
+      0.00812325393418406,
+      -0.028309639077521025,
+      0.08835442737876886,
+      0.055470591769200855,
+      0.08467297941511272,
+      0.039873949601141434,
+      0.0049915432672163005
+     ]
+    },
+    "paired_hl": {
+     "claim": null,
+     "estimate_percent": -2.553644740000416,
+     "interval_percent": [
+      -6.940878076341961,
+      1.2769419400060267
+     ]
+    }
+   }
+  }
+ ]
+}
