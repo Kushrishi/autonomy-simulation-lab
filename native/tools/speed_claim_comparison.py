@@ -7,6 +7,9 @@ baseline ``asl-replay`` build with one other build, using the same budget per me
 * ``paired``: this project's ``paired_benchmark.py``, 2 warm-ups per build then 10
   randomized balanced pairs; a claim when the exact interval for the whole-process
   wall time excludes 0%.
+* ``paired_hl``: the same paired runs, with a claim when the Hodges-Lehmann interval
+  (exact Wilcoxon signed-rank inversion) excludes 0%. Added for the retest in
+  native/SPEED_CLAIM_RETEST_PROTOCOL.md; it costs no extra runs.
 * ``hyperfine``: hyperfine 1.19.0, ``-N --warmup 2 --runs 10``, baseline listed first;
   a claim when hyperfine's own ``scripts/welch_ttest.py`` (Welch t-test) gives p < 0.05.
 * ``pyperf``: pyperf 2.11.0, ``command -p 12 -n 1 -w 0 -l 1`` for each build, baseline
@@ -46,6 +49,15 @@ def run_args(binary: Path, args, out: Path) -> list[str]:
     ]  # fmt: skip
 
 
+def _claim(ci: dict) -> str | None:
+    """'faster' or 'slower' when the interval for the reduction excludes 0%."""
+    if ci["low_percent"] > 0:
+        return "faster"
+    if ci["high_percent"] < 0:
+        return "slower"
+    return None
+
+
 def paired(args, build: Path, seed: int, work: Path) -> dict:
     out = work / "paired"
     subprocess.run(
@@ -59,22 +71,24 @@ def paired(args, build: Path, seed: int, work: Path) -> dict:
     report = json.loads((out / "report.json").read_text())
     wall = report["whole_process_wall"]
     ci = wall["median_ci"]
-    claim = (
-        "faster"
-        if ci["low_percent"] > 0
-        else "slower"
-        if ci["high_percent"] < 0
-        else None
-    )
+    claim = _claim(ci)
     times = {"A": [], "B": []}
     for run in report["runs"]:
         if not run["label"].startswith("warmup"):
             times["A" if run["arm"] == "baseline" else "B"].append(run["wall_seconds"])
+    hl = wall["hodges_lehmann_ci"]
     return {
         "claim": claim,
         "estimate_percent": wall["median_reduction_percent"],
         "interval_percent": [ci["low_percent"], ci["high_percent"]],
         "times": times,
+        "wall_log_ratios": [p["wall_log_ratio"] for p in report["pair_results"]],
+        # Same runs, read with the signed-rank interval (SPEED_CLAIM_RETEST_PROTOCOL.md).
+        "hodges_lehmann": {
+            "claim": _claim(hl),
+            "estimate_percent": wall["hodges_lehmann_reduction_percent"],
+            "interval_percent": [hl["low_percent"], hl["high_percent"]],
+        },
     }
 
 
@@ -198,6 +212,7 @@ def main() -> None:
                     record["results"][method] = pyperf(args, builds[condition], work)
             finally:
                 shutil.rmtree(work, ignore_errors=True)
+        record["results"]["paired_hl"] = record["results"]["paired"]["hodges_lehmann"]
         record["seconds"] = time.time() - started
         with log.open("a") as stream:
             stream.write(json.dumps(record) + "\n")
@@ -214,7 +229,8 @@ def main() -> None:
                 "slower": sum(r["results"][method]["claim"] == "slower" for r in rows),
                 "faster": sum(r["results"][method]["claim"] == "faster" for r in rows),
             }
-            for method in ("paired", "hyperfine", "pyperf")
+            for method in ("paired", "paired_hl", "hyperfine", "pyperf")
+            if all(method in r["results"] for r in rows)
         }
     args.out.write_text(json.dumps(summary, indent=2) + "\n")
 

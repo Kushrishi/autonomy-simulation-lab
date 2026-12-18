@@ -130,6 +130,8 @@ if(ASL_ONNXRUNTIME_ROOT)
     add_test(NAME paired_benchmark_workflow COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_paired_benchmark.py $<TARGET_FILE:asl-replay>)
 endif()
+add_test(NAME speed_claim_rules COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_speed_claim_rules.py)
 add_test(NAME spatial_adapter_contract COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_spatial_adapter.py)
 add_test(NAME model_fidelity_contract COMMAND ${Python3_EXECUTABLE}
