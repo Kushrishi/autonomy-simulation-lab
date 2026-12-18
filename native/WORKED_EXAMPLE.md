@@ -6,8 +6,8 @@ recording and refuses two tampered copies of it, then (with ONNX Runtime) that t
 replays of it match exactly and that a changed result is caught. Every command
 and its output below are copied from a real run. The `worked_example` test in
 CTest runs the same commands and fails if the output differs from this page,
-apart from latency numbers and the hashes of result files, which contain the
-latency.
+apart from latency numbers, the hashes of result files (which contain the
+latency) and warnings that ONNX Runtime prints about some hosts.
 
 ## What the example is and what it should show
 

@@ -6,8 +6,8 @@ The ```bash blocks on the page run in order in one bash shell from native/,
 with the binary named on the page replaced by ASL_REPLAY. The output of each
 block (stdout and stderr) must equal the ```text block that follows it, or be
 empty when no text block follows. The value of $OUT is shown as "$OUT"; the
-p50/p95 latency numbers and the result-file hashes (the files hold the latency)
-are ignored. ```sh blocks (install steps) are not run.
+p50/p95 latency numbers, the result-file hashes (the files hold the latency)
+and ONNX Runtime's own warning lines about the host are ignored. ```sh blocks (install steps) are not run.
 Blocks after the "## Part 2" heading need ONNX Runtime and run only with
 --inference.
 """
@@ -30,6 +30,8 @@ BINARY = re.compile(r"build/(?:first-run|inference)/asl-replay")
 LATENCY = re.compile(r'("p(?:50|95)": )[-+0-9.eE]+')
 # Result files hold the measured latency, so their SHA-256 changes from run to run.
 RESULT_HASH = re.compile(r'("(?:baseline|candidate)": )"[0-9a-f]{64}"')
+# ONNX Runtime warns about the host (for example PCI device discovery on cloud VMs).
+ORT_WARNING = re.compile(r"^.*\[W:onnxruntime:.*\n", re.MULTILINE)
 MARKER = "@@worked-example-step@@"
 
 
@@ -47,6 +49,7 @@ def steps(text: str, inference: bool) -> list[tuple[str, str]]:
 
 
 def normalise(output: str, out_dir: str) -> str:
+    output = ORT_WARNING.sub("", output)
     output = LATENCY.sub(r"\1#", output.replace(out_dir, "$OUT"))
     return RESULT_HASH.sub(r"\1#", output)
 
