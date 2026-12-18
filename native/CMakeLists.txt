@@ -151,6 +151,12 @@ add_test(NAME example_acceptance_contract COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_example_acceptance.py)
 add_test(NAME publication_residue_contract COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_publication_boundaries.py)
+if(ASL_ONNXRUNTIME_ROOT)
+    set(ASL_WORKED_EXAMPLE_PARTS --inference)
+endif()
+add_test(NAME worked_example COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_worked_example.py $<TARGET_FILE:asl-replay>
+    ${ASL_WORKED_EXAMPLE_PARTS})
 add_test(NAME viewer_snapshot_contract COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_viewer_boundary.py)
 

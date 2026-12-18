@@ -53,6 +53,10 @@ jobs:
       - name: Install pinned Python test dependencies (Pillow, mcap)
         run: python3 -m pip install Pillow==12.3.0 mcap==1.7.0
 
+      - name: One-command first run without ONNX Runtime (README, WORKED_EXAMPLE.md)
+        working-directory: native
+        run: cmake --workflow --preset first-run
+
       - name: Install pinned ONNX Runtime CPU
         run: |
           curl --fail --location --retry 3 -o ort.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.30.0/microsoft.ml.onnxruntime.1.30.0.nupkg
