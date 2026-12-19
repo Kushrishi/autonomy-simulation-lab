@@ -109,6 +109,32 @@
       "details": "native/SPEED_CLAIM_COMPARISON.md"
     },
     {
+      "id": "speed-claim-retest",
+      "question": "Does reading the paired runs with a signed-rank interval fix the paired benchmark's low detection without more false claims?",
+      "status": "not shown",
+      "answer": "No, by the plan's rule. On a second host the signed-rank reading found the most planted slowdowns (19 and 22 of 25, against 15 and 21 for the old rule on the same runs) but made 5 false claims in 40 identical-build experiments, above the plan's limit of 2. Every method broke that limit on this host (pyperf 8, hyperfine 9), so it ranks first of three only by having the fewest. The tool keeps its median rule.",
+      "measure": "false speed claims between two identical builds, out of 40 experiments",
+      "unit": "",
+      "value": {
+        "from": "docs/assets/paired-benchmark/speed-claim-retest.json#/false_claims/paired_hl",
+        "shown": 5,
+        "digits": 0
+      },
+      "range": null,
+      "no_range_because": "a count out of 40 experiments; the false-claim rate is known only to within about 7 to 10 points",
+      "evidence": {
+        "level": 1,
+        "data": "busy-loop slowdowns of about 4.6% and 9.1% planted in copies of the source, 27-frame open synthetic workload, one 4-core cloud host, 12 executions of each build per method",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "One host, one workload, two planted sizes, 10 measured runs per build",
+        "The host's speed drifted during the run, and every method made more false claims than on the first test's host",
+        "The machine restarted during experiment 25 and the run resumed with the same schedule"
+      ],
+      "details": "native/SPEED_CLAIM_RETEST.md"
+    },
+    {
       "id": "whole-run-speed",
       "question": "How much faster is the whole run?",
       "status": "shown",
