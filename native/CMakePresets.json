@@ -1,0 +1,59 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "first-run",
+      "displayName": "First run, no ONNX Runtime",
+      "description": "Release build without inference; runs the tests and Part 1 of WORKED_EXAMPLE.md.",
+      "binaryDir": "${sourceDir}/build/first-run",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "inference",
+      "displayName": "With ONNX Runtime",
+      "description": "Release build with the ONNX Runtime prepared in build/onnxruntime (see WORKED_EXAMPLE.md).",
+      "binaryDir": "${sourceDir}/build/inference",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ASL_ONNXRUNTIME_ROOT": "${sourceDir}/build/onnxruntime"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "first-run", "configurePreset": "first-run" },
+    { "name": "inference", "configurePreset": "inference" }
+  ],
+  "testPresets": [
+    {
+      "name": "first-run",
+      "configurePreset": "first-run",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "inference",
+      "configurePreset": "inference",
+      "output": { "outputOnFailure": true }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "first-run",
+      "displayName": "Configure, build, test and run the worked example",
+      "steps": [
+        { "type": "configure", "name": "first-run" },
+        { "type": "build", "name": "first-run" },
+        { "type": "test", "name": "first-run" }
+      ]
+    },
+    {
+      "name": "inference",
+      "displayName": "Same, with ONNX Runtime",
+      "steps": [
+        { "type": "configure", "name": "inference" },
+        { "type": "build", "name": "inference" },
+        { "type": "test", "name": "inference" }
+      ]
+    }
+  ]
+}

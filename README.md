@@ -49,23 +49,30 @@ npm run dev
 
 Then open `http://localhost:5173/navigation-replay/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
 
-### Native replay tool, prebuilt
-
-Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml) that ran weekly or by hand (pushes build Linux only; Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
-
 ### Native replay tool, from source
 
-Needs a C++17 compiler, CMake 3.20+, Python 3 and libpng headers:
+Needs a C++17 compiler, CMake 3.25 or newer, Python 3 and libpng headers. From a clone, one command builds the tool, runs the tests and checks the [worked example](native/WORKED_EXAMPLE.md):
+
+```bash
+cd native && cmake --workflow --preset first-run
+```
+
+It ends with `100% tests passed`. CTest reports `mcap_import` as skipped unless `mcap==1.7.0` and `Pillow==12.3.0` are installed. `native/build/first-run/asl-replay --help` lists the commands and `--version` prints the version and commit.
+
+The [worked example](native/WORKED_EXAMPLE.md) shows each step and its output: the tool accepts the bundled recording and refuses two tampered copies. With ONNX Runtime (three more commands, on the same page) it replays the recording twice, finds the runs identical and catches an edited result.
+
+With CMake 3.20 to 3.24, run the steps by hand:
 
 ```bash
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Debug
 cmake --build native/build
-python3 -m pip install mcap==1.7.0 Pillow==12.3.0   # for the MCAP import test
 ctest --test-dir native/build --output-on-failure
 ./native/build/asl-replay validate-manifest native/examples/manifest.tsv
 ```
 
-Without `mcap` and Pillow, CTest reports the `mcap_import` test as skipped and runs the rest. `asl-replay --help` lists the commands and `asl-replay --version` prints the version and commit.
+### Native replay tool, prebuilt
+
+Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml) that ran weekly or by hand (pushes build Linux only; Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
 
 Next: [build with ONNX Runtime and run the synthetic example](native/USABILITY.md), then [compare your own recording and open it in Rerun](native/INSTALLED_RECORDING_WORKFLOW.md).
 
