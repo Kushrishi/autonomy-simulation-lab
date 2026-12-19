@@ -6,18 +6,18 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 | Question | Answer | Checked on |
 | --- | --- | --- |
-| [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Shown | Level 2, development data |
-| [How does the image preparation compare with OpenCV and torchvision on the same frames?](#library-comparison) | Shown | Level 2, development data |
-| [Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?](#speed-claim-comparison) | Shown | Level 1, simulated |
-| [Does reading the paired runs with a signed-rank interval fix the paired benchmark's low detection without more false claims?](#speed-claim-retest) | Not shown | Level 1, simulated |
-| [How much faster is the whole run?](#whole-run-speed) | Shown | Level 2, development data |
-| [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Shown | Level 4, independent data |
-| [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Shown | Level 4, independent data |
-| [Could host noise explain the speed-up?](#untouched-stage) | Shown | Level 2, development data |
-| [Can anyone rerun it without the licensed driving data?](#open-workload) | Shown | Level 1, simulated |
-| [Does the speed-up hold on other kinds of processor?](#other-chips) | Shown | Level 1, simulated |
-| [Does the 8-bit model give the same answer as the float model where the float model was sure?](#int8-confident-agreement) | Shown | Level 3, held-out data |
-| [How much faster is inference with the 8-bit model?](#int8-inference-speed) | Shown | Level 2, development data |
+| [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Criterion met (criterion set afterwards) | Level 2, development data |
+| [How does the image preparation compare with OpenCV and torchvision on the same frames?](#library-comparison) | Criterion met | Level 2, development data |
+| [Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?](#speed-claim-comparison) | Criterion met | Level 1, simulated |
+| [Does reading the paired runs with a signed-rank interval fix the paired benchmark's low detection without more false claims?](#speed-claim-retest) | Criterion not met | Level 1, simulated |
+| [How much faster is the whole run?](#whole-run-speed) | Criterion met (criterion set afterwards) | Level 2, development data |
+| [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Criterion met | Level 4, independent data |
+| [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Criterion met | Level 4, independent data |
+| [Could host noise explain the speed-up?](#untouched-stage) | Criterion met (criterion set afterwards) | Level 2, development data |
+| [Can anyone rerun it without the licensed driving data?](#open-workload) | Criterion met (criterion set afterwards) | Level 1, simulated |
+| [Does the speed-up hold on other kinds of processor?](#other-chips) | Criterion met | Level 1, simulated |
+| [Does the 8-bit model give the same answer as the float model where the float model was sure?](#int8-confident-agreement) | Criterion met | Level 3, held-out or reused data |
+| [How much faster is inference with the 8-bit model?](#int8-inference-speed) | Criterion met (criterion set afterwards) | Level 2, development data |
 
 **Next check:** Repeat the 40-pair benchmark on real KITTI frames on Apple silicon and on a second driving recording, run by someone other than the author.
 
@@ -25,7 +25,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is image preparation on a real driving recording?
 
-**Shown.** 80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.
+**Criterion met (criterion set afterwards).** 80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.
 
 | | |
 | --- | --- |
@@ -39,7 +39,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the image preparation compare with OpenCV and torchvision on the same frames?
 
-**Shown.** It is the only one of seven methods whose output matches its contract bit for bit, and faster than the only other one within the contract's tolerance: OpenCV's float path from Python takes 3.8% longer. By speed alone it is fifth of seven: OpenCV's C++ 8-bit resize takes about a third of the time but rounds differently, by up to 0.014.
+**Criterion met.** It is the only one of seven methods whose output matches its contract bit for bit, and faster than the only other one within the contract's tolerance: OpenCV's float path from Python takes 3.8% longer. By speed alone it is fifth of seven: OpenCV's C++ 8-bit resize takes about a third of the time but rounds differently, by up to 0.014.
 
 | | |
 | --- | --- |
@@ -53,7 +53,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?
 
-**Shown.** Second of three. It made the fewest false claims between identical builds (1 of 40), but with 10 pairs it found a planted slowdown least often (1 of 25 at about 4%, 2 of 25 at about 9%). pyperf ranks first (2 false claims; 0 and 9 of 25 found). hyperfine with its Welch t-test script found the most (3 and 12 of 25) but made 4 false claims, more than the plan allowed.
+**Criterion met.** Second of three. It made the fewest false claims between identical builds (1 of 40), but with 10 pairs it found a planted slowdown least often (1 of 25 at about 4%, 2 of 25 at about 9%). pyperf ranks first (2 false claims; 0 and 9 of 25 found). hyperfine with its Welch t-test script found the most (3 and 12 of 25) but made 4 false claims, more than the plan allowed.
 
 | | |
 | --- | --- |
@@ -67,7 +67,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does reading the paired runs with a signed-rank interval fix the paired benchmark's low detection without more false claims?
 
-**Not shown.** No, by the plan's rule. On a second host the signed-rank reading found the most planted slowdowns (19 and 22 of 25, against 15 and 21 for the old rule on the same runs) but made 5 false claims in 40 identical-build experiments, above the plan's limit of 2. Every method broke that limit on this host (pyperf 8, hyperfine 9), so it ranks first of three only by having the fewest. The tool keeps its median rule.
+**Criterion not met.** No, by the plan's rule. On a second host the signed-rank reading found the most planted slowdowns (19 and 22 of 25, against 15 and 21 for the old rule on the same runs) but made 5 false claims in 40 identical-build experiments, above the plan's limit of 2. Every method broke that limit on this host (pyperf 8, hyperfine 9), so it ranks first of three only by having the fewest. The tool keeps its median rule.
 
 | | |
 | --- | --- |
@@ -81,7 +81,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is the whole run?
 
-**Shown.** 13.0% less time, because image preparation is only part of the run.
+**Criterion met (criterion set afterwards).** 13.0% less time, because image preparation is only part of the run.
 
 | | |
 | --- | --- |
@@ -95,13 +95,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?
 
-**Shown.** No. On 300 dermoscopy images the old and new code produced identical tensors for every image, and the classifier's outputs were identical in all 80 measured runs.
+**Criterion met.** No. On 300 dermoscopy images the old and new code produced identical tensors for every image, and the classifier's outputs were identical in all 80 measured runs.
 
 | | |
 | --- | --- |
 | Number | 300 images: dermoscopy images whose prepared tensor was identical between old and new code, out of 300 |
 | Uncertainty | None given: a count of images checked, not an estimate |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): HAM10000 dermoscopy (Zenodo 7895907), 300 test-split lesions, never used while developing the code; Prediction Diff's version 2 skin-lesion classifier. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): HAM10000 dermoscopy (Zenodo 7895907), 300 test-split lesions, never used while developing the code; Prediction Diff's version 2 skin-lesion classifier. Plan fixed before the result was seen. |
 | Does not show | Identical outputs say nothing about whether the classifier is accurate. One model and one host. |
 | Details | [native/DERMOSCOPY_REPLAY.md](../native/DERMOSCOPY_REPLAY.md) |
 
@@ -109,13 +109,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is image preparation on those dermoscopy images?
 
-**Shown.** About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.
+**Criterion met.** About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.
 
 | | |
 | --- | --- |
 | Number | 58.2 %: median reduction in image preparation time, new code against the original, 40 randomized pairs |
 | Uncertainty | 95% interval: 57.8 to 58.3 % (exact distribution-free interval for the median of paired runs) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 300 dermoscopy images; one 4-core cloud host. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): the same 300 dermoscopy images; one 4-core cloud host. Plan fixed before the result was seen. |
 | Does not show | One host and one model. The model-stage control moved by about 1%, so the whole-run saving may be slightly overstated. |
 | Details | [native/DERMOSCOPY_REPLAY.md](../native/DERMOSCOPY_REPLAY.md) |
 
@@ -123,7 +123,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Could host noise explain the speed-up?
 
-**Shown.** Unlikely. Image decoding, which the change does not touch, showed no measurable change in the same runs.
+**Criterion met (criterion set afterwards).** Unlikely. Image decoding, which the change does not touch, showed no measurable change in the same runs.
 
 | | |
 | --- | --- |
@@ -137,7 +137,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Can anyone rerun it without the licensed driving data?
 
-**Shown.** Yes. An open synthetic workload at the same image size gives the same image preparation gain.
+**Criterion met (criterion set afterwards).** Yes. An open synthetic workload at the same image size gives the same image preparation gain.
 
 | | |
 | --- | --- |
@@ -151,7 +151,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the speed-up hold on other kinds of processor?
 
-**Shown.** Yes. On hosted Apple silicon, Arm Linux and x86-64 Linux runners, image preparation was 78% to 82% faster in all 40 pairs on each, with identical outputs.
+**Criterion met.** Yes. On hosted Apple silicon, Arm Linux and x86-64 Linux runners, image preparation was 78% to 82% faster in all 40 pairs on each, with identical outputs.
 
 | | |
 | --- | --- |
@@ -165,13 +165,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the 8-bit model give the same answer as the float model where the float model was sure?
 
-**Shown.** Almost always: 181 of 182 such frames on eight driving recordings not used to build or choose it.
+**Criterion met.** Almost always: 181 of 182 such frames on eight driving recordings not used to build or choose it.
 
 | | |
 | --- | --- |
 | Number | 99.5 %: share of frames with the same top class, among frames where the float model's top-class probability was at least 0.5 |
 | Uncertainty | 95% interval: 97.0 to 100.0 % (exact Clopper-Pearson interval over frames) |
-| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): KITTI drives 0001, 0002, 0005, 0013, 0014, 0017, 0018, 0019 (1,662 frames), kept aside from calibration and recipe choice. Plan fixed before the result was seen. |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): KITTI drives 0001, 0002, 0005, 0013, 0014, 0017, 0018, 0019 (1,662 frames), kept aside from calibration and recipe choice. Plan fixed before the result was seen. |
 | Does not show | Over all frames agreement is 80.7% (78.7 to 82.6), below a 95% limit. Agreement between models, not with ground truth. One ImageNet classifier on one CPU. |
 | Details | [native/INT8_FIDELITY.md](../native/INT8_FIDELITY.md) |
 
@@ -179,7 +179,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is inference with the 8-bit model?
 
-**Shown.** About two thirds less inference time per frame, faster in all 20 paired runs.
+**Criterion met (criterion set afterwards).** About two thirds less inference time per frame, faster in all 20 paired runs.
 
 | | |
 | --- | --- |
@@ -195,6 +195,6 @@ Every project uses these five levels. Higher levels are harder to reach.
 
 1. **Simulated:** the right answer was made by a program.
 2. **Development data:** real data used while building or tuning the method.
-3. **Held-out data:** real data from the same source, kept aside until the method was fixed.
-4. **Independent data:** real data from a different source, kept aside until the method was fixed.
+3. **Held-out or reused data:** real data kept aside until the method was fixed, or data an earlier test had already examined.
+4. **Independent data:** real data from a different source that no earlier test had examined, kept aside until the method was fixed.
 5. **Outside use:** someone else ran it on their own data.
